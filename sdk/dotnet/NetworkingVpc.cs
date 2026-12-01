@@ -135,6 +135,7 @@ namespace Pulumi.CoreWeave
         /// This field is immutable once set.
         /// </summary>
         [Output("hostPrefix")]
+        [Obsolete(@"`HostPrefix` is deprecated. Use `HostPrefixes` instead. The field will be removed in a future version. The equivalent expression for a given resource may be found by refreshing state and running `terraform state show coreweave_networking_vpc.example`.")]
         public Output<string> HostPrefix { get; private set; } = null!;
 
         /// <summary>
@@ -231,6 +232,7 @@ namespace Pulumi.CoreWeave
         /// This field is immutable once set.
         /// </summary>
         [Input("hostPrefix")]
+        [Obsolete(@"`HostPrefix` is deprecated. Use `HostPrefixes` instead. The field will be removed in a future version. The equivalent expression for a given resource may be found by refreshing state and running `terraform state show coreweave_networking_vpc.example`.")]
         public Input<string>? HostPrefix { get; set; }
 
         [Input("hostPrefixes")]
@@ -301,6 +303,7 @@ namespace Pulumi.CoreWeave
         /// This field is immutable once set.
         /// </summary>
         [Input("hostPrefix")]
+        [Obsolete(@"`HostPrefix` is deprecated. Use `HostPrefixes` instead. The field will be removed in a future version. The equivalent expression for a given resource may be found by refreshing state and running `terraform state show coreweave_networking_vpc.example`.")]
         public Input<string>? HostPrefix { get; set; }
 
         [Input("hostPrefixes")]

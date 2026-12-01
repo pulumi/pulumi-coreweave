@@ -128,6 +128,7 @@ namespace Pulumi.CoreWeave
         /// <summary>
         /// An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC.
         /// </summary>
+        [Obsolete(@"Configure HostPrefixes instead.")]
         public readonly string HostPrefix;
         /// <summary>
         /// The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC.
@@ -176,7 +177,9 @@ namespace Pulumi.CoreWeave
         {
             Dhcp = dhcp;
             Egress = egress;
+#pragma warning disable CS0618
             HostPrefix = hostPrefix;
+#pragma warning restore CS0618
             HostPrefixes = hostPrefixes;
             Id = id;
             Ingress = ingress;

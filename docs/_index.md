@@ -12,7 +12,7 @@ The CoreWeave provider is available as a package in all Pulumi languages:
 * JavaScript/TypeScript: [`@pulumi/coreweave`](https://www.npmjs.com/package/@pulumi/coreweave)
 * Python: [`pulumi-coreweave`](https://pypi.org/project/pulumi-coreweave/)
 * Go: [`github.com/pulumi/pulumi-coreweave/sdk/go/coreweave`](https://github.com/pulumi/pulumi-coreweave)
-* .NET: [`Pulumi.Coreweave`](https://www.nuget.org/packages/Pulumi.Coreweave)
+* .NET: [`Pulumi.CoreWeave`](https://www.nuget.org/packages/Pulumi.CoreWeave)
 * Java: [`com.pulumi/coreweave`](https://central.sonatype.com/artifact/com.pulumi/coreweave)
 
 ## Example Usage
@@ -329,6 +329,7 @@ resource "coreweave_cks_cluster" "default" {
 {{% /choosable %}}
 {{< /chooser >}}
 ## Configuration Reference
+### Optional
 
 - `endpoint` (String) CoreWeave API Endpoint. This can also be set via the COREWEAVE_API_ENDPOINT environment variable, which takes precedence. Defaults to `https://api.coreweave.com/`
 - `httpTimeout` (String) Timeout duration for the HTTP client to use. This can also be set via the COREWEAVE_HTTP_TIMEOUT environment variable, which takes precedence. If unset, defaults to 10 seconds
