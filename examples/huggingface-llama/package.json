@@ -7,7 +7,7 @@
     },
     "dependencies": {
         "@pulumi/coreweave": "1.0.4",
-        "@pulumi/kubernetes": "4.35.0",
+        "@pulumi/kubernetes": "4.35.1",
         "@pulumi/pulumi": "3.279.0"
     }
 }
