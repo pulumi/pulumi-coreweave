@@ -8,6 +8,6 @@
     "dependencies": {
         "@pulumi/coreweave": "1.0.5",
         "@pulumi/kubernetes": "4.35.2",
-        "@pulumi/pulumi": "3.281.0"
+        "@pulumi/pulumi": "3.282.0"
     }
 }
