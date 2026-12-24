@@ -18,8 +18,54 @@ from . import outputs
 __all__ = [
     'CksClusterAuthnWebhook',
     'CksClusterAuthzWebhook',
+    'CksClusterKubeApiAccess',
+    'CksClusterKubeApiAccessPublic',
+    'CksClusterKubeApiAccessStatus',
+    'CksClusterKubeApiAccessStatusPublic',
     'CksClusterNodePortRange',
     'CksClusterOidc',
+    'CksClusterPrivateAccess',
+    'CksClusterTailscale',
+    'ContainerRegistryAccessConfigurationPolicySets',
+    'ContainerRegistryAccessConfigurationPolicySetsRules',
+    'ContainerRegistryAccessConfigurationRequestIpAcl',
+    'ContainerRegistryAccessConfigurationTimeouts',
+    'ContainerRegistryLifecyclePolicyRules',
+    'ContainerRegistryLifecyclePolicyTimeouts',
+    'ContainerRegistryNamespaceAccessMode',
+    'ContainerRegistryNamespaceContentStatus',
+    'ContainerRegistryNamespaceCreatedBy',
+    'ContainerRegistryNamespaceInitialAccessConfiguration',
+    'ContainerRegistryNamespaceInitialAccessConfigurationPolicySets',
+    'ContainerRegistryNamespaceInitialAccessConfigurationPolicySetsRules',
+    'ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl',
+    'ContainerRegistryNamespaceTimeouts',
+    'ContainerRegistryNamespaceUpdatedBy',
+    'IamAccessPolicyRule',
+    'InferenceCapacityClaimCondition',
+    'InferenceCapacityClaimResources',
+    'InferenceDeploymentAutoscaling',
+    'InferenceDeploymentCondition',
+    'InferenceDeploymentHotLoad',
+    'InferenceDeploymentModel',
+    'InferenceDeploymentPd',
+    'InferenceDeploymentPdPrefillAutoscaling',
+    'InferenceDeploymentPdPrefillResources',
+    'InferenceDeploymentResources',
+    'InferenceDeploymentRuntime',
+    'InferenceDeploymentTraffic',
+    'InferenceGatewayAuth',
+    'InferenceGatewayAuthCoreweave',
+    'InferenceGatewayAuthWeightsAndBiases',
+    'InferenceGatewayCondition',
+    'InferenceGatewayEndpointConfiguration',
+    'InferenceGatewayRouting',
+    'InferenceGatewayRoutingBodyBased',
+    'InferenceGatewayRoutingHeaderBased',
+    'InferenceGatewayRoutingPathBased',
+    'InferenceHotLoadCondition',
+    'InferenceHotLoadIncrementalSnapshotMetadata',
+    'InferenceHotLoadSnapshotChain',
     'NetworkingVpcDhcp',
     'NetworkingVpcDhcpDns',
     'NetworkingVpcEgress',
@@ -27,6 +73,10 @@ __all__ = [
     'NetworkingVpcHostPrefixIpam',
     'NetworkingVpcIngress',
     'NetworkingVpcVpcPrefix',
+    'ObjectStorageBucketInventoryDestination',
+    'ObjectStorageBucketInventoryDestinationBucket',
+    'ObjectStorageBucketInventoryFilter',
+    'ObjectStorageBucketInventorySchedule',
     'ObjectStorageBucketLifecycleConfigurationRule',
     'ObjectStorageBucketLifecycleConfigurationRuleAbortIncompleteMultipartUpload',
     'ObjectStorageBucketLifecycleConfigurationRuleExpiration',
@@ -38,10 +88,85 @@ __all__ = [
     'ObjectStorageBucketLifecycleConfigurationRuleTransition',
     'ObjectStorageBucketVersioningVersioningConfiguration',
     'ObjectStorageOrganizationAccessPolicyStatement',
+    'ObservabilityTelemetryRelayEndpointHttpsCredentials',
+    'ObservabilityTelemetryRelayEndpointHttpsCredentialsAuthHeaders',
+    'ObservabilityTelemetryRelayEndpointHttpsCredentialsBasicAuth',
+    'ObservabilityTelemetryRelayEndpointHttpsTimeouts',
+    'ObservabilityTelemetryRelayEndpointHttpsTls',
+    'ObservabilityTelemetryRelayEndpointS3Credentials',
+    'ObservabilityTelemetryRelayEndpointS3Timeouts',
+    'ObservabilityTelemetryRelayPipelineTimeouts',
+    'SandboxManagedRunnerPolicy',
+    'SandboxManagedRunnerPolicyConstraints',
+    'SandboxManagedRunnerPolicyConstraintsImage',
+    'SandboxManagedRunnerPolicyConstraintsInstance',
+    'SandboxManagedRunnerPolicyConstraintsLifecycle',
+    'SandboxManagedRunnerPolicyConstraintsMetadata',
+    'SandboxManagedRunnerPolicyConstraintsNetwork',
+    'SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress',
+    'SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressCidr',
+    'SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort',
+    'SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector',
+    'SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngress',
+    'SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressCidr',
+    'SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort',
+    'SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress',
+    'SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressCidr',
+    'SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort',
+    'SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector',
+    'SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngress',
+    'SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressCidr',
+    'SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort',
+    'SandboxManagedRunnerPolicyConstraintsResources',
+    'SandboxManagedRunnerPolicyConstraintsSecurity',
+    'SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping',
+    'SandboxManagedRunnerPolicyConstraintsVolumes',
+    'SandboxManagedRunnerPolicyControlPlaneAccess',
+    'SandboxManagedRunnerPolicyControlPlaneAccessSourceIpAllowlist',
+    'SandboxManagedRunnerSpec',
+    'SandboxManagedRunnerSpecDataPlane',
+    'SandboxManagedRunnerSpecDataPlaneClusterIp',
+    'SandboxManagedRunnerSpecDataPlaneCustom',
+    'SandboxManagedRunnerSpecDataPlaneLoadBalancer',
+    'SandboxManagedRunnerSpecImagePull',
+    'SandboxManagedRunnerSpecMaintenancePolicy',
+    'SandboxManagedRunnerSpecMaintenancePolicyExclusion',
+    'SandboxManagedRunnerSpecMaintenancePolicyWindow',
+    'SandboxManagedRunnerSpecOverrides',
+    'SandboxManagedRunnerSpecOverridesResources',
+    'SandboxManagedRunnerSpecOverridesScaling',
+    'SandboxManagedRunnerSpecOverridesToleration',
+    'SandboxManagedRunnerSpecTenantMetrics',
+    'SandboxManagedRunnerSpecVolumes',
     'GetCksClusterAuthnWebhookResult',
     'GetCksClusterAuthzWebhookResult',
+    'GetCksClusterKubeApiAccessResult',
+    'GetCksClusterKubeApiAccessPublicResult',
+    'GetCksClusterKubeApiAccessStatusResult',
+    'GetCksClusterKubeApiAccessStatusPublicResult',
     'GetCksClusterNodePortRangeResult',
     'GetCksClusterOidcResult',
+    'GetCksClusterPrivateAccessResult',
+    'GetCksClusterTailscaleResult',
+    'GetContainerRegistryNamespaceAccessModeResult',
+    'GetContainerRegistryNamespaceContentStatusResult',
+    'GetContainerRegistryNamespaceCreatedByResult',
+    'GetContainerRegistryNamespaceTimeoutsResult',
+    'GetContainerRegistryNamespaceUpdatedByResult',
+    'GetContainerRegistryNamespacesNamespaceResult',
+    'GetContainerRegistryNamespacesNamespaceAccessModeResult',
+    'GetContainerRegistryNamespacesNamespaceContentStatusResult',
+    'GetContainerRegistryNamespacesNamespaceCreatedByResult',
+    'GetContainerRegistryNamespacesNamespaceUpdatedByResult',
+    'GetContainerRegistryNamespacesTimeoutsResult',
+    'GetContainerRegistryZonesTimeoutsResult',
+    'GetContainerRegistryZonesZoneResult',
+    'GetInferenceCapacityClaimParametersZoneInstanceTypesResult',
+    'GetInferenceDeploymentParametersEngineEnvOptionsResult',
+    'GetInferenceDeploymentParametersRuntimeConfigOptionsResult',
+    'GetInferenceDeploymentParametersRuntimeEngineOptionsResult',
+    'GetInferenceDeploymentParametersRuntimeEngineOptionsVersionsResult',
+    'GetInferenceDeploymentParametersRuntimeVersionsResult',
     'GetNetworkingVpcDhcpResult',
     'GetNetworkingVpcDhcpDnsResult',
     'GetNetworkingVpcEgressResult',
@@ -50,6 +175,8 @@ __all__ = [
     'GetNetworkingVpcIngressResult',
     'GetNetworkingVpcVpcPrefixResult',
     'GetObjectStorageBucketPolicyDocumentStatementResult',
+    'GetObservabilityTelemetryRelayStreamZonesActiveResult',
+    'GetObservabilityTelemetryRelayStreamZonesActiveClusterResult',
 ]
 
 @pulumi.output_type
@@ -110,6 +237,154 @@ class CksClusterAuthzWebhook(dict):
         The CA certificate for the webhook server. Must be a base64-encoded PEM-encoded certificate.
         """
         return pulumi.get(self, "ca")
+
+
+@pulumi.output_type
+class CksClusterKubeApiAccess(dict):
+    def __init__(__self__, *,
+                 public: Optional['outputs.CksClusterKubeApiAccessPublic'] = None):
+        """
+        :param 'CksClusterKubeApiAccessPublicArgs' public: Direct public access to the Kubernetes API server. A present `public` object, including `{}`, enables access. Omitting it or setting it to `null` disables access. CoreWeave-managed authentication isn't currently supported on this endpoint. Kubernetes authentication and authorization still apply.
+        """
+        if public is not None:
+            pulumi.set(__self__, "public", public)
+
+    @_builtins.property
+    @pulumi.getter
+    def public(self) -> Optional['outputs.CksClusterKubeApiAccessPublic']:
+        """
+        Direct public access to the Kubernetes API server. A present `public` object, including `{}`, enables access. Omitting it or setting it to `null` disables access. CoreWeave-managed authentication isn't currently supported on this endpoint. Kubernetes authentication and authorization still apply.
+        """
+        return pulumi.get(self, "public")
+
+
+@pulumi.output_type
+class CksClusterKubeApiAccessPublic(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowCidrs":
+            suggest = "allow_cidrs"
+        elif key == "denyCidrs":
+            suggest = "deny_cidrs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CksClusterKubeApiAccessPublic. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CksClusterKubeApiAccessPublic.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CksClusterKubeApiAccessPublic.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allow_cidrs: Optional[Sequence[_builtins.str]] = None,
+                 deny_cidrs: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] allow_cidrs: Source network prefixes allowed to reach the endpoint. An empty set allows all sources, subject to `deny_cidrs`. A non-empty set denies every other source, so `0.0.0.0/0` alone allows only IPv4 sources and `::/0` alone allows only IPv6 sources. At most 1024 entries. Each must be an IPv4 or IPv6 network address with no host bits set, such as `203.0.113.0/24`.
+        :param Sequence[_builtins.str] deny_cidrs: Source network prefixes denied access to the endpoint. Entries take precedence over `allow_cidrs`. At most 1024 entries. Each must be an IPv4 or IPv6 network address with no host bits set, such as `203.0.113.0/24`.
+        """
+        if allow_cidrs is not None:
+            pulumi.set(__self__, "allow_cidrs", allow_cidrs)
+        if deny_cidrs is not None:
+            pulumi.set(__self__, "deny_cidrs", deny_cidrs)
+
+    @_builtins.property
+    @pulumi.getter(name="allowCidrs")
+    def allow_cidrs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Source network prefixes allowed to reach the endpoint. An empty set allows all sources, subject to `deny_cidrs`. A non-empty set denies every other source, so `0.0.0.0/0` alone allows only IPv4 sources and `::/0` alone allows only IPv6 sources. At most 1024 entries. Each must be an IPv4 or IPv6 network address with no host bits set, such as `203.0.113.0/24`.
+        """
+        return pulumi.get(self, "allow_cidrs")
+
+    @_builtins.property
+    @pulumi.getter(name="denyCidrs")
+    def deny_cidrs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Source network prefixes denied access to the endpoint. Entries take precedence over `allow_cidrs`. At most 1024 entries. Each must be an IPv4 or IPv6 network address with no host bits set, such as `203.0.113.0/24`.
+        """
+        return pulumi.get(self, "deny_cidrs")
+
+
+@pulumi.output_type
+class CksClusterKubeApiAccessStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "caData":
+            suggest = "ca_data"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CksClusterKubeApiAccessStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CksClusterKubeApiAccessStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CksClusterKubeApiAccessStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ca_data: Optional[_builtins.str] = None,
+                 public: Optional['outputs.CksClusterKubeApiAccessStatusPublic'] = None):
+        """
+        :param _builtins.str ca_data: The base64-encoded PEM CA bundle for the Kubernetes API server. Use `base64decode()` to obtain the PEM text. `null` until the API reports a CA.
+        :param 'CksClusterKubeApiAccessStatusPublicArgs' public: Observed state of direct public access. `null` when the API reports no public access status.
+        """
+        if ca_data is not None:
+            pulumi.set(__self__, "ca_data", ca_data)
+        if public is not None:
+            pulumi.set(__self__, "public", public)
+
+    @_builtins.property
+    @pulumi.getter(name="caData")
+    def ca_data(self) -> Optional[_builtins.str]:
+        """
+        The base64-encoded PEM CA bundle for the Kubernetes API server. Use `base64decode()` to obtain the PEM text. `null` until the API reports a CA.
+        """
+        return pulumi.get(self, "ca_data")
+
+    @_builtins.property
+    @pulumi.getter
+    def public(self) -> Optional['outputs.CksClusterKubeApiAccessStatusPublic']:
+        """
+        Observed state of direct public access. `null` when the API reports no public access status.
+        """
+        return pulumi.get(self, "public")
+
+
+@pulumi.output_type
+class CksClusterKubeApiAccessStatusPublic(dict):
+    def __init__(__self__, *,
+                 endpoint: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str endpoint: The HTTPS URL of the public Kubernetes API endpoint, suitable for a kubeconfig `server`. `null` until the endpoint is available.
+        :param _builtins.str status: Acceptance of the endpoint's route and access policy. The value is one of the following: `STATUS_UNSPECIFIED`, `STATUS_UNKNOWN`, `STATUS_PENDING`, `STATUS_ACCEPTED`, `STATUS_REJECTED`, `STATUS_ERROR`. `STATUS_ACCEPTED` does not confirm that the endpoint is reachable or that CIDR rules are enforced.
+        """
+        if endpoint is not None:
+            pulumi.set(__self__, "endpoint", endpoint)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoint(self) -> Optional[_builtins.str]:
+        """
+        The HTTPS URL of the public Kubernetes API endpoint, suitable for a kubeconfig `server`. `null` until the endpoint is available.
+        """
+        return pulumi.get(self, "endpoint")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        Acceptance of the endpoint's route and access policy. The value is one of the following: `STATUS_UNSPECIFIED`, `STATUS_UNKNOWN`, `STATUS_PENDING`, `STATUS_ACCEPTED`, `STATUS_REJECTED`, `STATUS_ERROR`. `STATUS_ACCEPTED` does not confirm that the endpoint is reachable or that CIDR rules are enforced.
+        """
+        return pulumi.get(self, "status")
 
 
 @pulumi.output_type
@@ -292,6 +567,2280 @@ class CksClusterOidc(dict):
 
 
 @pulumi.output_type
+class CksClusterPrivateAccess(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "prefixNameIpv4":
+            suggest = "prefix_name_ipv4"
+        elif key == "prefixNameIpv6":
+            suggest = "prefix_name_ipv6"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CksClusterPrivateAccess. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CksClusterPrivateAccess.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CksClusterPrivateAccess.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 prefix_name_ipv4: Optional[_builtins.str] = None,
+                 prefix_name_ipv6: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str prefix_name_ipv4: Name of the IPv4 PRIVATE_ACCESS prefix in the cluster's VPC.
+        :param _builtins.str prefix_name_ipv6: Name of the IPv6 PRIVATE_ACCESS prefix in the cluster's VPC.
+        """
+        if prefix_name_ipv4 is not None:
+            pulumi.set(__self__, "prefix_name_ipv4", prefix_name_ipv4)
+        if prefix_name_ipv6 is not None:
+            pulumi.set(__self__, "prefix_name_ipv6", prefix_name_ipv6)
+
+    @_builtins.property
+    @pulumi.getter(name="prefixNameIpv4")
+    def prefix_name_ipv4(self) -> Optional[_builtins.str]:
+        """
+        Name of the IPv4 PRIVATE_ACCESS prefix in the cluster's VPC.
+        """
+        return pulumi.get(self, "prefix_name_ipv4")
+
+    @_builtins.property
+    @pulumi.getter(name="prefixNameIpv6")
+    def prefix_name_ipv6(self) -> Optional[_builtins.str]:
+        """
+        Name of the IPv6 PRIVATE_ACCESS prefix in the cluster's VPC.
+        """
+        return pulumi.get(self, "prefix_name_ipv6")
+
+
+@pulumi.output_type
+class CksClusterTailscale(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CksClusterTailscale. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CksClusterTailscale.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CksClusterTailscale.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str):
+        """
+        :param _builtins.str client_id: The Tailscale Client ID for the federated identity.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The Tailscale Client ID for the federated identity.
+        """
+        return pulumi.get(self, "client_id")
+
+
+@pulumi.output_type
+class ContainerRegistryAccessConfigurationPolicySets(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "identitySelector":
+            suggest = "identity_selector"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryAccessConfigurationPolicySets. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryAccessConfigurationPolicySets.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryAccessConfigurationPolicySets.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 identity_selector: _builtins.str,
+                 rules: Mapping[str, 'outputs.ContainerRegistryAccessConfigurationPolicySetsRules']):
+        """
+        :param _builtins.str identity_selector: Identity class evaluated by this policy set. Supported values: `COREWEAVE`, `WORKLOAD_FEDERATION`, `ANY_AUTHENTICATED`, `ANONYMOUS`, `COREWEAVE_KUBERNETES`. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+        :param Mapping[str, 'ContainerRegistryAccessConfigurationPolicySetsRulesArgs'] rules: Authoritative rules keyed by stable IDs. Omitted rules are removed.
+        """
+        pulumi.set(__self__, "identity_selector", identity_selector)
+        pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter(name="identitySelector")
+    def identity_selector(self) -> _builtins.str:
+        """
+        Identity class evaluated by this policy set. Supported values: `COREWEAVE`, `WORKLOAD_FEDERATION`, `ANY_AUTHENTICATED`, `ANONYMOUS`, `COREWEAVE_KUBERNETES`. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+        """
+        return pulumi.get(self, "identity_selector")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Mapping[str, 'outputs.ContainerRegistryAccessConfigurationPolicySetsRules']:
+        """
+        Authoritative rules keyed by stable IDs. Omitted rules are removed.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ContainerRegistryAccessConfigurationPolicySetsRules(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str):
+        """
+        :param _builtins.str expression: CEL expression evaluated against the request identity and context.
+        """
+        pulumi.set(__self__, "expression", expression)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        CEL expression evaluated against the request identity and context.
+        """
+        return pulumi.get(self, "expression")
+
+
+@pulumi.output_type
+class ContainerRegistryAccessConfigurationRequestIpAcl(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowCidrs":
+            suggest = "allow_cidrs"
+        elif key == "denyCidrs":
+            suggest = "deny_cidrs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryAccessConfigurationRequestIpAcl. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryAccessConfigurationRequestIpAcl.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryAccessConfigurationRequestIpAcl.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allow_cidrs: Optional[Sequence[_builtins.str]] = None,
+                 deny_cidrs: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] allow_cidrs: Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+        :param Sequence[_builtins.str] deny_cidrs: Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+        """
+        if allow_cidrs is not None:
+            pulumi.set(__self__, "allow_cidrs", allow_cidrs)
+        if deny_cidrs is not None:
+            pulumi.set(__self__, "deny_cidrs", deny_cidrs)
+
+    @_builtins.property
+    @pulumi.getter(name="allowCidrs")
+    def allow_cidrs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+        """
+        return pulumi.get(self, "allow_cidrs")
+
+    @_builtins.property
+    @pulumi.getter(name="denyCidrs")
+    def deny_cidrs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+        """
+        return pulumi.get(self, "deny_cidrs")
+
+
+@pulumi.output_type
+class ContainerRegistryAccessConfigurationTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class ContainerRegistryLifecyclePolicyRules(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "keepNewest":
+            suggest = "keep_newest"
+        elif key == "olderThan":
+            suggest = "older_than"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryLifecyclePolicyRules. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryLifecyclePolicyRules.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryLifecyclePolicyRules.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 regex: _builtins.str,
+                 keep_newest: Optional[_builtins.int] = None,
+                 older_than: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str regex: Go RE2 expression matched against the complete repository name or repository:tag. Matching is anchored to the whole input.
+        :param _builtins.int keep_newest: Number of newest matching images to retain, from 1 to 100.
+        :param _builtins.str older_than: Canonical positive protobuf duration, such as 86400s.
+        """
+        pulumi.set(__self__, "regex", regex)
+        if keep_newest is not None:
+            pulumi.set(__self__, "keep_newest", keep_newest)
+        if older_than is not None:
+            pulumi.set(__self__, "older_than", older_than)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> _builtins.str:
+        """
+        Go RE2 expression matched against the complete repository name or repository:tag. Matching is anchored to the whole input.
+        """
+        return pulumi.get(self, "regex")
+
+    @_builtins.property
+    @pulumi.getter(name="keepNewest")
+    def keep_newest(self) -> Optional[_builtins.int]:
+        """
+        Number of newest matching images to retain, from 1 to 100.
+        """
+        return pulumi.get(self, "keep_newest")
+
+    @_builtins.property
+    @pulumi.getter(name="olderThan")
+    def older_than(self) -> Optional[_builtins.str]:
+        """
+        Canonical positive protobuf duration, such as 86400s.
+        """
+        return pulumi.get(self, "older_than")
+
+
+@pulumi.output_type
+class ContainerRegistryLifecyclePolicyTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceAccessMode(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryNamespaceAccessMode. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryNamespaceAccessMode.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryNamespaceAccessMode.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 mode: Optional[_builtins.str] = None,
+                 reasons: Optional[Sequence[_builtins.str]] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str mode: Effective access mode reported by the server.
+        :param Sequence[_builtins.str] reasons: Server-reported reasons for the effective access mode.
+        :param _builtins.str updated_at: Last update timestamp in RFC3339 format.
+        """
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+        if reasons is not None:
+            pulumi.set(__self__, "reasons", reasons)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        Effective access mode reported by the server.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def reasons(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Server-reported reasons for the effective access mode.
+        """
+        return pulumi.get(self, "reasons")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Last update timestamp in RFC3339 format.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceContentStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "blobCount":
+            suggest = "blob_count"
+        elif key == "manifestCount":
+            suggest = "manifest_count"
+        elif key == "repositoryCount":
+            suggest = "repository_count"
+        elif key == "tagCount":
+            suggest = "tag_count"
+        elif key == "updatedAt":
+            suggest = "updated_at"
+        elif key == "usageBytes":
+            suggest = "usage_bytes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryNamespaceContentStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryNamespaceContentStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryNamespaceContentStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 blob_count: Optional[_builtins.float] = None,
+                 manifest_count: Optional[_builtins.float] = None,
+                 repository_count: Optional[_builtins.float] = None,
+                 tag_count: Optional[_builtins.float] = None,
+                 updated_at: Optional[_builtins.str] = None,
+                 usage_bytes: Optional[_builtins.float] = None):
+        """
+        :param _builtins.float blob_count: Number of stored blobs.
+        :param _builtins.float manifest_count: Number of stored manifests.
+        :param _builtins.float repository_count: Number of repositories.
+        :param _builtins.float tag_count: Number of tags.
+        :param _builtins.str updated_at: Last update timestamp in RFC3339 format.
+        :param _builtins.float usage_bytes: Total stored content size in bytes.
+        """
+        if blob_count is not None:
+            pulumi.set(__self__, "blob_count", blob_count)
+        if manifest_count is not None:
+            pulumi.set(__self__, "manifest_count", manifest_count)
+        if repository_count is not None:
+            pulumi.set(__self__, "repository_count", repository_count)
+        if tag_count is not None:
+            pulumi.set(__self__, "tag_count", tag_count)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+        if usage_bytes is not None:
+            pulumi.set(__self__, "usage_bytes", usage_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="blobCount")
+    def blob_count(self) -> Optional[_builtins.float]:
+        """
+        Number of stored blobs.
+        """
+        return pulumi.get(self, "blob_count")
+
+    @_builtins.property
+    @pulumi.getter(name="manifestCount")
+    def manifest_count(self) -> Optional[_builtins.float]:
+        """
+        Number of stored manifests.
+        """
+        return pulumi.get(self, "manifest_count")
+
+    @_builtins.property
+    @pulumi.getter(name="repositoryCount")
+    def repository_count(self) -> Optional[_builtins.float]:
+        """
+        Number of repositories.
+        """
+        return pulumi.get(self, "repository_count")
+
+    @_builtins.property
+    @pulumi.getter(name="tagCount")
+    def tag_count(self) -> Optional[_builtins.float]:
+        """
+        Number of tags.
+        """
+        return pulumi.get(self, "tag_count")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        Last update timestamp in RFC3339 format.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="usageBytes")
+    def usage_bytes(self) -> Optional[_builtins.float]:
+        """
+        Total stored content size in bytes.
+        """
+        return pulumi.get(self, "usage_bytes")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceCreatedBy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "userUid":
+            suggest = "user_uid"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryNamespaceCreatedBy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryNamespaceCreatedBy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryNamespaceCreatedBy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 user_uid: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str user_uid: CoreWeave user identifier.
+        :param _builtins.str username: CoreWeave username.
+        """
+        if user_uid is not None:
+            pulumi.set(__self__, "user_uid", user_uid)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="userUid")
+    def user_uid(self) -> Optional[_builtins.str]:
+        """
+        CoreWeave user identifier.
+        """
+        return pulumi.get(self, "user_uid")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        CoreWeave username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceInitialAccessConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "policySets":
+            suggest = "policy_sets"
+        elif key == "requestIpAcl":
+            suggest = "request_ip_acl"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryNamespaceInitialAccessConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryNamespaceInitialAccessConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryNamespaceInitialAccessConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 policy_sets: Optional[Mapping[str, 'outputs.ContainerRegistryNamespaceInitialAccessConfigurationPolicySets']] = None,
+                 request_ip_acl: Optional['outputs.ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl'] = None):
+        """
+        :param Mapping[str, 'ContainerRegistryNamespaceInitialAccessConfigurationPolicySetsArgs'] policy_sets: Authoritative policy sets keyed by stable IDs. Omitted entries are removed. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+        :param 'ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAclArgs' request_ip_acl: Optional request filter. At least one allow or deny network is required; omission removes the ACL. An ACL grants no authorization.
+        """
+        if policy_sets is not None:
+            pulumi.set(__self__, "policy_sets", policy_sets)
+        if request_ip_acl is not None:
+            pulumi.set(__self__, "request_ip_acl", request_ip_acl)
+
+    @_builtins.property
+    @pulumi.getter(name="policySets")
+    def policy_sets(self) -> Optional[Mapping[str, 'outputs.ContainerRegistryNamespaceInitialAccessConfigurationPolicySets']]:
+        """
+        Authoritative policy sets keyed by stable IDs. Omitted entries are removed. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+        """
+        return pulumi.get(self, "policy_sets")
+
+    @_builtins.property
+    @pulumi.getter(name="requestIpAcl")
+    def request_ip_acl(self) -> Optional['outputs.ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl']:
+        """
+        Optional request filter. At least one allow or deny network is required; omission removes the ACL. An ACL grants no authorization.
+        """
+        return pulumi.get(self, "request_ip_acl")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceInitialAccessConfigurationPolicySets(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "identitySelector":
+            suggest = "identity_selector"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryNamespaceInitialAccessConfigurationPolicySets. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryNamespaceInitialAccessConfigurationPolicySets.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryNamespaceInitialAccessConfigurationPolicySets.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 identity_selector: _builtins.str,
+                 rules: Mapping[str, 'outputs.ContainerRegistryNamespaceInitialAccessConfigurationPolicySetsRules']):
+        """
+        :param _builtins.str identity_selector: Identity class evaluated by this policy set. Supported values: `COREWEAVE`, `WORKLOAD_FEDERATION`, `ANY_AUTHENTICATED`, `ANONYMOUS`, `COREWEAVE_KUBERNETES`. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+        :param Mapping[str, 'ContainerRegistryNamespaceInitialAccessConfigurationPolicySetsRulesArgs'] rules: Authoritative rules keyed by stable IDs. Omitted rules are removed.
+        """
+        pulumi.set(__self__, "identity_selector", identity_selector)
+        pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter(name="identitySelector")
+    def identity_selector(self) -> _builtins.str:
+        """
+        Identity class evaluated by this policy set. Supported values: `COREWEAVE`, `WORKLOAD_FEDERATION`, `ANY_AUTHENTICATED`, `ANONYMOUS`, `COREWEAVE_KUBERNETES`. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+        """
+        return pulumi.get(self, "identity_selector")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Mapping[str, 'outputs.ContainerRegistryNamespaceInitialAccessConfigurationPolicySetsRules']:
+        """
+        Authoritative rules keyed by stable IDs. Omitted rules are removed.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceInitialAccessConfigurationPolicySetsRules(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str):
+        """
+        :param _builtins.str expression: CEL expression evaluated against the request identity and context.
+        """
+        pulumi.set(__self__, "expression", expression)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        CEL expression evaluated against the request identity and context.
+        """
+        return pulumi.get(self, "expression")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowCidrs":
+            suggest = "allow_cidrs"
+        elif key == "denyCidrs":
+            suggest = "deny_cidrs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allow_cidrs: Optional[Sequence[_builtins.str]] = None,
+                 deny_cidrs: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] allow_cidrs: Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+        :param Sequence[_builtins.str] deny_cidrs: Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+        """
+        if allow_cidrs is not None:
+            pulumi.set(__self__, "allow_cidrs", allow_cidrs)
+        if deny_cidrs is not None:
+            pulumi.set(__self__, "deny_cidrs", deny_cidrs)
+
+    @_builtins.property
+    @pulumi.getter(name="allowCidrs")
+    def allow_cidrs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+        """
+        return pulumi.get(self, "allow_cidrs")
+
+    @_builtins.property
+    @pulumi.getter(name="denyCidrs")
+    def deny_cidrs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+        """
+        return pulumi.get(self, "deny_cidrs")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class ContainerRegistryNamespaceUpdatedBy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "userUid":
+            suggest = "user_uid"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ContainerRegistryNamespaceUpdatedBy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ContainerRegistryNamespaceUpdatedBy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ContainerRegistryNamespaceUpdatedBy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 user_uid: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str user_uid: CoreWeave user identifier.
+        :param _builtins.str username: CoreWeave username.
+        """
+        if user_uid is not None:
+            pulumi.set(__self__, "user_uid", user_uid)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="userUid")
+    def user_uid(self) -> Optional[_builtins.str]:
+        """
+        CoreWeave user identifier.
+        """
+        return pulumi.get(self, "user_uid")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        CoreWeave username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class IamAccessPolicyRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceAccounts":
+            suggest = "service_accounts"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IamAccessPolicyRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IamAccessPolicyRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IamAccessPolicyRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 actions: Sequence[_builtins.str],
+                 groups: Optional[Sequence[_builtins.str]] = None,
+                 service_accounts: Optional[Sequence[_builtins.str]] = None,
+                 users: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] actions: The console action identifiers granted by this rule.
+        :param Sequence[_builtins.str] groups: Canonical group resource names assigned directly to this rule.
+        :param Sequence[_builtins.str] service_accounts: Canonical service account resource names assigned directly to this rule, in `organizations/{organization}/serviceAccounts/{service_account}` format.
+        :param Sequence[_builtins.str] users: Canonical user resource names assigned directly to this rule.
+        """
+        pulumi.set(__self__, "actions", actions)
+        if groups is not None:
+            pulumi.set(__self__, "groups", groups)
+        if service_accounts is not None:
+            pulumi.set(__self__, "service_accounts", service_accounts)
+        if users is not None:
+            pulumi.set(__self__, "users", users)
+
+    @_builtins.property
+    @pulumi.getter
+    def actions(self) -> Sequence[_builtins.str]:
+        """
+        The console action identifiers granted by this rule.
+        """
+        return pulumi.get(self, "actions")
+
+    @_builtins.property
+    @pulumi.getter
+    def groups(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Canonical group resource names assigned directly to this rule.
+        """
+        return pulumi.get(self, "groups")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceAccounts")
+    def service_accounts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Canonical service account resource names assigned directly to this rule, in `organizations/{organization}/serviceAccounts/{service_account}` format.
+        """
+        return pulumi.get(self, "service_accounts")
+
+    @_builtins.property
+    @pulumi.getter
+    def users(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Canonical user resource names assigned directly to this rule.
+        """
+        return pulumi.get(self, "users")
+
+
+@pulumi.output_type
+class InferenceCapacityClaimCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lastUpdateTime":
+            suggest = "last_update_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceCapacityClaimCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceCapacityClaimCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceCapacityClaimCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 last_update_time: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 reason: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str last_update_time: RFC3339 timestamp of the last condition transition.
+        :param _builtins.str message: A human-readable message about the condition's last transition.
+        :param _builtins.str reason: A short, machine-readable reason for the condition's last transition.
+        :param _builtins.str status: The condition status (`True`, `False`, or `Unknown`).
+        :param _builtins.str type: The condition type (e.g. `Ready`, `Progressing`).
+        """
+        if last_update_time is not None:
+            pulumi.set(__self__, "last_update_time", last_update_time)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdateTime")
+    def last_update_time(self) -> Optional[_builtins.str]:
+        """
+        RFC3339 timestamp of the last condition transition.
+        """
+        return pulumi.get(self, "last_update_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        A human-readable message about the condition's last transition.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> Optional[_builtins.str]:
+        """
+        A short, machine-readable reason for the condition's last transition.
+        """
+        return pulumi.get(self, "reason")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        The condition status (`True`, `False`, or `Unknown`).
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The condition type (e.g. `Ready`, `Progressing`).
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class InferenceCapacityClaimResources(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "capacityType":
+            suggest = "capacity_type"
+        elif key == "instanceCount":
+            suggest = "instance_count"
+        elif key == "instanceType":
+            suggest = "instance_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceCapacityClaimResources. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceCapacityClaimResources.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceCapacityClaimResources.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 capacity_type: _builtins.str,
+                 instance_count: _builtins.int,
+                 instance_type: _builtins.str,
+                 zones: Sequence[_builtins.str]):
+        """
+        :param _builtins.str capacity_type: The [capacity type](https://docs.coreweave.com/products/inference/scaling#capacity-claims) for the capacity claim. Must be `CAPACITY_TYPE_MANAGED`.
+        :param _builtins.int instance_count: The number of instances to reserve. Must be at least 1.
+        :param _builtins.str instance_type: The instance type to reserve (e.g. `gb200-4x`). Case-sensitive.
+        :param Sequence[_builtins.str] zones: The availability zones where the capacity claim may use resources from (e.g. `US-WEST-04A`), case-sensitive. At least one is required.
+        """
+        pulumi.set(__self__, "capacity_type", capacity_type)
+        pulumi.set(__self__, "instance_count", instance_count)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "zones", zones)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityType")
+    def capacity_type(self) -> _builtins.str:
+        """
+        The [capacity type](https://docs.coreweave.com/products/inference/scaling#capacity-claims) for the capacity claim. Must be `CAPACITY_TYPE_MANAGED`.
+        """
+        return pulumi.get(self, "capacity_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceCount")
+    def instance_count(self) -> _builtins.int:
+        """
+        The number of instances to reserve. Must be at least 1.
+        """
+        return pulumi.get(self, "instance_count")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        The instance type to reserve (e.g. `gb200-4x`). Case-sensitive.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def zones(self) -> Sequence[_builtins.str]:
+        """
+        The availability zones where the capacity claim may use resources from (e.g. `US-WEST-04A`), case-sensitive. At least one is required.
+        """
+        return pulumi.get(self, "zones")
+
+
+@pulumi.output_type
+class InferenceDeploymentAutoscaling(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "capacityClasses":
+            suggest = "capacity_classes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceDeploymentAutoscaling. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceDeploymentAutoscaling.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceDeploymentAutoscaling.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max: _builtins.int,
+                 min: _builtins.int,
+                 capacity_classes: Optional[Sequence[_builtins.str]] = None,
+                 concurrency: Optional[_builtins.int] = None,
+                 priority: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int max: Maximum number of instances. Must be ≥1.
+        :param _builtins.int min: Minimum number of instances. Must be ≥1.
+        :param Sequence[_builtins.str] capacity_classes: Ordered preference list of [capacity classes](https://docs.coreweave.com/products/inference/scaling#capacity-claims) to use. Order is significant: the first satisfiable class wins. Allowed values: `CAPACITY_CLASS_RESERVED`, `CAPACITY_CLASS_ON_DEMAND`.
+        :param _builtins.int concurrency: Concurrency per instance target (≥1). Controls latency vs throughput tradeoffs.
+        :param _builtins.int priority: Priority for cross-deployment scaling, from 1 to 100. Omit or set to 0 to leave unset. Higher values win when there is contention.
+        """
+        pulumi.set(__self__, "max", max)
+        pulumi.set(__self__, "min", min)
+        if capacity_classes is not None:
+            pulumi.set(__self__, "capacity_classes", capacity_classes)
+        if concurrency is not None:
+            pulumi.set(__self__, "concurrency", concurrency)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> _builtins.int:
+        """
+        Maximum number of instances. Must be ≥1.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> _builtins.int:
+        """
+        Minimum number of instances. Must be ≥1.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter(name="capacityClasses")
+    def capacity_classes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Ordered preference list of [capacity classes](https://docs.coreweave.com/products/inference/scaling#capacity-claims) to use. Order is significant: the first satisfiable class wins. Allowed values: `CAPACITY_CLASS_RESERVED`, `CAPACITY_CLASS_ON_DEMAND`.
+        """
+        return pulumi.get(self, "capacity_classes")
+
+    @_builtins.property
+    @pulumi.getter
+    def concurrency(self) -> Optional[_builtins.int]:
+        """
+        Concurrency per instance target (≥1). Controls latency vs throughput tradeoffs.
+        """
+        return pulumi.get(self, "concurrency")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> Optional[_builtins.int]:
+        """
+        Priority for cross-deployment scaling, from 1 to 100. Omit or set to 0 to leave unset. Higher values win when there is contention.
+        """
+        return pulumi.get(self, "priority")
+
+
+@pulumi.output_type
+class InferenceDeploymentCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lastUpdateTime":
+            suggest = "last_update_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceDeploymentCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceDeploymentCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceDeploymentCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 last_update_time: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 reason: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str last_update_time: RFC3339 timestamp of the last condition transition.
+        :param _builtins.str message: A human-readable message about the condition's last transition.
+        :param _builtins.str reason: A short, machine-readable reason for the condition's last transition.
+        :param _builtins.str status: The condition status (`True`, `False`, or `Unknown`).
+        :param _builtins.str type: The condition type (e.g. `Ready`, `Progressing`).
+        """
+        if last_update_time is not None:
+            pulumi.set(__self__, "last_update_time", last_update_time)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdateTime")
+    def last_update_time(self) -> Optional[_builtins.str]:
+        """
+        RFC3339 timestamp of the last condition transition.
+        """
+        return pulumi.get(self, "last_update_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        A human-readable message about the condition's last transition.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> Optional[_builtins.str]:
+        """
+        A short, machine-readable reason for the condition's last transition.
+        """
+        return pulumi.get(self, "reason")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        The condition status (`True`, `False`, or `Unknown`).
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The condition type (e.g. `Ready`, `Progressing`).
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class InferenceDeploymentHotLoad(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "transitionMode":
+            suggest = "transition_mode"
+        elif key == "pathPrefix":
+            suggest = "path_prefix"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceDeploymentHotLoad. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceDeploymentHotLoad.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceDeploymentHotLoad.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bucket: _builtins.str,
+                 transition_mode: _builtins.str,
+                 path_prefix: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str bucket: CoreWeave Object Storage bucket holding checkpoint snapshots.
+        :param _builtins.str transition_mode: Request transition mode during checkpoint swaps. Use TRANSITION*MODE*ASYNC.
+        :param _builtins.str path_prefix: Path prefix holding snapshots. Defaults to an empty string (bucket root). The snapshot identity is appended to this prefix.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "transition_mode", transition_mode)
+        if path_prefix is not None:
+            pulumi.set(__self__, "path_prefix", path_prefix)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        CoreWeave Object Storage bucket holding checkpoint snapshots.
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="transitionMode")
+    def transition_mode(self) -> _builtins.str:
+        """
+        Request transition mode during checkpoint swaps. Use TRANSITION*MODE*ASYNC.
+        """
+        return pulumi.get(self, "transition_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="pathPrefix")
+    def path_prefix(self) -> Optional[_builtins.str]:
+        """
+        Path prefix holding snapshots. Defaults to an empty string (bucket root). The snapshot identity is appended to this prefix.
+        """
+        return pulumi.get(self, "path_prefix")
+
+
+@pulumi.output_type
+class InferenceDeploymentModel(dict):
+    def __init__(__self__, *,
+                 bucket: _builtins.str,
+                 name: _builtins.str,
+                 path: _builtins.str):
+        """
+        :param _builtins.str bucket: The CAIOS bucket the model is stored in. The inference service account must have [bucket access](https://docs.coreweave.com/products/inference/models#grant-inference-access-to-your-bucket).
+        :param _builtins.str name: The model name used in API requests (e.g. the `/models` endpoint). Length must be 4-63 characters.
+        :param _builtins.str path: The CAIOS path to the model and its configuration files.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        The CAIOS bucket the model is stored in. The inference service account must have [bucket access](https://docs.coreweave.com/products/inference/models#grant-inference-access-to-your-bucket).
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The model name used in API requests (e.g. the `/models` endpoint). Length must be 4-63 characters.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        The CAIOS path to the model and its configuration files.
+        """
+        return pulumi.get(self, "path")
+
+
+@pulumi.output_type
+class InferenceDeploymentPd(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "prefillAutoscaling":
+            suggest = "prefill_autoscaling"
+        elif key == "prefillResources":
+            suggest = "prefill_resources"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceDeploymentPd. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceDeploymentPd.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceDeploymentPd.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 prefill_autoscaling: 'outputs.InferenceDeploymentPdPrefillAutoscaling',
+                 prefill_resources: 'outputs.InferenceDeploymentPdPrefillResources'):
+        """
+        :param 'InferenceDeploymentPdPrefillAutoscalingArgs' prefill_autoscaling: Autoscaling configuration for the prefill pool. The deployment-wide `autoscaling.priority` applies to both pools. The prefill pool uses the API default capacity classes and does not inherit `autoscaling.capacity_classes`.
+        :param 'InferenceDeploymentPdPrefillResourcesArgs' prefill_resources: GPU resource configuration for the prefill pool.
+        """
+        pulumi.set(__self__, "prefill_autoscaling", prefill_autoscaling)
+        pulumi.set(__self__, "prefill_resources", prefill_resources)
+
+    @_builtins.property
+    @pulumi.getter(name="prefillAutoscaling")
+    def prefill_autoscaling(self) -> 'outputs.InferenceDeploymentPdPrefillAutoscaling':
+        """
+        Autoscaling configuration for the prefill pool. The deployment-wide `autoscaling.priority` applies to both pools. The prefill pool uses the API default capacity classes and does not inherit `autoscaling.capacity_classes`.
+        """
+        return pulumi.get(self, "prefill_autoscaling")
+
+    @_builtins.property
+    @pulumi.getter(name="prefillResources")
+    def prefill_resources(self) -> 'outputs.InferenceDeploymentPdPrefillResources':
+        """
+        GPU resource configuration for the prefill pool.
+        """
+        return pulumi.get(self, "prefill_resources")
+
+
+@pulumi.output_type
+class InferenceDeploymentPdPrefillAutoscaling(dict):
+    def __init__(__self__, *,
+                 max: _builtins.int,
+                 min: _builtins.int,
+                 concurrency: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int max: Maximum number of prefill instances. Must be ≥1.
+        :param _builtins.int min: Minimum number of prefill instances. Must be ≥1.
+        :param _builtins.int concurrency: Concurrency per prefill instance target (≥1).
+        """
+        pulumi.set(__self__, "max", max)
+        pulumi.set(__self__, "min", min)
+        if concurrency is not None:
+            pulumi.set(__self__, "concurrency", concurrency)
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> _builtins.int:
+        """
+        Maximum number of prefill instances. Must be ≥1.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> _builtins.int:
+        """
+        Minimum number of prefill instances. Must be ≥1.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter
+    def concurrency(self) -> Optional[_builtins.int]:
+        """
+        Concurrency per prefill instance target (≥1).
+        """
+        return pulumi.get(self, "concurrency")
+
+
+@pulumi.output_type
+class InferenceDeploymentPdPrefillResources(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "gpuCount":
+            suggest = "gpu_count"
+        elif key == "instanceType":
+            suggest = "instance_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceDeploymentPdPrefillResources. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceDeploymentPdPrefillResources.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceDeploymentPdPrefillResources.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 gpu_count: _builtins.int,
+                 instance_type: _builtins.str):
+        """
+        :param _builtins.int gpu_count: Number of GPUs per prefill instance. Must be one of: 1, 2, 4, 8, 16, 32, 64. Values above 16 require an enabled organization.
+        :param _builtins.str instance_type: The instance type to use for prefill workers.
+        """
+        pulumi.set(__self__, "gpu_count", gpu_count)
+        pulumi.set(__self__, "instance_type", instance_type)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuCount")
+    def gpu_count(self) -> _builtins.int:
+        """
+        Number of GPUs per prefill instance. Must be one of: 1, 2, 4, 8, 16, 32, 64. Values above 16 require an enabled organization.
+        """
+        return pulumi.get(self, "gpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        The instance type to use for prefill workers.
+        """
+        return pulumi.get(self, "instance_type")
+
+
+@pulumi.output_type
+class InferenceDeploymentResources(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "gpuCount":
+            suggest = "gpu_count"
+        elif key == "instanceType":
+            suggest = "instance_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceDeploymentResources. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceDeploymentResources.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceDeploymentResources.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 gpu_count: _builtins.int,
+                 instance_type: _builtins.str):
+        """
+        :param _builtins.int gpu_count: Number of GPUs per instance. Must be one of: 1, 2, 4, 8, 16, 32, 64. Values above 16 require an enabled organization.
+        :param _builtins.str instance_type: The instance type to use.
+        """
+        pulumi.set(__self__, "gpu_count", gpu_count)
+        pulumi.set(__self__, "instance_type", instance_type)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuCount")
+    def gpu_count(self) -> _builtins.int:
+        """
+        Number of GPUs per instance. Must be one of: 1, 2, 4, 8, 16, 32, 64. Values above 16 require an enabled organization.
+        """
+        return pulumi.get(self, "gpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        The instance type to use.
+        """
+        return pulumi.get(self, "instance_type")
+
+
+@pulumi.output_type
+class InferenceDeploymentRuntime(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "engineConfig":
+            suggest = "engine_config"
+        elif key == "engineEnv":
+            suggest = "engine_env"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceDeploymentRuntime. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceDeploymentRuntime.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceDeploymentRuntime.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 engine: _builtins.str,
+                 engine_config: Optional[Mapping[str, _builtins.str]] = None,
+                 engine_env: Optional[Mapping[str, _builtins.str]] = None,
+                 version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str engine: The inference engine to use.
+        :param Mapping[str, _builtins.str] engine_config: Engine-specific configuration key/value pairs.
+        :param Mapping[str, _builtins.str] engine_env: Engine-specific environment variables to inject into the model runtime container. Variable names must come from the selected engine version's server-side allow list, exposed by `data.coreweave_inference_deployment_parameters.<name>.runtime_engine_options[<engine>].versions[<version>].env_options`; unsupported names are rejected by the API.
+        :param _builtins.str version: The version of the engine. If not set, defaults to the latest available version. Must follow semver format (e.g. `1.2.3`).
+        """
+        pulumi.set(__self__, "engine", engine)
+        if engine_config is not None:
+            pulumi.set(__self__, "engine_config", engine_config)
+        if engine_env is not None:
+            pulumi.set(__self__, "engine_env", engine_env)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def engine(self) -> _builtins.str:
+        """
+        The inference engine to use.
+        """
+        return pulumi.get(self, "engine")
+
+    @_builtins.property
+    @pulumi.getter(name="engineConfig")
+    def engine_config(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Engine-specific configuration key/value pairs.
+        """
+        return pulumi.get(self, "engine_config")
+
+    @_builtins.property
+    @pulumi.getter(name="engineEnv")
+    def engine_env(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Engine-specific environment variables to inject into the model runtime container. Variable names must come from the selected engine version's server-side allow list, exposed by `data.coreweave_inference_deployment_parameters.<name>.runtime_engine_options[<engine>].versions[<version>].env_options`; unsupported names are rejected by the API.
+        """
+        return pulumi.get(self, "engine_env")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        The version of the engine. If not set, defaults to the latest available version. Must follow semver format (e.g. `1.2.3`).
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class InferenceDeploymentTraffic(dict):
+    def __init__(__self__, *,
+                 weight: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int weight: Traffic weight (0-1000). Values are normalized into percentages across deployments with the same model name.
+        """
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> Optional[_builtins.int]:
+        """
+        Traffic weight (0-1000). Values are normalized into percentages across deployments with the same model name.
+        """
+        return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class InferenceGatewayAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "weightsAndBiases":
+            suggest = "weights_and_biases"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceGatewayAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceGatewayAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceGatewayAuth.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 coreweave: Optional['outputs.InferenceGatewayAuthCoreweave'] = None,
+                 weights_and_biases: Optional['outputs.InferenceGatewayAuthWeightsAndBiases'] = None):
+        """
+        :param 'InferenceGatewayAuthCoreweaveArgs' coreweave: Use CoreWeave IAM authentication.
+        :param 'InferenceGatewayAuthWeightsAndBiasesArgs' weights_and_biases: Use [Weights & Biases authentication](https://docs.coreweave.com/products/inference/gateways#w&b-authentication).
+        """
+        if coreweave is not None:
+            pulumi.set(__self__, "coreweave", coreweave)
+        if weights_and_biases is not None:
+            pulumi.set(__self__, "weights_and_biases", weights_and_biases)
+
+    @_builtins.property
+    @pulumi.getter
+    def coreweave(self) -> Optional['outputs.InferenceGatewayAuthCoreweave']:
+        """
+        Use CoreWeave IAM authentication.
+        """
+        return pulumi.get(self, "coreweave")
+
+    @_builtins.property
+    @pulumi.getter(name="weightsAndBiases")
+    def weights_and_biases(self) -> Optional['outputs.InferenceGatewayAuthWeightsAndBiases']:
+        """
+        Use [Weights & Biases authentication](https://docs.coreweave.com/products/inference/gateways#w&b-authentication).
+        """
+        return pulumi.get(self, "weights_and_biases")
+
+
+@pulumi.output_type
+class InferenceGatewayAuthCoreweave(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class InferenceGatewayAuthWeightsAndBiases(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "apiKey":
+            suggest = "api_key"
+        elif key == "enableRateLimiting":
+            suggest = "enable_rate_limiting"
+        elif key == "enableUsageReports":
+            suggest = "enable_usage_reports"
+        elif key == "serverUrl":
+            suggest = "server_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceGatewayAuthWeightsAndBiases. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceGatewayAuthWeightsAndBiases.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceGatewayAuthWeightsAndBiases.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 api_key: Optional[_builtins.str] = None,
+                 enable_rate_limiting: Optional[_builtins.bool] = None,
+                 enable_usage_reports: Optional[_builtins.bool] = None,
+                 server_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str api_key: The organization API key for Weights & Biases. Requires `server_url` to also be set.
+        :param _builtins.bool enable_rate_limiting: Whether to enable Weights & Biases controlled rate limiting.
+        :param _builtins.bool enable_usage_reports: Whether to send usage data to Weights & Biases.
+        :param _builtins.str server_url: The Weights & Biases server URL. Defaults to the shared SaaS instance if not set.
+        """
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if enable_rate_limiting is not None:
+            pulumi.set(__self__, "enable_rate_limiting", enable_rate_limiting)
+        if enable_usage_reports is not None:
+            pulumi.set(__self__, "enable_usage_reports", enable_usage_reports)
+        if server_url is not None:
+            pulumi.set(__self__, "server_url", server_url)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> Optional[_builtins.str]:
+        """
+        The organization API key for Weights & Biases. Requires `server_url` to also be set.
+        """
+        return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter(name="enableRateLimiting")
+    def enable_rate_limiting(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable Weights & Biases controlled rate limiting.
+        """
+        return pulumi.get(self, "enable_rate_limiting")
+
+    @_builtins.property
+    @pulumi.getter(name="enableUsageReports")
+    def enable_usage_reports(self) -> Optional[_builtins.bool]:
+        """
+        Whether to send usage data to Weights & Biases.
+        """
+        return pulumi.get(self, "enable_usage_reports")
+
+    @_builtins.property
+    @pulumi.getter(name="serverUrl")
+    def server_url(self) -> Optional[_builtins.str]:
+        """
+        The Weights & Biases server URL. Defaults to the shared SaaS instance if not set.
+        """
+        return pulumi.get(self, "server_url")
+
+
+@pulumi.output_type
+class InferenceGatewayCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lastUpdateTime":
+            suggest = "last_update_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceGatewayCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceGatewayCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceGatewayCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 last_update_time: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 reason: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str last_update_time: RFC3339 timestamp of the last condition transition.
+        :param _builtins.str message: A human-readable message about the condition's last transition.
+        :param _builtins.str reason: A short, machine-readable reason for the condition's last transition.
+        :param _builtins.str status: The condition status (`True`, `False`, or `Unknown`).
+        :param _builtins.str type: The condition type (e.g. `Ready`, `Progressing`).
+        """
+        if last_update_time is not None:
+            pulumi.set(__self__, "last_update_time", last_update_time)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdateTime")
+    def last_update_time(self) -> Optional[_builtins.str]:
+        """
+        RFC3339 timestamp of the last condition transition.
+        """
+        return pulumi.get(self, "last_update_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        A human-readable message about the condition's last transition.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> Optional[_builtins.str]:
+        """
+        A short, machine-readable reason for the condition's last transition.
+        """
+        return pulumi.get(self, "reason")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        The condition status (`True`, `False`, or `Unknown`).
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The condition type (e.g. `Ready`, `Progressing`).
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class InferenceGatewayEndpointConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalDns":
+            suggest = "additional_dns"
+        elif key == "allowedSourceIpRanges":
+            suggest = "allowed_source_ip_ranges"
+        elif key == "edgeProxyMode":
+            suggest = "edge_proxy_mode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceGatewayEndpointConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceGatewayEndpointConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceGatewayEndpointConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_dns: Optional[Sequence[_builtins.str]] = None,
+                 allowed_source_ip_ranges: Optional[Sequence[_builtins.str]] = None,
+                 edge_proxy_mode: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] additional_dns: Additional DNS names for the gateway endpoint. These DNS names must be manually configured to point to the gateway endpoint.
+        :param Sequence[_builtins.str] allowed_source_ip_ranges: Client source IP ranges permitted to reach the gateway, in CIDR notation (IPv4 or IPv6). Up to 50 entries; an empty list applies no source restriction. Use a full-length prefix for a single address (e.g. `203.0.113.5/32`).
+        :param _builtins.str edge_proxy_mode: How client traffic reaches the gateway. Must be one of: `EDGE_PROXY_MODE_MANAGED` (traffic is proxied through CoreWeave's managed edge network: DDoS mitigation and WAF, with TLS terminated at the edge and the origin address kept out of public DNS) or `EDGE_PROXY_MODE_DIRECT` (clients connect straight to the gateway's load balancer, with no edge filtering and the load balancer address published in DNS). When unset, the platform default (currently `EDGE_PROXY_MODE_MANAGED`) applies.
+        """
+        if additional_dns is not None:
+            pulumi.set(__self__, "additional_dns", additional_dns)
+        if allowed_source_ip_ranges is not None:
+            pulumi.set(__self__, "allowed_source_ip_ranges", allowed_source_ip_ranges)
+        if edge_proxy_mode is not None:
+            pulumi.set(__self__, "edge_proxy_mode", edge_proxy_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalDns")
+    def additional_dns(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Additional DNS names for the gateway endpoint. These DNS names must be manually configured to point to the gateway endpoint.
+        """
+        return pulumi.get(self, "additional_dns")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedSourceIpRanges")
+    def allowed_source_ip_ranges(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Client source IP ranges permitted to reach the gateway, in CIDR notation (IPv4 or IPv6). Up to 50 entries; an empty list applies no source restriction. Use a full-length prefix for a single address (e.g. `203.0.113.5/32`).
+        """
+        return pulumi.get(self, "allowed_source_ip_ranges")
+
+    @_builtins.property
+    @pulumi.getter(name="edgeProxyMode")
+    def edge_proxy_mode(self) -> Optional[_builtins.str]:
+        """
+        How client traffic reaches the gateway. Must be one of: `EDGE_PROXY_MODE_MANAGED` (traffic is proxied through CoreWeave's managed edge network: DDoS mitigation and WAF, with TLS terminated at the edge and the origin address kept out of public DNS) or `EDGE_PROXY_MODE_DIRECT` (clients connect straight to the gateway's load balancer, with no edge filtering and the load balancer address published in DNS). When unset, the platform default (currently `EDGE_PROXY_MODE_MANAGED`) applies.
+        """
+        return pulumi.get(self, "edge_proxy_mode")
+
+
+@pulumi.output_type
+class InferenceGatewayRouting(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bodyBased":
+            suggest = "body_based"
+        elif key == "headerBased":
+            suggest = "header_based"
+        elif key == "pathBased":
+            suggest = "path_based"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceGatewayRouting. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceGatewayRouting.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceGatewayRouting.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 body_based: Optional['outputs.InferenceGatewayRoutingBodyBased'] = None,
+                 header_based: Optional['outputs.InferenceGatewayRoutingHeaderBased'] = None,
+                 path_based: Optional['outputs.InferenceGatewayRoutingPathBased'] = None):
+        """
+        :param 'InferenceGatewayRoutingBodyBasedArgs' body_based: Body-based routing configuration. Routes requests based on the request body content.
+        :param 'InferenceGatewayRoutingHeaderBasedArgs' header_based: Header-based routing configuration. Routes requests using a header value to match the model by name.
+        :param 'InferenceGatewayRoutingPathBasedArgs' path_based: Path-based routing configuration. Routes requests based on the URL path.
+        """
+        if body_based is not None:
+            pulumi.set(__self__, "body_based", body_based)
+        if header_based is not None:
+            pulumi.set(__self__, "header_based", header_based)
+        if path_based is not None:
+            pulumi.set(__self__, "path_based", path_based)
+
+    @_builtins.property
+    @pulumi.getter(name="bodyBased")
+    def body_based(self) -> Optional['outputs.InferenceGatewayRoutingBodyBased']:
+        """
+        Body-based routing configuration. Routes requests based on the request body content.
+        """
+        return pulumi.get(self, "body_based")
+
+    @_builtins.property
+    @pulumi.getter(name="headerBased")
+    def header_based(self) -> Optional['outputs.InferenceGatewayRoutingHeaderBased']:
+        """
+        Header-based routing configuration. Routes requests using a header value to match the model by name.
+        """
+        return pulumi.get(self, "header_based")
+
+    @_builtins.property
+    @pulumi.getter(name="pathBased")
+    def path_based(self) -> Optional['outputs.InferenceGatewayRoutingPathBased']:
+        """
+        Path-based routing configuration. Routes requests based on the URL path.
+        """
+        return pulumi.get(self, "path_based")
+
+
+@pulumi.output_type
+class InferenceGatewayRoutingBodyBased(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "apiType":
+            suggest = "api_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceGatewayRoutingBodyBased. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceGatewayRoutingBodyBased.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceGatewayRoutingBodyBased.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 api_type: _builtins.str):
+        """
+        :param _builtins.str api_type: The well-known API type for routing. Must be one of: `API_TYPE_OPENAI`.
+        """
+        pulumi.set(__self__, "api_type", api_type)
+
+    @_builtins.property
+    @pulumi.getter(name="apiType")
+    def api_type(self) -> _builtins.str:
+        """
+        The well-known API type for routing. Must be one of: `API_TYPE_OPENAI`.
+        """
+        return pulumi.get(self, "api_type")
+
+
+@pulumi.output_type
+class InferenceGatewayRoutingHeaderBased(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "headerName":
+            suggest = "header_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceGatewayRoutingHeaderBased. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceGatewayRoutingHeaderBased.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceGatewayRoutingHeaderBased.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 header_name: _builtins.str):
+        """
+        :param _builtins.str header_name: The name of the header to use for routing.
+        """
+        pulumi.set(__self__, "header_name", header_name)
+
+    @_builtins.property
+    @pulumi.getter(name="headerName")
+    def header_name(self) -> _builtins.str:
+        """
+        The name of the header to use for routing.
+        """
+        return pulumi.get(self, "header_name")
+
+
+@pulumi.output_type
+class InferenceGatewayRoutingPathBased(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class InferenceHotLoadCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lastUpdateTime":
+            suggest = "last_update_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceHotLoadCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceHotLoadCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceHotLoadCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 last_update_time: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 reason: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str last_update_time: Last condition update in RFC3339.
+        :param _builtins.str message: Condition details.
+        :param _builtins.str reason: Machine-readable condition reason.
+        :param _builtins.str status: Condition status.
+        :param _builtins.str type: Condition type.
+        """
+        if last_update_time is not None:
+            pulumi.set(__self__, "last_update_time", last_update_time)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdateTime")
+    def last_update_time(self) -> Optional[_builtins.str]:
+        """
+        Last condition update in RFC3339.
+        """
+        return pulumi.get(self, "last_update_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Condition details.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> Optional[_builtins.str]:
+        """
+        Machine-readable condition reason.
+        """
+        return pulumi.get(self, "reason")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        Condition status.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Condition type.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class InferenceHotLoadIncrementalSnapshotMetadata(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "checksumFormat":
+            suggest = "checksum_format"
+        elif key == "compressionFormat":
+            suggest = "compression_format"
+        elif key == "previousSnapshotIdentity":
+            suggest = "previous_snapshot_identity"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceHotLoadIncrementalSnapshotMetadata. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceHotLoadIncrementalSnapshotMetadata.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceHotLoadIncrementalSnapshotMetadata.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 checksum_format: _builtins.str,
+                 compression_format: _builtins.str,
+                 previous_snapshot_identity: _builtins.str):
+        """
+        :param _builtins.str checksum_format: Snapshot integrity checksum: CHECKSUM*FORMAT*ADLER32.
+        :param _builtins.str compression_format: Incremental snapshot compression: COMPRESSION*FORMAT*ZSTD.
+        :param _builtins.str previous_snapshot_identity: Identity of the predecessor snapshot.
+        """
+        pulumi.set(__self__, "checksum_format", checksum_format)
+        pulumi.set(__self__, "compression_format", compression_format)
+        pulumi.set(__self__, "previous_snapshot_identity", previous_snapshot_identity)
+
+    @_builtins.property
+    @pulumi.getter(name="checksumFormat")
+    def checksum_format(self) -> _builtins.str:
+        """
+        Snapshot integrity checksum: CHECKSUM*FORMAT*ADLER32.
+        """
+        return pulumi.get(self, "checksum_format")
+
+    @_builtins.property
+    @pulumi.getter(name="compressionFormat")
+    def compression_format(self) -> _builtins.str:
+        """
+        Incremental snapshot compression: COMPRESSION*FORMAT*ZSTD.
+        """
+        return pulumi.get(self, "compression_format")
+
+    @_builtins.property
+    @pulumi.getter(name="previousSnapshotIdentity")
+    def previous_snapshot_identity(self) -> _builtins.str:
+        """
+        Identity of the predecessor snapshot.
+        """
+        return pulumi.get(self, "previous_snapshot_identity")
+
+
+@pulumi.output_type
+class InferenceHotLoadSnapshotChain(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "checksumFormat":
+            suggest = "checksum_format"
+        elif key == "compressionFormat":
+            suggest = "compression_format"
+        elif key == "hotLoadId":
+            suggest = "hot_load_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InferenceHotLoadSnapshotChain. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InferenceHotLoadSnapshotChain.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InferenceHotLoadSnapshotChain.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 checksum_format: Optional[_builtins.str] = None,
+                 compression_format: Optional[_builtins.str] = None,
+                 hot_load_id: Optional[_builtins.str] = None,
+                 identity: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str checksum_format: Checksum format.
+        :param _builtins.str compression_format: Compression format.
+        :param _builtins.str hot_load_id: Operation that introduced this snapshot.
+        :param _builtins.str identity: Snapshot identity.
+        :param _builtins.str type: Snapshot type.
+        """
+        if checksum_format is not None:
+            pulumi.set(__self__, "checksum_format", checksum_format)
+        if compression_format is not None:
+            pulumi.set(__self__, "compression_format", compression_format)
+        if hot_load_id is not None:
+            pulumi.set(__self__, "hot_load_id", hot_load_id)
+        if identity is not None:
+            pulumi.set(__self__, "identity", identity)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="checksumFormat")
+    def checksum_format(self) -> Optional[_builtins.str]:
+        """
+        Checksum format.
+        """
+        return pulumi.get(self, "checksum_format")
+
+    @_builtins.property
+    @pulumi.getter(name="compressionFormat")
+    def compression_format(self) -> Optional[_builtins.str]:
+        """
+        Compression format.
+        """
+        return pulumi.get(self, "compression_format")
+
+    @_builtins.property
+    @pulumi.getter(name="hotLoadId")
+    def hot_load_id(self) -> Optional[_builtins.str]:
+        """
+        Operation that introduced this snapshot.
+        """
+        return pulumi.get(self, "hot_load_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def identity(self) -> Optional[_builtins.str]:
+        """
+        Snapshot identity.
+        """
+        return pulumi.get(self, "identity")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Snapshot type.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
 class NetworkingVpcDhcp(dict):
     def __init__(__self__, *,
                  dns: Optional['outputs.NetworkingVpcDhcpDns'] = None):
@@ -312,13 +2861,42 @@ class NetworkingVpcDhcp(dict):
 
 @pulumi.output_type
 class NetworkingVpcDhcpDns(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "searchDomains":
+            suggest = "search_domains"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NetworkingVpcDhcpDns. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NetworkingVpcDhcpDns.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NetworkingVpcDhcpDns.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
+                 search_domains: Optional[Sequence[_builtins.str]] = None,
                  servers: Optional[Sequence[_builtins.str]] = None):
         """
+        :param Sequence[_builtins.str] search_domains: The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
         :param Sequence[_builtins.str] servers: The DNS servers to be used by DHCP clients within the VPC.
         """
+        if search_domains is not None:
+            pulumi.set(__self__, "search_domains", search_domains)
         if servers is not None:
             pulumi.set(__self__, "servers", servers)
+
+    @_builtins.property
+    @pulumi.getter(name="searchDomains")
+    def search_domains(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+        """
+        return pulumi.get(self, "search_domains")
 
     @_builtins.property
     @pulumi.getter
@@ -506,9 +3084,15 @@ class NetworkingVpcIngress(dict):
 class NetworkingVpcVpcPrefix(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
-                 value: _builtins.str):
+                 value: _builtins.str,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str type: The intended use of the prefix. Must be one of: `PRIVATE_ACCESS`, `POD`, `SERVICE`, `LOAD_BALANCER`. Omit this attribute instead of setting `UNSPECIFIED`. When omitted on creation, the prefix has no type; when omitted on update, its existing type is preserved, including an untyped value, so unrelated changes do not invalidate references filtered by type. Prefix type changes are submitted as in-place updates and validated by the VPC API. Unsupported changes return an error during apply; they do not automatically replace the VPC. To change an immutable type, remove the prefix and apply, then re-add it with the new type and apply again. First remove any dependencies that prevent deleting the prefix; this can disrupt workloads using it.
+        """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
@@ -519,6 +3103,141 @@ class NetworkingVpcVpcPrefix(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The intended use of the prefix. Must be one of: `PRIVATE_ACCESS`, `POD`, `SERVICE`, `LOAD_BALANCER`. Omit this attribute instead of setting `UNSPECIFIED`. When omitted on creation, the prefix has no type; when omitted on update, its existing type is preserved, including an untyped value, so unrelated changes do not invalidate references filtered by type. Prefix type changes are submitted as in-place updates and validated by the VPC API. Unsupported changes return an error during apply; they do not automatically replace the VPC. To change an immutable type, remove the prefix and apply, then re-add it with the new type and apply again. First remove any dependencies that prevent deleting the prefix; this can disrupt workloads using it.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class ObjectStorageBucketInventoryDestination(dict):
+    def __init__(__self__, *,
+                 bucket: 'outputs.ObjectStorageBucketInventoryDestinationBucket'):
+        """
+        :param 'ObjectStorageBucketInventoryDestinationBucketArgs' bucket: Required. Destination bucket for the report (may equal the source bucket).
+        """
+        pulumi.set(__self__, "bucket", bucket)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> 'outputs.ObjectStorageBucketInventoryDestinationBucket':
+        """
+        Required. Destination bucket for the report (may equal the source bucket).
+        """
+        return pulumi.get(self, "bucket")
+
+
+@pulumi.output_type
+class ObjectStorageBucketInventoryDestinationBucket(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bucketArn":
+            suggest = "bucket_arn"
+        elif key == "accountId":
+            suggest = "account_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObjectStorageBucketInventoryDestinationBucket. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObjectStorageBucketInventoryDestinationBucket.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObjectStorageBucketInventoryDestinationBucket.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bucket_arn: _builtins.str,
+                 format: _builtins.str,
+                 account_id: Optional[_builtins.str] = None,
+                 prefix: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str bucket_arn: ARN of the destination bucket.
+        :param _builtins.str format: Output format: `CSV`, `TSV`, `JSON`, `ORC`, or `Parquet`.
+        :param _builtins.str account_id: Account ID of the destination bucket owner.
+        :param _builtins.str prefix: Prefix prepended to the report output path.
+        """
+        pulumi.set(__self__, "bucket_arn", bucket_arn)
+        pulumi.set(__self__, "format", format)
+        if account_id is not None:
+            pulumi.set(__self__, "account_id", account_id)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketArn")
+    def bucket_arn(self) -> _builtins.str:
+        """
+        ARN of the destination bucket.
+        """
+        return pulumi.get(self, "bucket_arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def format(self) -> _builtins.str:
+        """
+        Output format: `CSV`, `TSV`, `JSON`, `ORC`, or `Parquet`.
+        """
+        return pulumi.get(self, "format")
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> Optional[_builtins.str]:
+        """
+        Account ID of the destination bucket owner.
+        """
+        return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        Prefix prepended to the report output path.
+        """
+        return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class ObjectStorageBucketInventoryFilter(dict):
+    def __init__(__self__, *,
+                 prefix: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str prefix: Source-object prefix to filter on.
+        """
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        Source-object prefix to filter on.
+        """
+        return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class ObjectStorageBucketInventorySchedule(dict):
+    def __init__(__self__, *,
+                 frequency: _builtins.str):
+        """
+        :param _builtins.str frequency: How frequently the report is generated: `Daily` or `Weekly`.
+        """
+        pulumi.set(__self__, "frequency", frequency)
+
+    @_builtins.property
+    @pulumi.getter
+    def frequency(self) -> _builtins.str:
+        """
+        How frequently the report is generated: `Daily` or `Weekly`.
+        """
+        return pulumi.get(self, "frequency")
 
 
 @pulumi.output_type
@@ -557,7 +3276,7 @@ class ObjectStorageBucketLifecycleConfigurationRule(dict):
         """
         :param _builtins.str status: Rule status: Enabled or Disabled
         :param _builtins.str id: Unique identifier for the rule
-        :param _builtins.str prefix: Object key prefix to which the rule applies
+        :param _builtins.str prefix: Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
         """
         pulumi.set(__self__, "status", status)
         if abort_incomplete_multipart_upload is not None:
@@ -620,9 +3339,10 @@ class ObjectStorageBucketLifecycleConfigurationRule(dict):
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""Use filter.prefix instead. CoreWeave AI Object Storage now rejects PutBucketLifecycleConfiguration requests that include this deprecated S3 field, so the provider no longer sends it on the wire. Any value set here is retained in state for backwards compatibility (the rule's id is used to match a rule to its preserved value across refreshes; rules without an id rely on positional alignment) but is otherwise ignored.""")
     def prefix(self) -> Optional[_builtins.str]:
         """
-        Object key prefix to which the rule applies
+        Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
         """
         return pulumi.get(self, "prefix")
 
@@ -1118,8 +3838,8 @@ class ObjectStorageOrganizationAccessPolicyStatement(dict):
         :param Sequence[_builtins.str] actions: Defines which operations the policy allows or denies. Organization access policies can include actions from two APIs - S3 (s3:*) and AI Object Storage API (cwobject:*). You can use wildcards (like s3:* or cwobject:*) to cover multiple actions at once.
         :param _builtins.str effect: Must be either Allow or Deny (case-sensitive). Determines whether the statement grants or denies the specified actions on the listed resources for the designated principals. By default, all access is denied.
         :param _builtins.str name: A short, human-readable identifier for this specific policy statement, similar to Sid in bucket access policies.
-        :param Sequence[_builtins.str] principals: Defines which users, roles, or groups the policy applies to. Only short-form identifiers are supported. If you use a full ARN, the policy will fail with an error. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/concepts/policies/organization-policies#resources) for guidelines on defining principals.
-        :param Sequence[_builtins.str] resources: Defines which resources the policy applies to. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/concepts/policies/organization-policies#resources) for guidelines on defining resources.
+        :param Sequence[_builtins.str] principals: Defines which users, roles, or groups the policy applies to. Only short-form identifiers are supported. If you use a full ARN, the policy will fail with an error. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/auth-access/organization-policies/about) for guidelines on defining principals.
+        :param Sequence[_builtins.str] resources: Defines which resources the policy applies to. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/auth-access/organization-policies/about) for guidelines on defining resources.
         """
         pulumi.set(__self__, "actions", actions)
         pulumi.set(__self__, "effect", effect)
@@ -1155,7 +3875,7 @@ class ObjectStorageOrganizationAccessPolicyStatement(dict):
     @pulumi.getter
     def principals(self) -> Sequence[_builtins.str]:
         """
-        Defines which users, roles, or groups the policy applies to. Only short-form identifiers are supported. If you use a full ARN, the policy will fail with an error. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/concepts/policies/organization-policies#resources) for guidelines on defining principals.
+        Defines which users, roles, or groups the policy applies to. Only short-form identifiers are supported. If you use a full ARN, the policy will fail with an error. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/auth-access/organization-policies/about) for guidelines on defining principals.
         """
         return pulumi.get(self, "principals")
 
@@ -1163,9 +3883,3084 @@ class ObjectStorageOrganizationAccessPolicyStatement(dict):
     @pulumi.getter
     def resources(self) -> Sequence[_builtins.str]:
         """
-        Defines which resources the policy applies to. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/concepts/policies/organization-policies#resources) for guidelines on defining resources.
+        Defines which resources the policy applies to. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/auth-access/organization-policies/about) for guidelines on defining resources.
         """
         return pulumi.get(self, "resources")
+
+
+@pulumi.output_type
+class ObservabilityTelemetryRelayEndpointHttpsCredentials(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authHeaders":
+            suggest = "auth_headers"
+        elif key == "basicAuth":
+            suggest = "basic_auth"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityTelemetryRelayEndpointHttpsCredentials. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityTelemetryRelayEndpointHttpsCredentials.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityTelemetryRelayEndpointHttpsCredentials.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auth_headers: Optional['outputs.ObservabilityTelemetryRelayEndpointHttpsCredentialsAuthHeaders'] = None,
+                 basic_auth: Optional['outputs.ObservabilityTelemetryRelayEndpointHttpsCredentialsBasicAuth'] = None):
+        """
+        :param 'ObservabilityTelemetryRelayEndpointHttpsCredentialsAuthHeadersArgs' auth_headers: Custom HTTP headers for authentication.
+        :param 'ObservabilityTelemetryRelayEndpointHttpsCredentialsBasicAuthArgs' basic_auth: HTTP Basic authentication credentials.
+        """
+        if auth_headers is not None:
+            pulumi.set(__self__, "auth_headers", auth_headers)
+        if basic_auth is not None:
+            pulumi.set(__self__, "basic_auth", basic_auth)
+
+    @_builtins.property
+    @pulumi.getter(name="authHeaders")
+    def auth_headers(self) -> Optional['outputs.ObservabilityTelemetryRelayEndpointHttpsCredentialsAuthHeaders']:
+        """
+        Custom HTTP headers for authentication.
+        """
+        return pulumi.get(self, "auth_headers")
+
+    @_builtins.property
+    @pulumi.getter(name="basicAuth")
+    def basic_auth(self) -> Optional['outputs.ObservabilityTelemetryRelayEndpointHttpsCredentialsBasicAuth']:
+        """
+        HTTP Basic authentication credentials.
+        """
+        return pulumi.get(self, "basic_auth")
+
+
+@pulumi.output_type
+class ObservabilityTelemetryRelayEndpointHttpsCredentialsAuthHeaders(dict):
+    def __init__(__self__, *,
+                 headers: Mapping[str, _builtins.str]):
+        """
+        :param Mapping[str, _builtins.str] headers: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Map of HTTP header names to values for authentication. 1 to 20 entries. Names must be unique ignoring case, since HTTP field names are case-insensitive and the endpoint would receive the header twice. `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Connection` and `Transfer-Encoding` are set by the forwarder and cannot be overridden. Neither names nor values may contain a comma or `${`, and values cannot begin or end with whitespace.
+        """
+        pulumi.set(__self__, "headers", headers)
+
+    @_builtins.property
+    @pulumi.getter
+    def headers(self) -> Mapping[str, _builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Map of HTTP header names to values for authentication. 1 to 20 entries. Names must be unique ignoring case, since HTTP field names are case-insensitive and the endpoint would receive the header twice. `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Connection` and `Transfer-Encoding` are set by the forwarder and cannot be overridden. Neither names nor values may contain a comma or `${`, and values cannot begin or end with whitespace.
+        """
+        return pulumi.get(self, "headers")
+
+
+@pulumi.output_type
+class ObservabilityTelemetryRelayEndpointHttpsCredentialsBasicAuth(dict):
+    def __init__(__self__, *,
+                 password: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Password for HTTP Basic authentication.
+        :param _builtins.str username: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Username for HTTP Basic authentication.
+        """
+        pulumi.set(__self__, "password", password)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> _builtins.str:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Password for HTTP Basic authentication.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Username for HTTP Basic authentication.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class ObservabilityTelemetryRelayEndpointHttpsTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class ObservabilityTelemetryRelayEndpointHttpsTls(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "certificateAuthorityData":
+            suggest = "certificate_authority_data"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityTelemetryRelayEndpointHttpsTls. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityTelemetryRelayEndpointHttpsTls.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityTelemetryRelayEndpointHttpsTls.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 certificate_authority_data: _builtins.str):
+        """
+        :param _builtins.str certificate_authority_data: Base64 encoded CA certificate data.
+        """
+        pulumi.set(__self__, "certificate_authority_data", certificate_authority_data)
+
+    @_builtins.property
+    @pulumi.getter(name="certificateAuthorityData")
+    def certificate_authority_data(self) -> _builtins.str:
+        """
+        Base64 encoded CA certificate data.
+        """
+        return pulumi.get(self, "certificate_authority_data")
+
+
+@pulumi.output_type
+class ObservabilityTelemetryRelayEndpointS3Credentials(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accessKeyId":
+            suggest = "access_key_id"
+        elif key == "secretAccessKey":
+            suggest = "secret_access_key"
+        elif key == "sessionToken":
+            suggest = "session_token"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ObservabilityTelemetryRelayEndpointS3Credentials. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ObservabilityTelemetryRelayEndpointS3Credentials.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ObservabilityTelemetryRelayEndpointS3Credentials.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 access_key_id: _builtins.str,
+                 secret_access_key: _builtins.str,
+                 session_token: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str access_key_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               AWS Access Key ID for S3 authentication.
+        :param _builtins.str secret_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               AWS Secret Access Key for S3 authentication.
+        :param _builtins.str session_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               AWS Session Token for temporary S3 credentials (optional).
+        """
+        pulumi.set(__self__, "access_key_id", access_key_id)
+        pulumi.set(__self__, "secret_access_key", secret_access_key)
+        if session_token is not None:
+            pulumi.set(__self__, "session_token", session_token)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKeyId")
+    def access_key_id(self) -> _builtins.str:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        AWS Access Key ID for S3 authentication.
+        """
+        return pulumi.get(self, "access_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="secretAccessKey")
+    def secret_access_key(self) -> _builtins.str:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        AWS Secret Access Key for S3 authentication.
+        """
+        return pulumi.get(self, "secret_access_key")
+
+    @_builtins.property
+    @pulumi.getter(name="sessionToken")
+    def session_token(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        AWS Session Token for temporary S3 credentials (optional).
+        """
+        return pulumi.get(self, "session_token")
+
+
+@pulumi.output_type
+class ObservabilityTelemetryRelayEndpointS3Timeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class ObservabilityTelemetryRelayPipelineTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "controlPlaneAccess":
+            suggest = "control_plane_access"
+        elif key == "displayName":
+            suggest = "display_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 base: Optional[_builtins.str] = None,
+                 constraints: Optional['outputs.SandboxManagedRunnerPolicyConstraints'] = None,
+                 control_plane_access: Optional['outputs.SandboxManagedRunnerPolicyControlPlaneAccess'] = None,
+                 display_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str base: Runtime defaults and attachments as a JSON object, for example `jsonencode({ ... })`. Typed constraints belong in constraints. Values are stored in Terraform state.
+        :param 'SandboxManagedRunnerPolicyConstraintsArgs' constraints: Typed constraints applied to the resolved sandbox specification. Omitted groups impose no constraint of that kind; individual security allowlists remain fail-closed.
+        :param 'SandboxManagedRunnerPolicyControlPlaneAccessArgs' control_plane_access: Request-time controls in addition to authentication and tenant authorization.
+        :param _builtins.str display_name: Human-readable policy name.
+        """
+        if base is not None:
+            pulumi.set(__self__, "base", base)
+        if constraints is not None:
+            pulumi.set(__self__, "constraints", constraints)
+        if control_plane_access is not None:
+            pulumi.set(__self__, "control_plane_access", control_plane_access)
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def base(self) -> Optional[_builtins.str]:
+        """
+        Runtime defaults and attachments as a JSON object, for example `jsonencode({ ... })`. Typed constraints belong in constraints. Values are stored in Terraform state.
+        """
+        return pulumi.get(self, "base")
+
+    @_builtins.property
+    @pulumi.getter
+    def constraints(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraints']:
+        """
+        Typed constraints applied to the resolved sandbox specification. Omitted groups impose no constraint of that kind; individual security allowlists remain fail-closed.
+        """
+        return pulumi.get(self, "constraints")
+
+    @_builtins.property
+    @pulumi.getter(name="controlPlaneAccess")
+    def control_plane_access(self) -> Optional['outputs.SandboxManagedRunnerPolicyControlPlaneAccess']:
+        """
+        Request-time controls in addition to authentication and tenant authorization.
+        """
+        return pulumi.get(self, "control_plane_access")
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> Optional[_builtins.str]:
+        """
+        Human-readable policy name.
+        """
+        return pulumi.get(self, "display_name")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraints(dict):
+    def __init__(__self__, *,
+                 image: Optional['outputs.SandboxManagedRunnerPolicyConstraintsImage'] = None,
+                 instance: Optional['outputs.SandboxManagedRunnerPolicyConstraintsInstance'] = None,
+                 lifecycle: Optional['outputs.SandboxManagedRunnerPolicyConstraintsLifecycle'] = None,
+                 metadata: Optional['outputs.SandboxManagedRunnerPolicyConstraintsMetadata'] = None,
+                 network: Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetwork'] = None,
+                 resources: Optional['outputs.SandboxManagedRunnerPolicyConstraintsResources'] = None,
+                 security: Optional['outputs.SandboxManagedRunnerPolicyConstraintsSecurity'] = None,
+                 volumes: Optional['outputs.SandboxManagedRunnerPolicyConstraintsVolumes'] = None):
+        """
+        :param 'SandboxManagedRunnerPolicyConstraintsImageArgs' image: Image restrictions.
+        :param 'SandboxManagedRunnerPolicyConstraintsInstanceArgs' instance: Node instance-type restrictions.
+        :param 'SandboxManagedRunnerPolicyConstraintsLifecycleArgs' lifecycle: Lifetime defaults.
+        :param 'SandboxManagedRunnerPolicyConstraintsMetadataArgs' metadata: Annotation restrictions.
+        :param 'SandboxManagedRunnerPolicyConstraintsNetworkArgs' network: Network envelopes and defaults. Empty allowed envelopes impose no restriction.
+        :param 'SandboxManagedRunnerPolicyConstraintsResourcesArgs' resources: Per-container bounds, defaults, and whole-sandbox ceilings.
+        :param 'SandboxManagedRunnerPolicyConstraintsSecurityArgs' security: Container privilege and runtime-class constraints.
+        :param 'SandboxManagedRunnerPolicyConstraintsVolumesArgs' volumes: Sandbox volume restrictions.
+        """
+        if image is not None:
+            pulumi.set(__self__, "image", image)
+        if instance is not None:
+            pulumi.set(__self__, "instance", instance)
+        if lifecycle is not None:
+            pulumi.set(__self__, "lifecycle", lifecycle)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
+        if network is not None:
+            pulumi.set(__self__, "network", network)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+        if security is not None:
+            pulumi.set(__self__, "security", security)
+        if volumes is not None:
+            pulumi.set(__self__, "volumes", volumes)
+
+    @_builtins.property
+    @pulumi.getter
+    def image(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsImage']:
+        """
+        Image restrictions.
+        """
+        return pulumi.get(self, "image")
+
+    @_builtins.property
+    @pulumi.getter
+    def instance(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsInstance']:
+        """
+        Node instance-type restrictions.
+        """
+        return pulumi.get(self, "instance")
+
+    @_builtins.property
+    @pulumi.getter
+    def lifecycle(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsLifecycle']:
+        """
+        Lifetime defaults.
+        """
+        return pulumi.get(self, "lifecycle")
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsMetadata']:
+        """
+        Annotation restrictions.
+        """
+        return pulumi.get(self, "metadata")
+
+    @_builtins.property
+    @pulumi.getter
+    def network(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetwork']:
+        """
+        Network envelopes and defaults. Empty allowed envelopes impose no restriction.
+        """
+        return pulumi.get(self, "network")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsResources']:
+        """
+        Per-container bounds, defaults, and whole-sandbox ceilings.
+        """
+        return pulumi.get(self, "resources")
+
+    @_builtins.property
+    @pulumi.getter
+    def security(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsSecurity']:
+        """
+        Container privilege and runtime-class constraints.
+        """
+        return pulumi.get(self, "security")
+
+    @_builtins.property
+    @pulumi.getter
+    def volumes(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsVolumes']:
+        """
+        Sandbox volume restrictions.
+        """
+        return pulumi.get(self, "volumes")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsImage(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowedImages":
+            suggest = "allowed_images"
+        elif key == "allowedRegistries":
+            suggest = "allowed_registries"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsImage. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsImage.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsImage.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowed_images: Optional[Sequence[_builtins.str]] = None,
+                 allowed_registries: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] allowed_images: Allowed image references. Empty permits any image within the registry restrictions.
+        :param Sequence[_builtins.str] allowed_registries: Allowed registry prefixes. Empty permits any registry.
+        """
+        if allowed_images is not None:
+            pulumi.set(__self__, "allowed_images", allowed_images)
+        if allowed_registries is not None:
+            pulumi.set(__self__, "allowed_registries", allowed_registries)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedImages")
+    def allowed_images(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed image references. Empty permits any image within the registry restrictions.
+        """
+        return pulumi.get(self, "allowed_images")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedRegistries")
+    def allowed_registries(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed registry prefixes. Empty permits any registry.
+        """
+        return pulumi.get(self, "allowed_registries")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsInstance(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowedInstanceTypes":
+            suggest = "allowed_instance_types"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsInstance. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsInstance.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsInstance.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowed_instance_types: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] allowed_instance_types: Allowed instance types. Empty permits any offered by the runner.
+        """
+        if allowed_instance_types is not None:
+            pulumi.set(__self__, "allowed_instance_types", allowed_instance_types)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedInstanceTypes")
+    def allowed_instance_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed instance types. Empty permits any offered by the runner.
+        """
+        return pulumi.get(self, "allowed_instance_types")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsLifecycle(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultLifetimeSeconds":
+            suggest = "default_lifetime_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsLifecycle. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsLifecycle.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsLifecycle.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 default_lifetime_seconds: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int default_lifetime_seconds: Default sandbox lifetime in seconds; zero leaves the platform default. Maximum 30 days.
+        """
+        if default_lifetime_seconds is not None:
+            pulumi.set(__self__, "default_lifetime_seconds", default_lifetime_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultLifetimeSeconds")
+    def default_lifetime_seconds(self) -> Optional[_builtins.int]:
+        """
+        Default sandbox lifetime in seconds; zero leaves the platform default. Maximum 30 days.
+        """
+        return pulumi.get(self, "default_lifetime_seconds")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsMetadata(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deniedAnnotationPrefixes":
+            suggest = "denied_annotation_prefixes"
+        elif key == "maxAnnotationCount":
+            suggest = "max_annotation_count"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsMetadata. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsMetadata.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsMetadata.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 denied_annotation_prefixes: Optional[Sequence[_builtins.str]] = None,
+                 max_annotation_count: Optional[_builtins.int] = None):
+        """
+        :param Sequence[_builtins.str] denied_annotation_prefixes: Rejected annotation key prefixes.
+        :param _builtins.int max_annotation_count: Maximum annotations; zero means no limit.
+        """
+        if denied_annotation_prefixes is not None:
+            pulumi.set(__self__, "denied_annotation_prefixes", denied_annotation_prefixes)
+        if max_annotation_count is not None:
+            pulumi.set(__self__, "max_annotation_count", max_annotation_count)
+
+    @_builtins.property
+    @pulumi.getter(name="deniedAnnotationPrefixes")
+    def denied_annotation_prefixes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Rejected annotation key prefixes.
+        """
+        return pulumi.get(self, "denied_annotation_prefixes")
+
+    @_builtins.property
+    @pulumi.getter(name="maxAnnotationCount")
+    def max_annotation_count(self) -> Optional[_builtins.int]:
+        """
+        Maximum annotations; zero means no limit.
+        """
+        return pulumi.get(self, "max_annotation_count")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetwork(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowedEgresses":
+            suggest = "allowed_egresses"
+        elif key == "allowedIngresses":
+            suggest = "allowed_ingresses"
+        elif key == "defaultEgresses":
+            suggest = "default_egresses"
+        elif key == "defaultIngresses":
+            suggest = "default_ingresses"
+        elif key == "denyDns":
+            suggest = "deny_dns"
+        elif key == "denyHttpsHostnameRules":
+            suggest = "deny_https_hostname_rules"
+        elif key == "dnsEgress":
+            suggest = "dns_egress"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetwork. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetwork.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetwork.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowed_egresses: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress']] = None,
+                 allowed_ingresses: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngress']] = None,
+                 default_egresses: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress']] = None,
+                 default_ingresses: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngress']] = None,
+                 deny_dns: Optional[_builtins.bool] = None,
+                 deny_https_hostname_rules: Optional[_builtins.bool] = None,
+                 dns_egress: Optional[_builtins.str] = None):
+        """
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressArgs'] allowed_egresses: Allowed egress envelope. HTTPS hostname wildcard `*` is permitted here. Select exactly one peer kind per rule.
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressArgs'] allowed_ingresses: Allowed ingress sources for custom-visibility ports. Select exactly one peer kind per rule.
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressArgs'] default_egresses: Egress applied when the sandbox specifies none. HTTPS hostname destinations are not permitted here. Select exactly one peer kind per rule.
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressArgs'] default_ingresses: Ingress applied when the sandbox specifies none. Select exactly one peer kind per rule.
+        :param _builtins.bool deny_dns: Deprecated alias for deny*https*hostname_rules. Does not disable DNS resolution.
+        :param _builtins.bool deny_https_hostname_rules: Forbid hostname-based HTTPS egress grants. Does not disable DNS resolution.
+        :param _builtins.str dns_egress: Outbound DNS traffic ceiling on UDP/TCP port 53. Unspecified permits DNS; DENY requires sandboxes to block it. Independent of hostname-based HTTPS grants. Values: `DNS_EGRESS_MODE_ALLOW`, `DNS_EGRESS_MODE_DENY`.
+        """
+        if allowed_egresses is not None:
+            pulumi.set(__self__, "allowed_egresses", allowed_egresses)
+        if allowed_ingresses is not None:
+            pulumi.set(__self__, "allowed_ingresses", allowed_ingresses)
+        if default_egresses is not None:
+            pulumi.set(__self__, "default_egresses", default_egresses)
+        if default_ingresses is not None:
+            pulumi.set(__self__, "default_ingresses", default_ingresses)
+        if deny_dns is not None:
+            pulumi.set(__self__, "deny_dns", deny_dns)
+        if deny_https_hostname_rules is not None:
+            pulumi.set(__self__, "deny_https_hostname_rules", deny_https_hostname_rules)
+        if dns_egress is not None:
+            pulumi.set(__self__, "dns_egress", dns_egress)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedEgresses")
+    def allowed_egresses(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress']]:
+        """
+        Allowed egress envelope. HTTPS hostname wildcard `*` is permitted here. Select exactly one peer kind per rule.
+        """
+        return pulumi.get(self, "allowed_egresses")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedIngresses")
+    def allowed_ingresses(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngress']]:
+        """
+        Allowed ingress sources for custom-visibility ports. Select exactly one peer kind per rule.
+        """
+        return pulumi.get(self, "allowed_ingresses")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultEgresses")
+    def default_egresses(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress']]:
+        """
+        Egress applied when the sandbox specifies none. HTTPS hostname destinations are not permitted here. Select exactly one peer kind per rule.
+        """
+        return pulumi.get(self, "default_egresses")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultIngresses")
+    def default_ingresses(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngress']]:
+        """
+        Ingress applied when the sandbox specifies none. Select exactly one peer kind per rule.
+        """
+        return pulumi.get(self, "default_ingresses")
+
+    @_builtins.property
+    @pulumi.getter(name="denyDns")
+    @_utilities.deprecated("""Use deny_https_hostname_rules instead; dns_egress separately controls DNS traffic.""")
+    def deny_dns(self) -> Optional[_builtins.bool]:
+        """
+        Deprecated alias for deny*https*hostname_rules. Does not disable DNS resolution.
+        """
+        return pulumi.get(self, "deny_dns")
+
+    @_builtins.property
+    @pulumi.getter(name="denyHttpsHostnameRules")
+    def deny_https_hostname_rules(self) -> Optional[_builtins.bool]:
+        """
+        Forbid hostname-based HTTPS egress grants. Does not disable DNS resolution.
+        """
+        return pulumi.get(self, "deny_https_hostname_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsEgress")
+    def dns_egress(self) -> Optional[_builtins.str]:
+        """
+        Outbound DNS traffic ceiling on UDP/TCP port 53. Unspecified permits DNS; DENY requires sandboxes to block it. Independent of hostname-based HTTPS grants. Values: `DNS_EGRESS_MODE_ALLOW`, `DNS_EGRESS_MODE_DENY`.
+        """
+        return pulumi.get(self, "dns_egress")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dnsName":
+            suggest = "dns_name"
+        elif key == "dnsNameExcepts":
+            suggest = "dns_name_excepts"
+        elif key == "httpsHostname":
+            suggest = "https_hostname"
+        elif key == "httpsHostnameExcepts":
+            suggest = "https_hostname_excepts"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 any: Optional[_builtins.bool] = None,
+                 cidr: Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressCidr'] = None,
+                 dns_name: Optional[_builtins.str] = None,
+                 dns_name_excepts: Optional[Sequence[_builtins.str]] = None,
+                 https_hostname: Optional[_builtins.str] = None,
+                 https_hostname_excepts: Optional[Sequence[_builtins.str]] = None,
+                 ports: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort']] = None,
+                 selector: Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector'] = None,
+                 tenant: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool any: Set to true to select any address-shaped peer.
+        :param 'SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressCidrArgs' cidr: CIDR range with optional carve-outs.
+        :param _builtins.str dns_name: Deprecated alias for https_hostname.
+        :param Sequence[_builtins.str] dns_name_excepts: Deprecated alias for https*hostname*except.
+        :param _builtins.str https_hostname: Exact HTTPS hostname or a single leftmost wildcard label; `*` is allowed only in allowed_egress.
+        :param Sequence[_builtins.str] https_hostname_excepts: Hostnames excluded from an allowed_egress HTTPS envelope.
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPortArgs'] ports: Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+        :param 'SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelectorArgs' selector: Explicit entitlement to reach cluster workloads by label.
+        :param _builtins.str tenant: Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+        """
+        if any is not None:
+            pulumi.set(__self__, "any", any)
+        if cidr is not None:
+            pulumi.set(__self__, "cidr", cidr)
+        if dns_name is not None:
+            pulumi.set(__self__, "dns_name", dns_name)
+        if dns_name_excepts is not None:
+            pulumi.set(__self__, "dns_name_excepts", dns_name_excepts)
+        if https_hostname is not None:
+            pulumi.set(__self__, "https_hostname", https_hostname)
+        if https_hostname_excepts is not None:
+            pulumi.set(__self__, "https_hostname_excepts", https_hostname_excepts)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+        if selector is not None:
+            pulumi.set(__self__, "selector", selector)
+        if tenant is not None:
+            pulumi.set(__self__, "tenant", tenant)
+
+    @_builtins.property
+    @pulumi.getter
+    def any(self) -> Optional[_builtins.bool]:
+        """
+        Set to true to select any address-shaped peer.
+        """
+        return pulumi.get(self, "any")
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressCidr']:
+        """
+        CIDR range with optional carve-outs.
+        """
+        return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsName")
+    @_utilities.deprecated("""Use https_hostname instead.""")
+    def dns_name(self) -> Optional[_builtins.str]:
+        """
+        Deprecated alias for https_hostname.
+        """
+        return pulumi.get(self, "dns_name")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsNameExcepts")
+    @_utilities.deprecated("""Use https_hostname_except instead.""")
+    def dns_name_excepts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Deprecated alias for https*hostname*except.
+        """
+        return pulumi.get(self, "dns_name_excepts")
+
+    @_builtins.property
+    @pulumi.getter(name="httpsHostname")
+    def https_hostname(self) -> Optional[_builtins.str]:
+        """
+        Exact HTTPS hostname or a single leftmost wildcard label; `*` is allowed only in allowed_egress.
+        """
+        return pulumi.get(self, "https_hostname")
+
+    @_builtins.property
+    @pulumi.getter(name="httpsHostnameExcepts")
+    def https_hostname_excepts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Hostnames excluded from an allowed_egress HTTPS envelope.
+        """
+        return pulumi.get(self, "https_hostname_excepts")
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort']]:
+        """
+        Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+        """
+        return pulumi.get(self, "ports")
+
+    @_builtins.property
+    @pulumi.getter
+    def selector(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector']:
+        """
+        Explicit entitlement to reach cluster workloads by label.
+        """
+        return pulumi.get(self, "selector")
+
+    @_builtins.property
+    @pulumi.getter
+    def tenant(self) -> Optional[_builtins.str]:
+        """
+        Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+        """
+        return pulumi.get(self, "tenant")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressCidr(dict):
+    def __init__(__self__, *,
+                 cidr: _builtins.str,
+                 excepts: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str cidr: IPv4 or IPv6 CIDR.
+        :param Sequence[_builtins.str] excepts: Excluded subranges.
+        """
+        pulumi.set(__self__, "cidr", cidr)
+        if excepts is not None:
+            pulumi.set(__self__, "excepts", excepts)
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> _builtins.str:
+        """
+        IPv4 or IPv6 CIDR.
+        """
+        return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def excepts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Excluded subranges.
+        """
+        return pulumi.get(self, "excepts")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "endPort":
+            suggest = "end_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 port: _builtins.int,
+                 end_port: Optional[_builtins.int] = None,
+                 protocol: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int port: Starting port.
+        :param _builtins.int end_port: Inclusive end port; zero or omitted means a single port.
+        :param _builtins.str protocol: TCP (default), UDP, or SCTP.
+        """
+        pulumi.set(__self__, "port", port)
+        if end_port is not None:
+            pulumi.set(__self__, "end_port", end_port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Starting port.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter(name="endPort")
+    def end_port(self) -> Optional[_builtins.int]:
+        """
+        Inclusive end port; zero or omitted means a single port.
+        """
+        return pulumi.get(self, "end_port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        TCP (default), UDP, or SCTP.
+        """
+        return pulumi.get(self, "protocol")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "podLabels":
+            suggest = "pod_labels"
+        elif key == "namespaceLabels":
+            suggest = "namespace_labels"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 pod_labels: Mapping[str, _builtins.str],
+                 namespace_labels: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        :param Mapping[str, _builtins.str] pod_labels: Pod labels to match (at least one required).
+        :param Mapping[str, _builtins.str] namespace_labels: Namespace labels to match. Omitted means the sandbox's own namespace.
+        """
+        pulumi.set(__self__, "pod_labels", pod_labels)
+        if namespace_labels is not None:
+            pulumi.set(__self__, "namespace_labels", namespace_labels)
+
+    @_builtins.property
+    @pulumi.getter(name="podLabels")
+    def pod_labels(self) -> Mapping[str, _builtins.str]:
+        """
+        Pod labels to match (at least one required).
+        """
+        return pulumi.get(self, "pod_labels")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceLabels")
+    def namespace_labels(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Namespace labels to match. Omitted means the sandbox's own namespace.
+        """
+        return pulumi.get(self, "namespace_labels")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngress(dict):
+    def __init__(__self__, *,
+                 any: Optional[_builtins.bool] = None,
+                 cidr: Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressCidr'] = None,
+                 ports: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort']] = None,
+                 tenant: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool any: Set to true to select any address-shaped peer.
+        :param 'SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressCidrArgs' cidr: CIDR range with optional carve-outs.
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPortArgs'] ports: Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+        :param _builtins.str tenant: Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+        """
+        if any is not None:
+            pulumi.set(__self__, "any", any)
+        if cidr is not None:
+            pulumi.set(__self__, "cidr", cidr)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+        if tenant is not None:
+            pulumi.set(__self__, "tenant", tenant)
+
+    @_builtins.property
+    @pulumi.getter
+    def any(self) -> Optional[_builtins.bool]:
+        """
+        Set to true to select any address-shaped peer.
+        """
+        return pulumi.get(self, "any")
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressCidr']:
+        """
+        CIDR range with optional carve-outs.
+        """
+        return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort']]:
+        """
+        Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+        """
+        return pulumi.get(self, "ports")
+
+    @_builtins.property
+    @pulumi.getter
+    def tenant(self) -> Optional[_builtins.str]:
+        """
+        Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+        """
+        return pulumi.get(self, "tenant")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressCidr(dict):
+    def __init__(__self__, *,
+                 cidr: _builtins.str,
+                 excepts: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str cidr: IPv4 or IPv6 CIDR.
+        :param Sequence[_builtins.str] excepts: Excluded subranges.
+        """
+        pulumi.set(__self__, "cidr", cidr)
+        if excepts is not None:
+            pulumi.set(__self__, "excepts", excepts)
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> _builtins.str:
+        """
+        IPv4 or IPv6 CIDR.
+        """
+        return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def excepts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Excluded subranges.
+        """
+        return pulumi.get(self, "excepts")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "endPort":
+            suggest = "end_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 port: _builtins.int,
+                 end_port: Optional[_builtins.int] = None,
+                 protocol: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int port: Starting port.
+        :param _builtins.int end_port: Inclusive end port; zero or omitted means a single port.
+        :param _builtins.str protocol: TCP (default), UDP, or SCTP.
+        """
+        pulumi.set(__self__, "port", port)
+        if end_port is not None:
+            pulumi.set(__self__, "end_port", end_port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Starting port.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter(name="endPort")
+    def end_port(self) -> Optional[_builtins.int]:
+        """
+        Inclusive end port; zero or omitted means a single port.
+        """
+        return pulumi.get(self, "end_port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        TCP (default), UDP, or SCTP.
+        """
+        return pulumi.get(self, "protocol")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dnsName":
+            suggest = "dns_name"
+        elif key == "dnsNameExcepts":
+            suggest = "dns_name_excepts"
+        elif key == "httpsHostname":
+            suggest = "https_hostname"
+        elif key == "httpsHostnameExcepts":
+            suggest = "https_hostname_excepts"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 any: Optional[_builtins.bool] = None,
+                 cidr: Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressCidr'] = None,
+                 dns_name: Optional[_builtins.str] = None,
+                 dns_name_excepts: Optional[Sequence[_builtins.str]] = None,
+                 https_hostname: Optional[_builtins.str] = None,
+                 https_hostname_excepts: Optional[Sequence[_builtins.str]] = None,
+                 ports: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort']] = None,
+                 selector: Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector'] = None,
+                 tenant: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool any: Set to true to select any address-shaped peer.
+        :param 'SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressCidrArgs' cidr: CIDR range with optional carve-outs.
+        :param _builtins.str dns_name: Deprecated alias for https_hostname.
+        :param Sequence[_builtins.str] dns_name_excepts: Deprecated alias for https*hostname*except.
+        :param _builtins.str https_hostname: Exact HTTPS hostname or a single leftmost wildcard label; `*` is allowed only in allowed_egress.
+        :param Sequence[_builtins.str] https_hostname_excepts: Hostnames excluded from an allowed_egress HTTPS envelope.
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPortArgs'] ports: Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+        :param 'SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelectorArgs' selector: Explicit entitlement to reach cluster workloads by label.
+        :param _builtins.str tenant: Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+        """
+        if any is not None:
+            pulumi.set(__self__, "any", any)
+        if cidr is not None:
+            pulumi.set(__self__, "cidr", cidr)
+        if dns_name is not None:
+            pulumi.set(__self__, "dns_name", dns_name)
+        if dns_name_excepts is not None:
+            pulumi.set(__self__, "dns_name_excepts", dns_name_excepts)
+        if https_hostname is not None:
+            pulumi.set(__self__, "https_hostname", https_hostname)
+        if https_hostname_excepts is not None:
+            pulumi.set(__self__, "https_hostname_excepts", https_hostname_excepts)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+        if selector is not None:
+            pulumi.set(__self__, "selector", selector)
+        if tenant is not None:
+            pulumi.set(__self__, "tenant", tenant)
+
+    @_builtins.property
+    @pulumi.getter
+    def any(self) -> Optional[_builtins.bool]:
+        """
+        Set to true to select any address-shaped peer.
+        """
+        return pulumi.get(self, "any")
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressCidr']:
+        """
+        CIDR range with optional carve-outs.
+        """
+        return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsName")
+    @_utilities.deprecated("""Use https_hostname instead.""")
+    def dns_name(self) -> Optional[_builtins.str]:
+        """
+        Deprecated alias for https_hostname.
+        """
+        return pulumi.get(self, "dns_name")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsNameExcepts")
+    @_utilities.deprecated("""Use https_hostname_except instead.""")
+    def dns_name_excepts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Deprecated alias for https*hostname*except.
+        """
+        return pulumi.get(self, "dns_name_excepts")
+
+    @_builtins.property
+    @pulumi.getter(name="httpsHostname")
+    def https_hostname(self) -> Optional[_builtins.str]:
+        """
+        Exact HTTPS hostname or a single leftmost wildcard label; `*` is allowed only in allowed_egress.
+        """
+        return pulumi.get(self, "https_hostname")
+
+    @_builtins.property
+    @pulumi.getter(name="httpsHostnameExcepts")
+    def https_hostname_excepts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Hostnames excluded from an allowed_egress HTTPS envelope.
+        """
+        return pulumi.get(self, "https_hostname_excepts")
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort']]:
+        """
+        Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+        """
+        return pulumi.get(self, "ports")
+
+    @_builtins.property
+    @pulumi.getter
+    def selector(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector']:
+        """
+        Explicit entitlement to reach cluster workloads by label.
+        """
+        return pulumi.get(self, "selector")
+
+    @_builtins.property
+    @pulumi.getter
+    def tenant(self) -> Optional[_builtins.str]:
+        """
+        Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+        """
+        return pulumi.get(self, "tenant")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressCidr(dict):
+    def __init__(__self__, *,
+                 cidr: _builtins.str,
+                 excepts: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str cidr: IPv4 or IPv6 CIDR.
+        :param Sequence[_builtins.str] excepts: Excluded subranges.
+        """
+        pulumi.set(__self__, "cidr", cidr)
+        if excepts is not None:
+            pulumi.set(__self__, "excepts", excepts)
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> _builtins.str:
+        """
+        IPv4 or IPv6 CIDR.
+        """
+        return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def excepts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Excluded subranges.
+        """
+        return pulumi.get(self, "excepts")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "endPort":
+            suggest = "end_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 port: _builtins.int,
+                 end_port: Optional[_builtins.int] = None,
+                 protocol: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int port: Starting port.
+        :param _builtins.int end_port: Inclusive end port; zero or omitted means a single port.
+        :param _builtins.str protocol: TCP (default), UDP, or SCTP.
+        """
+        pulumi.set(__self__, "port", port)
+        if end_port is not None:
+            pulumi.set(__self__, "end_port", end_port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Starting port.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter(name="endPort")
+    def end_port(self) -> Optional[_builtins.int]:
+        """
+        Inclusive end port; zero or omitted means a single port.
+        """
+        return pulumi.get(self, "end_port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        TCP (default), UDP, or SCTP.
+        """
+        return pulumi.get(self, "protocol")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "podLabels":
+            suggest = "pod_labels"
+        elif key == "namespaceLabels":
+            suggest = "namespace_labels"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 pod_labels: Mapping[str, _builtins.str],
+                 namespace_labels: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        :param Mapping[str, _builtins.str] pod_labels: Pod labels to match (at least one required).
+        :param Mapping[str, _builtins.str] namespace_labels: Namespace labels to match. Omitted means the sandbox's own namespace.
+        """
+        pulumi.set(__self__, "pod_labels", pod_labels)
+        if namespace_labels is not None:
+            pulumi.set(__self__, "namespace_labels", namespace_labels)
+
+    @_builtins.property
+    @pulumi.getter(name="podLabels")
+    def pod_labels(self) -> Mapping[str, _builtins.str]:
+        """
+        Pod labels to match (at least one required).
+        """
+        return pulumi.get(self, "pod_labels")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceLabels")
+    def namespace_labels(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Namespace labels to match. Omitted means the sandbox's own namespace.
+        """
+        return pulumi.get(self, "namespace_labels")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngress(dict):
+    def __init__(__self__, *,
+                 any: Optional[_builtins.bool] = None,
+                 cidr: Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressCidr'] = None,
+                 ports: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort']] = None,
+                 tenant: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool any: Set to true to select any address-shaped peer.
+        :param 'SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressCidrArgs' cidr: CIDR range with optional carve-outs.
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPortArgs'] ports: Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+        :param _builtins.str tenant: Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+        """
+        if any is not None:
+            pulumi.set(__self__, "any", any)
+        if cidr is not None:
+            pulumi.set(__self__, "cidr", cidr)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+        if tenant is not None:
+            pulumi.set(__self__, "tenant", tenant)
+
+    @_builtins.property
+    @pulumi.getter
+    def any(self) -> Optional[_builtins.bool]:
+        """
+        Set to true to select any address-shaped peer.
+        """
+        return pulumi.get(self, "any")
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> Optional['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressCidr']:
+        """
+        CIDR range with optional carve-outs.
+        """
+        return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort']]:
+        """
+        Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+        """
+        return pulumi.get(self, "ports")
+
+    @_builtins.property
+    @pulumi.getter
+    def tenant(self) -> Optional[_builtins.str]:
+        """
+        Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+        """
+        return pulumi.get(self, "tenant")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressCidr(dict):
+    def __init__(__self__, *,
+                 cidr: _builtins.str,
+                 excepts: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str cidr: IPv4 or IPv6 CIDR.
+        :param Sequence[_builtins.str] excepts: Excluded subranges.
+        """
+        pulumi.set(__self__, "cidr", cidr)
+        if excepts is not None:
+            pulumi.set(__self__, "excepts", excepts)
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> _builtins.str:
+        """
+        IPv4 or IPv6 CIDR.
+        """
+        return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def excepts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Excluded subranges.
+        """
+        return pulumi.get(self, "excepts")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "endPort":
+            suggest = "end_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 port: _builtins.int,
+                 end_port: Optional[_builtins.int] = None,
+                 protocol: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int port: Starting port.
+        :param _builtins.int end_port: Inclusive end port; zero or omitted means a single port.
+        :param _builtins.str protocol: TCP (default), UDP, or SCTP.
+        """
+        pulumi.set(__self__, "port", port)
+        if end_port is not None:
+            pulumi.set(__self__, "end_port", end_port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Starting port.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter(name="endPort")
+    def end_port(self) -> Optional[_builtins.int]:
+        """
+        Inclusive end port; zero or omitted means a single port.
+        """
+        return pulumi.get(self, "end_port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        TCP (default), UDP, or SCTP.
+        """
+        return pulumi.get(self, "protocol")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsResources(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cpuCeiling":
+            suggest = "cpu_ceiling"
+        elif key == "defaultCpu":
+            suggest = "default_cpu"
+        elif key == "defaultMemory":
+            suggest = "default_memory"
+        elif key == "maxCpu":
+            suggest = "max_cpu"
+        elif key == "maxGpuCount":
+            suggest = "max_gpu_count"
+        elif key == "maxMemory":
+            suggest = "max_memory"
+        elif key == "memoryCeiling":
+            suggest = "memory_ceiling"
+        elif key == "minCpu":
+            suggest = "min_cpu"
+        elif key == "minMemory":
+            suggest = "min_memory"
+        elif key == "requireLimits":
+            suggest = "require_limits"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsResources. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsResources.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsResources.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cpu_ceiling: Optional[_builtins.str] = None,
+                 default_cpu: Optional[_builtins.str] = None,
+                 default_memory: Optional[_builtins.str] = None,
+                 max_cpu: Optional[_builtins.str] = None,
+                 max_gpu_count: Optional[_builtins.int] = None,
+                 max_memory: Optional[_builtins.str] = None,
+                 memory_ceiling: Optional[_builtins.str] = None,
+                 min_cpu: Optional[_builtins.str] = None,
+                 min_memory: Optional[_builtins.str] = None,
+                 require_limits: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str cpu_ceiling: Sum-of-requests CPU ceiling across the sandbox.
+        :param _builtins.str default_cpu: Default CPU per container. When a container declares neither requests nor limits, a positive default also sets its CPU limit.
+        :param _builtins.str default_memory: Default memory per container. When a container declares neither requests nor limits, a positive default also sets its memory limit.
+        :param _builtins.str max_cpu: Maximum CPU per container, as a Kubernetes quantity.
+        :param _builtins.int max_gpu_count: Maximum GPUs per container. Omitted means no cap; explicit zero forbids GPUs.
+        :param _builtins.str max_memory: Maximum memory per container.
+        :param _builtins.str memory_ceiling: Sum-of-requests memory ceiling across the sandbox.
+        :param _builtins.str min_cpu: Minimum CPU per container.
+        :param _builtins.str min_memory: Minimum memory per container.
+        :param _builtins.bool require_limits: Require every container to have requests and limits after defaults are applied.
+        """
+        if cpu_ceiling is not None:
+            pulumi.set(__self__, "cpu_ceiling", cpu_ceiling)
+        if default_cpu is not None:
+            pulumi.set(__self__, "default_cpu", default_cpu)
+        if default_memory is not None:
+            pulumi.set(__self__, "default_memory", default_memory)
+        if max_cpu is not None:
+            pulumi.set(__self__, "max_cpu", max_cpu)
+        if max_gpu_count is not None:
+            pulumi.set(__self__, "max_gpu_count", max_gpu_count)
+        if max_memory is not None:
+            pulumi.set(__self__, "max_memory", max_memory)
+        if memory_ceiling is not None:
+            pulumi.set(__self__, "memory_ceiling", memory_ceiling)
+        if min_cpu is not None:
+            pulumi.set(__self__, "min_cpu", min_cpu)
+        if min_memory is not None:
+            pulumi.set(__self__, "min_memory", min_memory)
+        if require_limits is not None:
+            pulumi.set(__self__, "require_limits", require_limits)
+
+    @_builtins.property
+    @pulumi.getter(name="cpuCeiling")
+    def cpu_ceiling(self) -> Optional[_builtins.str]:
+        """
+        Sum-of-requests CPU ceiling across the sandbox.
+        """
+        return pulumi.get(self, "cpu_ceiling")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultCpu")
+    def default_cpu(self) -> Optional[_builtins.str]:
+        """
+        Default CPU per container. When a container declares neither requests nor limits, a positive default also sets its CPU limit.
+        """
+        return pulumi.get(self, "default_cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultMemory")
+    def default_memory(self) -> Optional[_builtins.str]:
+        """
+        Default memory per container. When a container declares neither requests nor limits, a positive default also sets its memory limit.
+        """
+        return pulumi.get(self, "default_memory")
+
+    @_builtins.property
+    @pulumi.getter(name="maxCpu")
+    def max_cpu(self) -> Optional[_builtins.str]:
+        """
+        Maximum CPU per container, as a Kubernetes quantity.
+        """
+        return pulumi.get(self, "max_cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="maxGpuCount")
+    def max_gpu_count(self) -> Optional[_builtins.int]:
+        """
+        Maximum GPUs per container. Omitted means no cap; explicit zero forbids GPUs.
+        """
+        return pulumi.get(self, "max_gpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="maxMemory")
+    def max_memory(self) -> Optional[_builtins.str]:
+        """
+        Maximum memory per container.
+        """
+        return pulumi.get(self, "max_memory")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryCeiling")
+    def memory_ceiling(self) -> Optional[_builtins.str]:
+        """
+        Sum-of-requests memory ceiling across the sandbox.
+        """
+        return pulumi.get(self, "memory_ceiling")
+
+    @_builtins.property
+    @pulumi.getter(name="minCpu")
+    def min_cpu(self) -> Optional[_builtins.str]:
+        """
+        Minimum CPU per container.
+        """
+        return pulumi.get(self, "min_cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="minMemory")
+    def min_memory(self) -> Optional[_builtins.str]:
+        """
+        Minimum memory per container.
+        """
+        return pulumi.get(self, "min_memory")
+
+    @_builtins.property
+    @pulumi.getter(name="requireLimits")
+    def require_limits(self) -> Optional[_builtins.bool]:
+        """
+        Require every container to have requests and limits after defaults are applied.
+        """
+        return pulumi.get(self, "require_limits")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsSecurity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowPrivileged":
+            suggest = "allow_privileged"
+        elif key == "allowedCapabilities":
+            suggest = "allowed_capabilities"
+        elif key == "allowedRuntimeClasses":
+            suggest = "allowed_runtime_classes"
+        elif key == "allowedSeccompProfiles":
+            suggest = "allowed_seccomp_profiles"
+        elif key == "defaultCpuRuntimeClass":
+            suggest = "default_cpu_runtime_class"
+        elif key == "defaultGpuRuntimeClass":
+            suggest = "default_gpu_runtime_class"
+        elif key == "runtimeClassMappings":
+            suggest = "runtime_class_mappings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsSecurity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsSecurity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsSecurity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allow_privileged: Optional[_builtins.bool] = None,
+                 allowed_capabilities: Optional[Sequence[_builtins.str]] = None,
+                 allowed_runtime_classes: Optional[Sequence[_builtins.str]] = None,
+                 allowed_seccomp_profiles: Optional[Sequence[_builtins.str]] = None,
+                 default_cpu_runtime_class: Optional[_builtins.str] = None,
+                 default_gpu_runtime_class: Optional[_builtins.str] = None,
+                 runtime_class_mappings: Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping']] = None):
+        """
+        :param _builtins.bool allow_privileged: Permit privileged containers.
+        :param Sequence[_builtins.str] allowed_capabilities: Linux capabilities containers may add. Empty permits none beyond defaults.
+        :param Sequence[_builtins.str] allowed_runtime_classes: Runtime classes callers may explicitly select. Empty forbids caller-selected runtime classes. Cannot be combined with runtime*class*mappings.
+        :param Sequence[_builtins.str] allowed_seccomp_profiles: Permitted seccomp profiles, such as RuntimeDefault or Unconfined.
+        :param _builtins.str default_cpu_runtime_class: Default CPU runtime class. Must fit a nonempty runtime-class allowlist. Cannot be combined with runtime*class*mappings.
+        :param _builtins.str default_gpu_runtime_class: Default GPU runtime class. Must fit a nonempty runtime-class allowlist. Cannot be combined with runtime*class*mappings.
+        :param Sequence['SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMappingArgs'] runtime_class_mappings: Bindings from portable runtime classes to concrete runtimes. A non-empty set switches the runner to mappings: a mapped class is available both for caller selection and as the automatic CPU or GPU default, an unmapped class is unavailable, and callers cannot pin a concrete runtime class. Omitting a default class disables automatic selection for that resource family. Each class appears at most once. Cannot be combined with allowed*runtime*classes, default*cpu*runtime*class, or default*gpu*runtime*class.
+        """
+        if allow_privileged is not None:
+            pulumi.set(__self__, "allow_privileged", allow_privileged)
+        if allowed_capabilities is not None:
+            pulumi.set(__self__, "allowed_capabilities", allowed_capabilities)
+        if allowed_runtime_classes is not None:
+            pulumi.set(__self__, "allowed_runtime_classes", allowed_runtime_classes)
+        if allowed_seccomp_profiles is not None:
+            pulumi.set(__self__, "allowed_seccomp_profiles", allowed_seccomp_profiles)
+        if default_cpu_runtime_class is not None:
+            pulumi.set(__self__, "default_cpu_runtime_class", default_cpu_runtime_class)
+        if default_gpu_runtime_class is not None:
+            pulumi.set(__self__, "default_gpu_runtime_class", default_gpu_runtime_class)
+        if runtime_class_mappings is not None:
+            pulumi.set(__self__, "runtime_class_mappings", runtime_class_mappings)
+
+    @_builtins.property
+    @pulumi.getter(name="allowPrivileged")
+    def allow_privileged(self) -> Optional[_builtins.bool]:
+        """
+        Permit privileged containers.
+        """
+        return pulumi.get(self, "allow_privileged")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedCapabilities")
+    def allowed_capabilities(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Linux capabilities containers may add. Empty permits none beyond defaults.
+        """
+        return pulumi.get(self, "allowed_capabilities")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedRuntimeClasses")
+    def allowed_runtime_classes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Runtime classes callers may explicitly select. Empty forbids caller-selected runtime classes. Cannot be combined with runtime*class*mappings.
+        """
+        return pulumi.get(self, "allowed_runtime_classes")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedSeccompProfiles")
+    def allowed_seccomp_profiles(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Permitted seccomp profiles, such as RuntimeDefault or Unconfined.
+        """
+        return pulumi.get(self, "allowed_seccomp_profiles")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultCpuRuntimeClass")
+    def default_cpu_runtime_class(self) -> Optional[_builtins.str]:
+        """
+        Default CPU runtime class. Must fit a nonempty runtime-class allowlist. Cannot be combined with runtime*class*mappings.
+        """
+        return pulumi.get(self, "default_cpu_runtime_class")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultGpuRuntimeClass")
+    def default_gpu_runtime_class(self) -> Optional[_builtins.str]:
+        """
+        Default GPU runtime class. Must fit a nonempty runtime-class allowlist. Cannot be combined with runtime*class*mappings.
+        """
+        return pulumi.get(self, "default_gpu_runtime_class")
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeClassMappings")
+    def runtime_class_mappings(self) -> Optional[Sequence['outputs.SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping']]:
+        """
+        Bindings from portable runtime classes to concrete runtimes. A non-empty set switches the runner to mappings: a mapped class is available both for caller selection and as the automatic CPU or GPU default, an unmapped class is unavailable, and callers cannot pin a concrete runtime class. Omitting a default class disables automatic selection for that resource family. Each class appears at most once. Cannot be combined with allowed*runtime*classes, default*cpu*runtime*class, or default*gpu*runtime*class.
+        """
+        return pulumi.get(self, "runtime_class_mappings")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "runtimeClass":
+            suggest = "runtime_class"
+        elif key == "kubernetesRuntimeClassName":
+            suggest = "kubernetes_runtime_class_name"
+        elif key == "nodeDefault":
+            suggest = "node_default"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 runtime_class: _builtins.str,
+                 kubernetes_runtime_class_name: Optional[_builtins.str] = None,
+                 node_default: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str runtime_class: Portable runtime class provided by the target. Values: `RUNTIME_CLASS_CPU_DEFAULT`, `RUNTIME_CLASS_CPU_NESTED_VIRT`, `RUNTIME_CLASS_CPU_SNAPSHOT_RESTORE`, `RUNTIME_CLASS_GPU_DEFAULT`.
+        :param _builtins.str kubernetes_runtime_class_name: Kubernetes RuntimeClass name. Set exactly one of kubernetes*runtime*class*name or node*default.
+        :param _builtins.bool node_default: Set to true to use the node's default container runtime. Permitted only for `RUNTIME_CLASS_CPU_DEFAULT` and `RUNTIME_CLASS_GPU_DEFAULT`, and only serves CKS-mode placement outside the shared serverless pool.
+        """
+        pulumi.set(__self__, "runtime_class", runtime_class)
+        if kubernetes_runtime_class_name is not None:
+            pulumi.set(__self__, "kubernetes_runtime_class_name", kubernetes_runtime_class_name)
+        if node_default is not None:
+            pulumi.set(__self__, "node_default", node_default)
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeClass")
+    def runtime_class(self) -> _builtins.str:
+        """
+        Portable runtime class provided by the target. Values: `RUNTIME_CLASS_CPU_DEFAULT`, `RUNTIME_CLASS_CPU_NESTED_VIRT`, `RUNTIME_CLASS_CPU_SNAPSHOT_RESTORE`, `RUNTIME_CLASS_GPU_DEFAULT`.
+        """
+        return pulumi.get(self, "runtime_class")
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesRuntimeClassName")
+    def kubernetes_runtime_class_name(self) -> Optional[_builtins.str]:
+        """
+        Kubernetes RuntimeClass name. Set exactly one of kubernetes*runtime*class*name or node*default.
+        """
+        return pulumi.get(self, "kubernetes_runtime_class_name")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeDefault")
+    def node_default(self) -> Optional[_builtins.bool]:
+        """
+        Set to true to use the node's default container runtime. Permitted only for `RUNTIME_CLASS_CPU_DEFAULT` and `RUNTIME_CLASS_GPU_DEFAULT`, and only serves CKS-mode placement outside the shared serverless pool.
+        """
+        return pulumi.get(self, "node_default")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyConstraintsVolumes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowedMedia":
+            suggest = "allowed_media"
+        elif key == "maxSize":
+            suggest = "max_size"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyConstraintsVolumes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyConstraintsVolumes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyConstraintsVolumes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowed_media: Optional[Sequence[_builtins.str]] = None,
+                 max_size: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] allowed_media: Allowed storage media. Empty permits any.
+        :param _builtins.str max_size: Maximum size per volume, for example 100Gi.
+        """
+        if allowed_media is not None:
+            pulumi.set(__self__, "allowed_media", allowed_media)
+        if max_size is not None:
+            pulumi.set(__self__, "max_size", max_size)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedMedia")
+    def allowed_media(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed storage media. Empty permits any.
+        """
+        return pulumi.get(self, "allowed_media")
+
+    @_builtins.property
+    @pulumi.getter(name="maxSize")
+    def max_size(self) -> Optional[_builtins.str]:
+        """
+        Maximum size per volume, for example 100Gi.
+        """
+        return pulumi.get(self, "max_size")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyControlPlaneAccess(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceIpAllowlist":
+            suggest = "source_ip_allowlist"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerPolicyControlPlaneAccess. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerPolicyControlPlaneAccess.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerPolicyControlPlaneAccess.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_ip_allowlist: Optional['outputs.SandboxManagedRunnerPolicyControlPlaneAccessSourceIpAllowlist'] = None):
+        """
+        :param 'SandboxManagedRunnerPolicyControlPlaneAccessSourceIpAllowlistArgs' source_ip_allowlist: Public source IP restriction. A present empty object denies every public source; an absent object imposes no source IP restriction.
+        """
+        if source_ip_allowlist is not None:
+            pulumi.set(__self__, "source_ip_allowlist", source_ip_allowlist)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceIpAllowlist")
+    def source_ip_allowlist(self) -> Optional['outputs.SandboxManagedRunnerPolicyControlPlaneAccessSourceIpAllowlist']:
+        """
+        Public source IP restriction. A present empty object denies every public source; an absent object imposes no source IP restriction.
+        """
+        return pulumi.get(self, "source_ip_allowlist")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerPolicyControlPlaneAccessSourceIpAllowlist(dict):
+    def __init__(__self__, *,
+                 cidrs: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] cidrs: Canonical, nonredundant IPv4/IPv6 prefixes (at most 256). Do not include a prefix already covered by another entry. An empty set denies every public source. Omitting the enclosing source*ip*allowlist leaves access unrestricted.
+        """
+        if cidrs is not None:
+            pulumi.set(__self__, "cidrs", cidrs)
+
+    @_builtins.property
+    @pulumi.getter
+    def cidrs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Canonical, nonredundant IPv4/IPv6 prefixes (at most 256). Do not include a prefix already covered by another entry. An empty set denies every public source. Omitting the enclosing source*ip*allowlist leaves access unrestricted.
+        """
+        return pulumi.get(self, "cidrs")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpec(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dataPlane":
+            suggest = "data_plane"
+        elif key == "enforceResourceLimits":
+            suggest = "enforce_resource_limits"
+        elif key == "imagePull":
+            suggest = "image_pull"
+        elif key == "maintenancePolicy":
+            suggest = "maintenance_policy"
+        elif key == "releaseChannel":
+            suggest = "release_channel"
+        elif key == "tenantMetrics":
+            suggest = "tenant_metrics"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpec. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpec.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpec.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 data_plane: Optional['outputs.SandboxManagedRunnerSpecDataPlane'] = None,
+                 enforce_resource_limits: Optional[_builtins.bool] = None,
+                 image_pull: Optional['outputs.SandboxManagedRunnerSpecImagePull'] = None,
+                 maintenance_policy: Optional['outputs.SandboxManagedRunnerSpecMaintenancePolicy'] = None,
+                 overrides: Optional['outputs.SandboxManagedRunnerSpecOverrides'] = None,
+                 release_channel: Optional[_builtins.str] = None,
+                 tenant_metrics: Optional['outputs.SandboxManagedRunnerSpecTenantMetrics'] = None,
+                 volumes: Optional['outputs.SandboxManagedRunnerSpecVolumes'] = None):
+        """
+        :param 'SandboxManagedRunnerSpecDataPlaneArgs' data_plane: Direct sandbox data endpoint. Select exactly one of disabled, cluster*ip, load*balancer, or custom. Certificates are managed by the platform.
+        :param _builtins.bool enforce_resource_limits: Require sandboxes to declare both memory and CPU limits.
+        :param 'SandboxManagedRunnerSpecImagePullArgs' image_pull: Workload container image pull behavior.
+        :param 'SandboxManagedRunnerSpecMaintenancePolicyArgs' maintenance_policy: Update scheduling in UTC. Exclusions take precedence over windows.
+        :param 'SandboxManagedRunnerSpecOverridesArgs' overrides: Customer-settable runner deployment overrides.
+        :param _builtins.str release_channel: Automatic update channel. Defaults to stable. Values: `RELEASE_CHANNEL_STABLE`, `RELEASE_CHANNEL_RAPID`.
+        :param 'SandboxManagedRunnerSpecTenantMetricsArgs' tenant_metrics: Per-sandbox tenant usage collection. Overrides corresponding deployment environment entries.
+        :param 'SandboxManagedRunnerSpecVolumesArgs' volumes: Registered volume support. These settings take precedence over corresponding deployment environment entries.
+        """
+        if data_plane is not None:
+            pulumi.set(__self__, "data_plane", data_plane)
+        if enforce_resource_limits is not None:
+            pulumi.set(__self__, "enforce_resource_limits", enforce_resource_limits)
+        if image_pull is not None:
+            pulumi.set(__self__, "image_pull", image_pull)
+        if maintenance_policy is not None:
+            pulumi.set(__self__, "maintenance_policy", maintenance_policy)
+        if overrides is not None:
+            pulumi.set(__self__, "overrides", overrides)
+        if release_channel is not None:
+            pulumi.set(__self__, "release_channel", release_channel)
+        if tenant_metrics is not None:
+            pulumi.set(__self__, "tenant_metrics", tenant_metrics)
+        if volumes is not None:
+            pulumi.set(__self__, "volumes", volumes)
+
+    @_builtins.property
+    @pulumi.getter(name="dataPlane")
+    def data_plane(self) -> Optional['outputs.SandboxManagedRunnerSpecDataPlane']:
+        """
+        Direct sandbox data endpoint. Select exactly one of disabled, cluster*ip, load*balancer, or custom. Certificates are managed by the platform.
+        """
+        return pulumi.get(self, "data_plane")
+
+    @_builtins.property
+    @pulumi.getter(name="enforceResourceLimits")
+    def enforce_resource_limits(self) -> Optional[_builtins.bool]:
+        """
+        Require sandboxes to declare both memory and CPU limits.
+        """
+        return pulumi.get(self, "enforce_resource_limits")
+
+    @_builtins.property
+    @pulumi.getter(name="imagePull")
+    def image_pull(self) -> Optional['outputs.SandboxManagedRunnerSpecImagePull']:
+        """
+        Workload container image pull behavior.
+        """
+        return pulumi.get(self, "image_pull")
+
+    @_builtins.property
+    @pulumi.getter(name="maintenancePolicy")
+    def maintenance_policy(self) -> Optional['outputs.SandboxManagedRunnerSpecMaintenancePolicy']:
+        """
+        Update scheduling in UTC. Exclusions take precedence over windows.
+        """
+        return pulumi.get(self, "maintenance_policy")
+
+    @_builtins.property
+    @pulumi.getter
+    def overrides(self) -> Optional['outputs.SandboxManagedRunnerSpecOverrides']:
+        """
+        Customer-settable runner deployment overrides.
+        """
+        return pulumi.get(self, "overrides")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseChannel")
+    def release_channel(self) -> Optional[_builtins.str]:
+        """
+        Automatic update channel. Defaults to stable. Values: `RELEASE_CHANNEL_STABLE`, `RELEASE_CHANNEL_RAPID`.
+        """
+        return pulumi.get(self, "release_channel")
+
+    @_builtins.property
+    @pulumi.getter(name="tenantMetrics")
+    def tenant_metrics(self) -> Optional['outputs.SandboxManagedRunnerSpecTenantMetrics']:
+        """
+        Per-sandbox tenant usage collection. Overrides corresponding deployment environment entries.
+        """
+        return pulumi.get(self, "tenant_metrics")
+
+    @_builtins.property
+    @pulumi.getter
+    def volumes(self) -> Optional['outputs.SandboxManagedRunnerSpecVolumes']:
+        """
+        Registered volume support. These settings take precedence over corresponding deployment environment entries.
+        """
+        return pulumi.get(self, "volumes")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecDataPlane(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clusterIp":
+            suggest = "cluster_ip"
+        elif key == "loadBalancer":
+            suggest = "load_balancer"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecDataPlane. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecDataPlane.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecDataPlane.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cluster_ip: Optional['outputs.SandboxManagedRunnerSpecDataPlaneClusterIp'] = None,
+                 custom: Optional['outputs.SandboxManagedRunnerSpecDataPlaneCustom'] = None,
+                 disabled: Optional[_builtins.bool] = None,
+                 load_balancer: Optional['outputs.SandboxManagedRunnerSpecDataPlaneLoadBalancer'] = None):
+        """
+        :param 'SandboxManagedRunnerSpecDataPlaneClusterIpArgs' cluster_ip: Expose through a ClusterIP service.
+        :param 'SandboxManagedRunnerSpecDataPlaneCustomArgs' custom: Advertise a customer-managed network path.
+        :param _builtins.bool disabled: Set to true to explicitly disable the direct endpoint.
+        :param 'SandboxManagedRunnerSpecDataPlaneLoadBalancerArgs' load_balancer: Expose through an L4 load balancer forwarding mutual TLS to the runner.
+        """
+        if cluster_ip is not None:
+            pulumi.set(__self__, "cluster_ip", cluster_ip)
+        if custom is not None:
+            pulumi.set(__self__, "custom", custom)
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if load_balancer is not None:
+            pulumi.set(__self__, "load_balancer", load_balancer)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterIp")
+    def cluster_ip(self) -> Optional['outputs.SandboxManagedRunnerSpecDataPlaneClusterIp']:
+        """
+        Expose through a ClusterIP service.
+        """
+        return pulumi.get(self, "cluster_ip")
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> Optional['outputs.SandboxManagedRunnerSpecDataPlaneCustom']:
+        """
+        Advertise a customer-managed network path.
+        """
+        return pulumi.get(self, "custom")
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> Optional[_builtins.bool]:
+        """
+        Set to true to explicitly disable the direct endpoint.
+        """
+        return pulumi.get(self, "disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="loadBalancer")
+    def load_balancer(self) -> Optional['outputs.SandboxManagedRunnerSpecDataPlaneLoadBalancer']:
+        """
+        Expose through an L4 load balancer forwarding mutual TLS to the runner.
+        """
+        return pulumi.get(self, "load_balancer")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecDataPlaneClusterIp(dict):
+    def __init__(__self__, *,
+                 annotations: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        :param Mapping[str, _builtins.str] annotations: Service annotations.
+        """
+        if annotations is not None:
+            pulumi.set(__self__, "annotations", annotations)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Service annotations.
+        """
+        return pulumi.get(self, "annotations")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecDataPlaneCustom(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "advertisedUri":
+            suggest = "advertised_uri"
+        elif key == "serviceAnnotations":
+            suggest = "service_annotations"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecDataPlaneCustom. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecDataPlaneCustom.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecDataPlaneCustom.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 advertised_uri: _builtins.str,
+                 service_annotations: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        :param _builtins.str advertised_uri: Stable absolute URI returned to direct clients.
+        :param Mapping[str, _builtins.str] service_annotations: Annotations on the backing ClusterIP service.
+        """
+        pulumi.set(__self__, "advertised_uri", advertised_uri)
+        if service_annotations is not None:
+            pulumi.set(__self__, "service_annotations", service_annotations)
+
+    @_builtins.property
+    @pulumi.getter(name="advertisedUri")
+    def advertised_uri(self) -> _builtins.str:
+        """
+        Stable absolute URI returned to direct clients.
+        """
+        return pulumi.get(self, "advertised_uri")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceAnnotations")
+    def service_annotations(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Annotations on the backing ClusterIP service.
+        """
+        return pulumi.get(self, "service_annotations")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecDataPlaneLoadBalancer(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "externalTrafficPolicy":
+            suggest = "external_traffic_policy"
+        elif key == "loadBalancerClass":
+            suggest = "load_balancer_class"
+        elif key == "sourceRanges":
+            suggest = "source_ranges"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecDataPlaneLoadBalancer. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecDataPlaneLoadBalancer.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecDataPlaneLoadBalancer.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 annotations: Optional[Mapping[str, _builtins.str]] = None,
+                 external_traffic_policy: Optional[_builtins.str] = None,
+                 hostname: Optional[_builtins.str] = None,
+                 load_balancer_class: Optional[_builtins.str] = None,
+                 scope: Optional[_builtins.str] = None,
+                 source_ranges: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Mapping[str, _builtins.str] annotations: Service annotations.
+        :param _builtins.str external_traffic_policy: External traffic policy. Values: `RUNNER_DATA_PLANE_EXTERNAL_TRAFFIC_POLICY_CLUSTER`, `RUNNER_DATA_PLANE_EXTERNAL_TRAFFIC_POLICY_LOCAL`.
+        :param _builtins.str hostname: Endpoint DNS name included in the server certificate. The platform may assign one when empty.
+        :param _builtins.str load_balancer_class: Kubernetes load balancer class.
+        :param _builtins.str scope: Load balancer scope. Values: `RUNNER_DATA_PLANE_SERVICE_SCOPE_PUBLIC`, `RUNNER_DATA_PLANE_SERVICE_SCOPE_PRIVATE`.
+        :param Sequence[_builtins.str] source_ranges: Allowed client source CIDRs.
+        """
+        if annotations is not None:
+            pulumi.set(__self__, "annotations", annotations)
+        if external_traffic_policy is not None:
+            pulumi.set(__self__, "external_traffic_policy", external_traffic_policy)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if load_balancer_class is not None:
+            pulumi.set(__self__, "load_balancer_class", load_balancer_class)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+        if source_ranges is not None:
+            pulumi.set(__self__, "source_ranges", source_ranges)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Service annotations.
+        """
+        return pulumi.get(self, "annotations")
+
+    @_builtins.property
+    @pulumi.getter(name="externalTrafficPolicy")
+    def external_traffic_policy(self) -> Optional[_builtins.str]:
+        """
+        External traffic policy. Values: `RUNNER_DATA_PLANE_EXTERNAL_TRAFFIC_POLICY_CLUSTER`, `RUNNER_DATA_PLANE_EXTERNAL_TRAFFIC_POLICY_LOCAL`.
+        """
+        return pulumi.get(self, "external_traffic_policy")
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> Optional[_builtins.str]:
+        """
+        Endpoint DNS name included in the server certificate. The platform may assign one when empty.
+        """
+        return pulumi.get(self, "hostname")
+
+    @_builtins.property
+    @pulumi.getter(name="loadBalancerClass")
+    def load_balancer_class(self) -> Optional[_builtins.str]:
+        """
+        Kubernetes load balancer class.
+        """
+        return pulumi.get(self, "load_balancer_class")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> Optional[_builtins.str]:
+        """
+        Load balancer scope. Values: `RUNNER_DATA_PLANE_SERVICE_SCOPE_PUBLIC`, `RUNNER_DATA_PLANE_SERVICE_SCOPE_PRIVATE`.
+        """
+        return pulumi.get(self, "scope")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceRanges")
+    def source_ranges(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed client source CIDRs.
+        """
+        return pulumi.get(self, "source_ranges")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecImagePull(dict):
+    def __init__(__self__, *,
+                 policy: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str policy: Image pull policy. The platform default is IF*NOT*PRESENT. ALWAYS reauthorizes pull credentials on every start. Values: `SANDBOX_IMAGE_PULL_POLICY_IF_NOT_PRESENT`, `SANDBOX_IMAGE_PULL_POLICY_ALWAYS`.
+        """
+        if policy is not None:
+            pulumi.set(__self__, "policy", policy)
+
+    @_builtins.property
+    @pulumi.getter
+    def policy(self) -> Optional[_builtins.str]:
+        """
+        Image pull policy. The platform default is IF*NOT*PRESENT. ALWAYS reauthorizes pull credentials on every start. Values: `SANDBOX_IMAGE_PULL_POLICY_IF_NOT_PRESENT`, `SANDBOX_IMAGE_PULL_POLICY_ALWAYS`.
+        """
+        return pulumi.get(self, "policy")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecMaintenancePolicy(dict):
+    def __init__(__self__, *,
+                 exclusions: Optional[Sequence['outputs.SandboxManagedRunnerSpecMaintenancePolicyExclusion']] = None,
+                 windows: Optional[Sequence['outputs.SandboxManagedRunnerSpecMaintenancePolicyWindow']] = None):
+        """
+        :param Sequence['SandboxManagedRunnerSpecMaintenancePolicyExclusionArgs'] exclusions: One-time periods during which updates cannot start.
+        :param Sequence['SandboxManagedRunnerSpecMaintenancePolicyWindowArgs'] windows: Recurring update windows. An empty list permits updates at any time outside exclusions.
+        """
+        if exclusions is not None:
+            pulumi.set(__self__, "exclusions", exclusions)
+        if windows is not None:
+            pulumi.set(__self__, "windows", windows)
+
+    @_builtins.property
+    @pulumi.getter
+    def exclusions(self) -> Optional[Sequence['outputs.SandboxManagedRunnerSpecMaintenancePolicyExclusion']]:
+        """
+        One-time periods during which updates cannot start.
+        """
+        return pulumi.get(self, "exclusions")
+
+    @_builtins.property
+    @pulumi.getter
+    def windows(self) -> Optional[Sequence['outputs.SandboxManagedRunnerSpecMaintenancePolicyWindow']]:
+        """
+        Recurring update windows. An empty list permits updates at any time outside exclusions.
+        """
+        return pulumi.get(self, "windows")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecMaintenancePolicyExclusion(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "endTime":
+            suggest = "end_time"
+        elif key == "startTime":
+            suggest = "start_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecMaintenancePolicyExclusion. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecMaintenancePolicyExclusion.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecMaintenancePolicyExclusion.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 end_time: _builtins.str,
+                 start_time: _builtins.str,
+                 reason: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str end_time: Exclusive RFC 3339 end timestamp, after start_time.
+        :param _builtins.str start_time: Inclusive RFC 3339 start timestamp.
+        :param _builtins.str reason: Reason for the exclusion.
+        """
+        pulumi.set(__self__, "end_time", end_time)
+        pulumi.set(__self__, "start_time", start_time)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter(name="endTime")
+    def end_time(self) -> _builtins.str:
+        """
+        Exclusive RFC 3339 end timestamp, after start_time.
+        """
+        return pulumi.get(self, "end_time")
+
+    @_builtins.property
+    @pulumi.getter(name="startTime")
+    def start_time(self) -> _builtins.str:
+        """
+        Inclusive RFC 3339 start timestamp.
+        """
+        return pulumi.get(self, "start_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> Optional[_builtins.str]:
+        """
+        Reason for the exclusion.
+        """
+        return pulumi.get(self, "reason")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecMaintenancePolicyWindow(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "durationSeconds":
+            suggest = "duration_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecMaintenancePolicyWindow. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecMaintenancePolicyWindow.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecMaintenancePolicyWindow.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cron: _builtins.str,
+                 duration_seconds: _builtins.int):
+        """
+        :param _builtins.str cron: Five-field cron expression in UTC, for example `0 2 * * SAT`.
+        :param _builtins.int duration_seconds: Window duration in seconds (60-604800).
+        """
+        pulumi.set(__self__, "cron", cron)
+        pulumi.set(__self__, "duration_seconds", duration_seconds)
+
+    @_builtins.property
+    @pulumi.getter
+    def cron(self) -> _builtins.str:
+        """
+        Five-field cron expression in UTC, for example `0 2 * * SAT`.
+        """
+        return pulumi.get(self, "cron")
+
+    @_builtins.property
+    @pulumi.getter(name="durationSeconds")
+    def duration_seconds(self) -> _builtins.int:
+        """
+        Window duration in seconds (60-604800).
+        """
+        return pulumi.get(self, "duration_seconds")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecOverrides(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cpuRuntimeClass":
+            suggest = "cpu_runtime_class"
+        elif key == "gpuRuntimeClass":
+            suggest = "gpu_runtime_class"
+        elif key == "nodeSelector":
+            suggest = "node_selector"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecOverrides. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecOverrides.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecOverrides.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 affinity: Optional[_builtins.str] = None,
+                 annotations: Optional[Mapping[str, _builtins.str]] = None,
+                 args: Optional[Sequence[_builtins.str]] = None,
+                 cpu_runtime_class: Optional[_builtins.str] = None,
+                 env: Optional[Mapping[str, _builtins.str]] = None,
+                 gpu_runtime_class: Optional[_builtins.str] = None,
+                 labels: Optional[Mapping[str, _builtins.str]] = None,
+                 node_selector: Optional[Mapping[str, _builtins.str]] = None,
+                 resources: Optional['outputs.SandboxManagedRunnerSpecOverridesResources'] = None,
+                 scaling: Optional['outputs.SandboxManagedRunnerSpecOverridesScaling'] = None,
+                 tolerations: Optional[Sequence['outputs.SandboxManagedRunnerSpecOverridesToleration']] = None):
+        """
+        :param _builtins.str affinity: Kubernetes Affinity JSON object for runner Pods, for example `jsonencode({ nodeAffinity = { ... } })`. Supports node affinity, Pod affinity, and Pod anti-affinity with Kubernetes camelCase keys. Replaced as a whole. Use `jsonencode({})` to clear inherited affinity; omit to restore platform defaults. Does not affect sandbox Pod placement or node budgets.
+        :param Mapping[str, _builtins.str] annotations: Annotations on runner pods.
+        :param Sequence[_builtins.str] args: Ordered runner command-line arguments.
+        :param _builtins.str cpu_runtime_class: Runtime class for CPU sandboxes.
+        :param Mapping[str, _builtins.str] env: Runner environment overrides. Values are stored in Terraform state; use a protected state backend.
+        :param _builtins.str gpu_runtime_class: Runtime class for GPU sandboxes.
+        :param Mapping[str, _builtins.str] labels: Labels on runner pods.
+        :param Mapping[str, _builtins.str] node_selector: Node label selectors for the runner deployment.
+        :param 'SandboxManagedRunnerSpecOverridesResourcesArgs' resources: CPU and memory requests and limits for runner pods, as Kubernetes quantities.
+        :param 'SandboxManagedRunnerSpecOverridesScalingArgs' scaling: Runner replica and autoscaling configuration.
+        :param Sequence['SandboxManagedRunnerSpecOverridesTolerationArgs'] tolerations: Kubernetes tolerations for runner pods.
+        """
+        if affinity is not None:
+            pulumi.set(__self__, "affinity", affinity)
+        if annotations is not None:
+            pulumi.set(__self__, "annotations", annotations)
+        if args is not None:
+            pulumi.set(__self__, "args", args)
+        if cpu_runtime_class is not None:
+            pulumi.set(__self__, "cpu_runtime_class", cpu_runtime_class)
+        if env is not None:
+            pulumi.set(__self__, "env", env)
+        if gpu_runtime_class is not None:
+            pulumi.set(__self__, "gpu_runtime_class", gpu_runtime_class)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
+        if node_selector is not None:
+            pulumi.set(__self__, "node_selector", node_selector)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+        if scaling is not None:
+            pulumi.set(__self__, "scaling", scaling)
+        if tolerations is not None:
+            pulumi.set(__self__, "tolerations", tolerations)
+
+    @_builtins.property
+    @pulumi.getter
+    def affinity(self) -> Optional[_builtins.str]:
+        """
+        Kubernetes Affinity JSON object for runner Pods, for example `jsonencode({ nodeAffinity = { ... } })`. Supports node affinity, Pod affinity, and Pod anti-affinity with Kubernetes camelCase keys. Replaced as a whole. Use `jsonencode({})` to clear inherited affinity; omit to restore platform defaults. Does not affect sandbox Pod placement or node budgets.
+        """
+        return pulumi.get(self, "affinity")
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Annotations on runner pods.
+        """
+        return pulumi.get(self, "annotations")
+
+    @_builtins.property
+    @pulumi.getter
+    def args(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Ordered runner command-line arguments.
+        """
+        return pulumi.get(self, "args")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuRuntimeClass")
+    def cpu_runtime_class(self) -> Optional[_builtins.str]:
+        """
+        Runtime class for CPU sandboxes.
+        """
+        return pulumi.get(self, "cpu_runtime_class")
+
+    @_builtins.property
+    @pulumi.getter
+    def env(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Runner environment overrides. Values are stored in Terraform state; use a protected state backend.
+        """
+        return pulumi.get(self, "env")
+
+    @_builtins.property
+    @pulumi.getter(name="gpuRuntimeClass")
+    def gpu_runtime_class(self) -> Optional[_builtins.str]:
+        """
+        Runtime class for GPU sandboxes.
+        """
+        return pulumi.get(self, "gpu_runtime_class")
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Labels on runner pods.
+        """
+        return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeSelector")
+    def node_selector(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Node label selectors for the runner deployment.
+        """
+        return pulumi.get(self, "node_selector")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Optional['outputs.SandboxManagedRunnerSpecOverridesResources']:
+        """
+        CPU and memory requests and limits for runner pods, as Kubernetes quantities.
+        """
+        return pulumi.get(self, "resources")
+
+    @_builtins.property
+    @pulumi.getter
+    def scaling(self) -> Optional['outputs.SandboxManagedRunnerSpecOverridesScaling']:
+        """
+        Runner replica and autoscaling configuration.
+        """
+        return pulumi.get(self, "scaling")
+
+    @_builtins.property
+    @pulumi.getter
+    def tolerations(self) -> Optional[Sequence['outputs.SandboxManagedRunnerSpecOverridesToleration']]:
+        """
+        Kubernetes tolerations for runner pods.
+        """
+        return pulumi.get(self, "tolerations")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecOverridesResources(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cpuLimit":
+            suggest = "cpu_limit"
+        elif key == "cpuRequest":
+            suggest = "cpu_request"
+        elif key == "memoryLimit":
+            suggest = "memory_limit"
+        elif key == "memoryRequest":
+            suggest = "memory_request"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecOverridesResources. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecOverridesResources.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecOverridesResources.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cpu_limit: Optional[_builtins.str] = None,
+                 cpu_request: Optional[_builtins.str] = None,
+                 memory_limit: Optional[_builtins.str] = None,
+                 memory_request: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str cpu_limit: CPU limit.
+        :param _builtins.str cpu_request: CPU request.
+        :param _builtins.str memory_limit: Memory limit.
+        :param _builtins.str memory_request: Memory request.
+        """
+        if cpu_limit is not None:
+            pulumi.set(__self__, "cpu_limit", cpu_limit)
+        if cpu_request is not None:
+            pulumi.set(__self__, "cpu_request", cpu_request)
+        if memory_limit is not None:
+            pulumi.set(__self__, "memory_limit", memory_limit)
+        if memory_request is not None:
+            pulumi.set(__self__, "memory_request", memory_request)
+
+    @_builtins.property
+    @pulumi.getter(name="cpuLimit")
+    def cpu_limit(self) -> Optional[_builtins.str]:
+        """
+        CPU limit.
+        """
+        return pulumi.get(self, "cpu_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuRequest")
+    def cpu_request(self) -> Optional[_builtins.str]:
+        """
+        CPU request.
+        """
+        return pulumi.get(self, "cpu_request")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryLimit")
+    def memory_limit(self) -> Optional[_builtins.str]:
+        """
+        Memory limit.
+        """
+        return pulumi.get(self, "memory_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryRequest")
+    def memory_request(self) -> Optional[_builtins.str]:
+        """
+        Memory request.
+        """
+        return pulumi.get(self, "memory_request")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecOverridesScaling(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoscalingEnabled":
+            suggest = "autoscaling_enabled"
+        elif key == "maxReplicas":
+            suggest = "max_replicas"
+        elif key == "minReplicas":
+            suggest = "min_replicas"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecOverridesScaling. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecOverridesScaling.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecOverridesScaling.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 autoscaling_enabled: Optional[_builtins.bool] = None,
+                 max_replicas: Optional[_builtins.int] = None,
+                 min_replicas: Optional[_builtins.int] = None,
+                 replicas: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool autoscaling_enabled: Enable runner autoscaling.
+        :param _builtins.int max_replicas: Maximum replicas.
+        :param _builtins.int min_replicas: Minimum replicas.
+        :param _builtins.int replicas: Desired replicas when autoscaling is disabled.
+        """
+        if autoscaling_enabled is not None:
+            pulumi.set(__self__, "autoscaling_enabled", autoscaling_enabled)
+        if max_replicas is not None:
+            pulumi.set(__self__, "max_replicas", max_replicas)
+        if min_replicas is not None:
+            pulumi.set(__self__, "min_replicas", min_replicas)
+        if replicas is not None:
+            pulumi.set(__self__, "replicas", replicas)
+
+    @_builtins.property
+    @pulumi.getter(name="autoscalingEnabled")
+    def autoscaling_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable runner autoscaling.
+        """
+        return pulumi.get(self, "autoscaling_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="maxReplicas")
+    def max_replicas(self) -> Optional[_builtins.int]:
+        """
+        Maximum replicas.
+        """
+        return pulumi.get(self, "max_replicas")
+
+    @_builtins.property
+    @pulumi.getter(name="minReplicas")
+    def min_replicas(self) -> Optional[_builtins.int]:
+        """
+        Minimum replicas.
+        """
+        return pulumi.get(self, "min_replicas")
+
+    @_builtins.property
+    @pulumi.getter
+    def replicas(self) -> Optional[_builtins.int]:
+        """
+        Desired replicas when autoscaling is disabled.
+        """
+        return pulumi.get(self, "replicas")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecOverridesToleration(dict):
+    def __init__(__self__, *,
+                 effect: Optional[_builtins.str] = None,
+                 key: Optional[_builtins.str] = None,
+                 operator: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str effect: Taint effect. Empty matches all effects.
+        :param _builtins.str key: Taint key.
+        :param _builtins.str operator: Toleration operator (`Equal` or `Exists`).
+        :param _builtins.str value: Taint value.
+        """
+        if effect is not None:
+            pulumi.set(__self__, "effect", effect)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if operator is not None:
+            pulumi.set(__self__, "operator", operator)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> Optional[_builtins.str]:
+        """
+        Taint effect. Empty matches all effects.
+        """
+        return pulumi.get(self, "effect")
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        Taint key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> Optional[_builtins.str]:
+        """
+        Toleration operator (`Equal` or `Exists`).
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Taint value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecTenantMetrics(dict):
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 image: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool enabled: Enable the tenant metrics collector.
+        :param _builtins.str image: Release-pinned collector image. Empty retains the deployment environment's image.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if image is not None:
+            pulumi.set(__self__, "image", image)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable the tenant metrics collector.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def image(self) -> Optional[_builtins.str]:
+        """
+        Release-pinned collector image. Empty retains the deployment environment's image.
+        """
+        return pulumi.get(self, "image")
+
+
+@pulumi.output_type
+class SandboxManagedRunnerSpecVolumes(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "csiDriverAllowlists":
+            suggest = "csi_driver_allowlists"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxManagedRunnerSpecVolumes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxManagedRunnerSpecVolumes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxManagedRunnerSpecVolumes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 csi_driver_allowlists: Optional[Sequence[_builtins.str]] = None,
+                 enabled: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] csi_driver_allowlists: Allowed CSI drivers. Empty uses the platform default (`csi.vastdata.com`).
+        :param _builtins.bool enabled: Enable registered volume mounts; the runner's PVC/PV permission preflight must also pass.
+        """
+        if csi_driver_allowlists is not None:
+            pulumi.set(__self__, "csi_driver_allowlists", csi_driver_allowlists)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="csiDriverAllowlists")
+    def csi_driver_allowlists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed CSI drivers. Empty uses the platform default (`csi.vastdata.com`).
+        """
+        return pulumi.get(self, "csi_driver_allowlists")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable registered volume mounts; the runner's PVC/PV permission preflight must also pass.
+        """
+        return pulumi.get(self, "enabled")
 
 
 @pulumi.output_type
@@ -1227,6 +7022,111 @@ class GetCksClusterAuthzWebhookResult(dict):
 
 
 @pulumi.output_type
+class GetCksClusterKubeApiAccessResult(dict):
+    def __init__(__self__, *,
+                 public: 'outputs.GetCksClusterKubeApiAccessPublicResult'):
+        """
+        :param 'GetCksClusterKubeApiAccessPublicArgs' public: Direct public access configuration. Present when direct public access is enabled. `null` when it is disabled.
+        """
+        pulumi.set(__self__, "public", public)
+
+    @_builtins.property
+    @pulumi.getter
+    def public(self) -> 'outputs.GetCksClusterKubeApiAccessPublicResult':
+        """
+        Direct public access configuration. Present when direct public access is enabled. `null` when it is disabled.
+        """
+        return pulumi.get(self, "public")
+
+
+@pulumi.output_type
+class GetCksClusterKubeApiAccessPublicResult(dict):
+    def __init__(__self__, *,
+                 allow_cidrs: Sequence[_builtins.str],
+                 deny_cidrs: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] allow_cidrs: Source network prefixes allowed to reach the endpoint. An empty set allows all sources, subject to `deny_cidrs`. A non-empty set denies every other source, so `0.0.0.0/0` alone allows only IPv4 sources and `::/0` alone allows only IPv6 sources.
+        :param Sequence[_builtins.str] deny_cidrs: Source network prefixes denied access to the endpoint. Entries take precedence over `allow_cidrs`.
+        """
+        pulumi.set(__self__, "allow_cidrs", allow_cidrs)
+        pulumi.set(__self__, "deny_cidrs", deny_cidrs)
+
+    @_builtins.property
+    @pulumi.getter(name="allowCidrs")
+    def allow_cidrs(self) -> Sequence[_builtins.str]:
+        """
+        Source network prefixes allowed to reach the endpoint. An empty set allows all sources, subject to `deny_cidrs`. A non-empty set denies every other source, so `0.0.0.0/0` alone allows only IPv4 sources and `::/0` alone allows only IPv6 sources.
+        """
+        return pulumi.get(self, "allow_cidrs")
+
+    @_builtins.property
+    @pulumi.getter(name="denyCidrs")
+    def deny_cidrs(self) -> Sequence[_builtins.str]:
+        """
+        Source network prefixes denied access to the endpoint. Entries take precedence over `allow_cidrs`.
+        """
+        return pulumi.get(self, "deny_cidrs")
+
+
+@pulumi.output_type
+class GetCksClusterKubeApiAccessStatusResult(dict):
+    def __init__(__self__, *,
+                 ca_data: _builtins.str,
+                 public: 'outputs.GetCksClusterKubeApiAccessStatusPublicResult'):
+        """
+        :param _builtins.str ca_data: The base64-encoded PEM CA bundle for the Kubernetes API server. Use `base64decode()` to obtain the PEM text. `null` until the API reports a CA.
+        :param 'GetCksClusterKubeApiAccessStatusPublicArgs' public: Observed state of direct public access. `null` when the API reports no public access status.
+        """
+        pulumi.set(__self__, "ca_data", ca_data)
+        pulumi.set(__self__, "public", public)
+
+    @_builtins.property
+    @pulumi.getter(name="caData")
+    def ca_data(self) -> _builtins.str:
+        """
+        The base64-encoded PEM CA bundle for the Kubernetes API server. Use `base64decode()` to obtain the PEM text. `null` until the API reports a CA.
+        """
+        return pulumi.get(self, "ca_data")
+
+    @_builtins.property
+    @pulumi.getter
+    def public(self) -> 'outputs.GetCksClusterKubeApiAccessStatusPublicResult':
+        """
+        Observed state of direct public access. `null` when the API reports no public access status.
+        """
+        return pulumi.get(self, "public")
+
+
+@pulumi.output_type
+class GetCksClusterKubeApiAccessStatusPublicResult(dict):
+    def __init__(__self__, *,
+                 endpoint: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str endpoint: The HTTPS URL of the public Kubernetes API endpoint, suitable for a kubeconfig `server`. `null` until the endpoint is available.
+        :param _builtins.str status: Acceptance of the endpoint's route and access policy. The value is one of the following: `STATUS_UNSPECIFIED`, `STATUS_UNKNOWN`, `STATUS_PENDING`, `STATUS_ACCEPTED`, `STATUS_REJECTED`, `STATUS_ERROR`. `STATUS_ACCEPTED` does not confirm that the endpoint is reachable or that CIDR rules are enforced.
+        """
+        pulumi.set(__self__, "endpoint", endpoint)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoint(self) -> _builtins.str:
+        """
+        The HTTPS URL of the public Kubernetes API endpoint, suitable for a kubeconfig `server`. `null` until the endpoint is available.
+        """
+        return pulumi.get(self, "endpoint")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Acceptance of the endpoint's route and access policy. The value is one of the following: `STATUS_UNSPECIFIED`, `STATUS_UNKNOWN`, `STATUS_PENDING`, `STATUS_ACCEPTED`, `STATUS_REJECTED`, `STATUS_ERROR`. `STATUS_ACCEPTED` does not confirm that the endpoint is reachable or that CIDR rules are enforced.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
 class GetCksClusterNodePortRangeResult(dict):
     def __init__(__self__, *,
                  end: _builtins.int,
@@ -1258,14 +7158,54 @@ class GetCksClusterNodePortRangeResult(dict):
 @pulumi.output_type
 class GetCksClusterOidcResult(dict):
     def __init__(__self__, *,
+                 admin_group_binding: _builtins.str,
+                 ca: _builtins.str,
                  client_id: _builtins.str,
-                 issuer_url: _builtins.str):
+                 groups_claim: _builtins.str,
+                 groups_prefix: _builtins.str,
+                 issuer_url: _builtins.str,
+                 required_claim: _builtins.str,
+                 signing_algs: Sequence[_builtins.str],
+                 username_claim: _builtins.str,
+                 username_prefix: _builtins.str):
         """
+        :param _builtins.str admin_group_binding: The OIDC group that is bound to the cluster-admin role for bootstrap access to the cluster.
+        :param _builtins.str ca: The CA certificate for the OIDC issuer. Must be a base64-encoded PEM-encoded certificate.
         :param _builtins.str client_id: The client ID of the OIDC configuration.
+        :param _builtins.str groups_claim: The claim to use as the groups.
+        :param _builtins.str groups_prefix: The prefix to use for the groups.
         :param _builtins.str issuer_url: The issuer URL of the OIDC configuration.
+        :param _builtins.str required_claim: The claim to require for authentication.
+        :param Sequence[_builtins.str] signing_algs: A list of signing algorithms that the OpenID Connect discovery endpoint uses.
+        :param _builtins.str username_claim: The claim to use as the username.
+        :param _builtins.str username_prefix: The prefix to use for the username.
         """
+        pulumi.set(__self__, "admin_group_binding", admin_group_binding)
+        pulumi.set(__self__, "ca", ca)
         pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "groups_claim", groups_claim)
+        pulumi.set(__self__, "groups_prefix", groups_prefix)
         pulumi.set(__self__, "issuer_url", issuer_url)
+        pulumi.set(__self__, "required_claim", required_claim)
+        pulumi.set(__self__, "signing_algs", signing_algs)
+        pulumi.set(__self__, "username_claim", username_claim)
+        pulumi.set(__self__, "username_prefix", username_prefix)
+
+    @_builtins.property
+    @pulumi.getter(name="adminGroupBinding")
+    def admin_group_binding(self) -> _builtins.str:
+        """
+        The OIDC group that is bound to the cluster-admin role for bootstrap access to the cluster.
+        """
+        return pulumi.get(self, "admin_group_binding")
+
+    @_builtins.property
+    @pulumi.getter
+    def ca(self) -> _builtins.str:
+        """
+        The CA certificate for the OIDC issuer. Must be a base64-encoded PEM-encoded certificate.
+        """
+        return pulumi.get(self, "ca")
 
     @_builtins.property
     @pulumi.getter(name="clientId")
@@ -1276,12 +7216,826 @@ class GetCksClusterOidcResult(dict):
         return pulumi.get(self, "client_id")
 
     @_builtins.property
+    @pulumi.getter(name="groupsClaim")
+    def groups_claim(self) -> _builtins.str:
+        """
+        The claim to use as the groups.
+        """
+        return pulumi.get(self, "groups_claim")
+
+    @_builtins.property
+    @pulumi.getter(name="groupsPrefix")
+    def groups_prefix(self) -> _builtins.str:
+        """
+        The prefix to use for the groups.
+        """
+        return pulumi.get(self, "groups_prefix")
+
+    @_builtins.property
     @pulumi.getter(name="issuerUrl")
     def issuer_url(self) -> _builtins.str:
         """
         The issuer URL of the OIDC configuration.
         """
         return pulumi.get(self, "issuer_url")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredClaim")
+    def required_claim(self) -> _builtins.str:
+        """
+        The claim to require for authentication.
+        """
+        return pulumi.get(self, "required_claim")
+
+    @_builtins.property
+    @pulumi.getter(name="signingAlgs")
+    def signing_algs(self) -> Sequence[_builtins.str]:
+        """
+        A list of signing algorithms that the OpenID Connect discovery endpoint uses.
+        """
+        return pulumi.get(self, "signing_algs")
+
+    @_builtins.property
+    @pulumi.getter(name="usernameClaim")
+    def username_claim(self) -> _builtins.str:
+        """
+        The claim to use as the username.
+        """
+        return pulumi.get(self, "username_claim")
+
+    @_builtins.property
+    @pulumi.getter(name="usernamePrefix")
+    def username_prefix(self) -> _builtins.str:
+        """
+        The prefix to use for the username.
+        """
+        return pulumi.get(self, "username_prefix")
+
+
+@pulumi.output_type
+class GetCksClusterPrivateAccessResult(dict):
+    def __init__(__self__, *,
+                 prefix_name_ipv4: _builtins.str,
+                 prefix_name_ipv6: _builtins.str):
+        """
+        :param _builtins.str prefix_name_ipv4: Name of the IPv4 private access prefix.
+        :param _builtins.str prefix_name_ipv6: Name of the IPv6 private access prefix.
+        """
+        pulumi.set(__self__, "prefix_name_ipv4", prefix_name_ipv4)
+        pulumi.set(__self__, "prefix_name_ipv6", prefix_name_ipv6)
+
+    @_builtins.property
+    @pulumi.getter(name="prefixNameIpv4")
+    def prefix_name_ipv4(self) -> _builtins.str:
+        """
+        Name of the IPv4 private access prefix.
+        """
+        return pulumi.get(self, "prefix_name_ipv4")
+
+    @_builtins.property
+    @pulumi.getter(name="prefixNameIpv6")
+    def prefix_name_ipv6(self) -> _builtins.str:
+        """
+        Name of the IPv6 private access prefix.
+        """
+        return pulumi.get(self, "prefix_name_ipv6")
+
+
+@pulumi.output_type
+class GetCksClusterTailscaleResult(dict):
+    def __init__(__self__, *,
+                 client_id: _builtins.str):
+        """
+        :param _builtins.str client_id: The Tailscale Client ID for the federated identity.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The Tailscale Client ID for the federated identity.
+        """
+        return pulumi.get(self, "client_id")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespaceAccessModeResult(dict):
+    def __init__(__self__, *,
+                 mode: _builtins.str,
+                 reasons: Sequence[_builtins.str],
+                 updated_at: _builtins.str):
+        """
+        :param _builtins.str mode: Effective access mode reported by the server.
+        :param Sequence[_builtins.str] reasons: Server-reported reasons for the effective access mode.
+        :param _builtins.str updated_at: Last update timestamp in RFC3339 format.
+        """
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "reasons", reasons)
+        pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Effective access mode reported by the server.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def reasons(self) -> Sequence[_builtins.str]:
+        """
+        Server-reported reasons for the effective access mode.
+        """
+        return pulumi.get(self, "reasons")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Last update timestamp in RFC3339 format.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespaceContentStatusResult(dict):
+    def __init__(__self__, *,
+                 blob_count: _builtins.float,
+                 manifest_count: _builtins.float,
+                 repository_count: _builtins.float,
+                 tag_count: _builtins.float,
+                 updated_at: _builtins.str,
+                 usage_bytes: _builtins.float):
+        """
+        :param _builtins.float blob_count: Number of stored blobs.
+        :param _builtins.float manifest_count: Number of stored manifests.
+        :param _builtins.float repository_count: Number of repositories.
+        :param _builtins.float tag_count: Number of tags.
+        :param _builtins.str updated_at: Last update timestamp in RFC3339 format.
+        :param _builtins.float usage_bytes: Total stored content size in bytes.
+        """
+        pulumi.set(__self__, "blob_count", blob_count)
+        pulumi.set(__self__, "manifest_count", manifest_count)
+        pulumi.set(__self__, "repository_count", repository_count)
+        pulumi.set(__self__, "tag_count", tag_count)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "usage_bytes", usage_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="blobCount")
+    def blob_count(self) -> _builtins.float:
+        """
+        Number of stored blobs.
+        """
+        return pulumi.get(self, "blob_count")
+
+    @_builtins.property
+    @pulumi.getter(name="manifestCount")
+    def manifest_count(self) -> _builtins.float:
+        """
+        Number of stored manifests.
+        """
+        return pulumi.get(self, "manifest_count")
+
+    @_builtins.property
+    @pulumi.getter(name="repositoryCount")
+    def repository_count(self) -> _builtins.float:
+        """
+        Number of repositories.
+        """
+        return pulumi.get(self, "repository_count")
+
+    @_builtins.property
+    @pulumi.getter(name="tagCount")
+    def tag_count(self) -> _builtins.float:
+        """
+        Number of tags.
+        """
+        return pulumi.get(self, "tag_count")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Last update timestamp in RFC3339 format.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="usageBytes")
+    def usage_bytes(self) -> _builtins.float:
+        """
+        Total stored content size in bytes.
+        """
+        return pulumi.get(self, "usage_bytes")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespaceCreatedByResult(dict):
+    def __init__(__self__, *,
+                 user_uid: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str user_uid: CoreWeave user identifier.
+        :param _builtins.str username: CoreWeave username.
+        """
+        pulumi.set(__self__, "user_uid", user_uid)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="userUid")
+    def user_uid(self) -> _builtins.str:
+        """
+        CoreWeave user identifier.
+        """
+        return pulumi.get(self, "user_uid")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        CoreWeave username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespaceTimeoutsResult(dict):
+    def __init__(__self__, *,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespaceUpdatedByResult(dict):
+    def __init__(__self__, *,
+                 user_uid: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str user_uid: CoreWeave user identifier.
+        :param _builtins.str username: CoreWeave username.
+        """
+        pulumi.set(__self__, "user_uid", user_uid)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="userUid")
+    def user_uid(self) -> _builtins.str:
+        """
+        CoreWeave user identifier.
+        """
+        return pulumi.get(self, "user_uid")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        CoreWeave username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespacesNamespaceResult(dict):
+    def __init__(__self__, *,
+                 access_mode: 'outputs.GetContainerRegistryNamespacesNamespaceAccessModeResult',
+                 content_status: 'outputs.GetContainerRegistryNamespacesNamespaceContentStatusResult',
+                 created_at: _builtins.str,
+                 created_by: 'outputs.GetContainerRegistryNamespacesNamespaceCreatedByResult',
+                 dns_name: _builtins.str,
+                 etag: _builtins.str,
+                 id: _builtins.str,
+                 name: _builtins.str,
+                 org_id: _builtins.str,
+                 status: _builtins.str,
+                 storage_quota_bytes: _builtins.int,
+                 updated_at: _builtins.str,
+                 updated_by: 'outputs.GetContainerRegistryNamespacesNamespaceUpdatedByResult',
+                 zone: _builtins.str):
+        """
+        :param 'GetContainerRegistryNamespacesNamespaceAccessModeArgs' access_mode: Current effective namespace access mode.
+        :param 'GetContainerRegistryNamespacesNamespaceContentStatusArgs' content_status: Server-reported storage usage and content counts. These observations may lag content changes.
+        :param _builtins.str created_at: Creation timestamp in RFC3339 format.
+        :param 'GetContainerRegistryNamespacesNamespaceCreatedByArgs' created_by: Identity that created the namespace.
+        :param _builtins.str dns_name: Registry hostname used for OCI pushes and pulls.
+        :param _builtins.str etag: Current concurrency token. Changes when the server updates the resource.
+        :param _builtins.str id: Canonical API resource name used as the Terraform identifier.
+        :param _builtins.str name: Namespace name used in the registry hostname.
+        :param _builtins.str org_id: Organization that owns the namespace.
+        :param _builtins.str status: Current namespace provisioning state.
+        :param _builtins.int storage_quota_bytes: Current namespace storage ceiling in bytes. Null means no ceiling; zero disables pushes after evaluation.
+        :param _builtins.str updated_at: Last update timestamp in RFC3339 format.
+        :param 'GetContainerRegistryNamespacesNamespaceUpdatedByArgs' updated_by: Identity that last updated the namespace.
+        :param _builtins.str zone: Upper-case zone in which the namespace was provisioned.
+        """
+        pulumi.set(__self__, "access_mode", access_mode)
+        pulumi.set(__self__, "content_status", content_status)
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "created_by", created_by)
+        pulumi.set(__self__, "dns_name", dns_name)
+        pulumi.set(__self__, "etag", etag)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "org_id", org_id)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "storage_quota_bytes", storage_quota_bytes)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "updated_by", updated_by)
+        pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter(name="accessMode")
+    def access_mode(self) -> 'outputs.GetContainerRegistryNamespacesNamespaceAccessModeResult':
+        """
+        Current effective namespace access mode.
+        """
+        return pulumi.get(self, "access_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="contentStatus")
+    def content_status(self) -> 'outputs.GetContainerRegistryNamespacesNamespaceContentStatusResult':
+        """
+        Server-reported storage usage and content counts. These observations may lag content changes.
+        """
+        return pulumi.get(self, "content_status")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Creation timestamp in RFC3339 format.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> 'outputs.GetContainerRegistryNamespacesNamespaceCreatedByResult':
+        """
+        Identity that created the namespace.
+        """
+        return pulumi.get(self, "created_by")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsName")
+    def dns_name(self) -> _builtins.str:
+        """
+        Registry hostname used for OCI pushes and pulls.
+        """
+        return pulumi.get(self, "dns_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def etag(self) -> _builtins.str:
+        """
+        Current concurrency token. Changes when the server updates the resource.
+        """
+        return pulumi.get(self, "etag")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Canonical API resource name used as the Terraform identifier.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Namespace name used in the registry hostname.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="orgId")
+    def org_id(self) -> _builtins.str:
+        """
+        Organization that owns the namespace.
+        """
+        return pulumi.get(self, "org_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Current namespace provisioning state.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="storageQuotaBytes")
+    def storage_quota_bytes(self) -> _builtins.int:
+        """
+        Current namespace storage ceiling in bytes. Null means no ceiling; zero disables pushes after evaluation.
+        """
+        return pulumi.get(self, "storage_quota_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Last update timestamp in RFC3339 format.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> 'outputs.GetContainerRegistryNamespacesNamespaceUpdatedByResult':
+        """
+        Identity that last updated the namespace.
+        """
+        return pulumi.get(self, "updated_by")
+
+    @_builtins.property
+    @pulumi.getter
+    def zone(self) -> _builtins.str:
+        """
+        Upper-case zone in which the namespace was provisioned.
+        """
+        return pulumi.get(self, "zone")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespacesNamespaceAccessModeResult(dict):
+    def __init__(__self__, *,
+                 mode: _builtins.str,
+                 reasons: Sequence[_builtins.str],
+                 updated_at: _builtins.str):
+        """
+        :param _builtins.str mode: Effective access mode reported by the server.
+        :param Sequence[_builtins.str] reasons: Server-reported reasons for the effective access mode.
+        :param _builtins.str updated_at: Last update timestamp in RFC3339 format.
+        """
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "reasons", reasons)
+        pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Effective access mode reported by the server.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def reasons(self) -> Sequence[_builtins.str]:
+        """
+        Server-reported reasons for the effective access mode.
+        """
+        return pulumi.get(self, "reasons")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Last update timestamp in RFC3339 format.
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespacesNamespaceContentStatusResult(dict):
+    def __init__(__self__, *,
+                 blob_count: _builtins.float,
+                 manifest_count: _builtins.float,
+                 repository_count: _builtins.float,
+                 tag_count: _builtins.float,
+                 updated_at: _builtins.str,
+                 usage_bytes: _builtins.float):
+        """
+        :param _builtins.float blob_count: Number of stored blobs.
+        :param _builtins.float manifest_count: Number of stored manifests.
+        :param _builtins.float repository_count: Number of repositories.
+        :param _builtins.float tag_count: Number of tags.
+        :param _builtins.str updated_at: Last update timestamp in RFC3339 format.
+        :param _builtins.float usage_bytes: Total stored content size in bytes.
+        """
+        pulumi.set(__self__, "blob_count", blob_count)
+        pulumi.set(__self__, "manifest_count", manifest_count)
+        pulumi.set(__self__, "repository_count", repository_count)
+        pulumi.set(__self__, "tag_count", tag_count)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "usage_bytes", usage_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="blobCount")
+    def blob_count(self) -> _builtins.float:
+        """
+        Number of stored blobs.
+        """
+        return pulumi.get(self, "blob_count")
+
+    @_builtins.property
+    @pulumi.getter(name="manifestCount")
+    def manifest_count(self) -> _builtins.float:
+        """
+        Number of stored manifests.
+        """
+        return pulumi.get(self, "manifest_count")
+
+    @_builtins.property
+    @pulumi.getter(name="repositoryCount")
+    def repository_count(self) -> _builtins.float:
+        """
+        Number of repositories.
+        """
+        return pulumi.get(self, "repository_count")
+
+    @_builtins.property
+    @pulumi.getter(name="tagCount")
+    def tag_count(self) -> _builtins.float:
+        """
+        Number of tags.
+        """
+        return pulumi.get(self, "tag_count")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Last update timestamp in RFC3339 format.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="usageBytes")
+    def usage_bytes(self) -> _builtins.float:
+        """
+        Total stored content size in bytes.
+        """
+        return pulumi.get(self, "usage_bytes")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespacesNamespaceCreatedByResult(dict):
+    def __init__(__self__, *,
+                 user_uid: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str user_uid: CoreWeave user identifier.
+        :param _builtins.str username: CoreWeave username.
+        """
+        pulumi.set(__self__, "user_uid", user_uid)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="userUid")
+    def user_uid(self) -> _builtins.str:
+        """
+        CoreWeave user identifier.
+        """
+        return pulumi.get(self, "user_uid")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        CoreWeave username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespacesNamespaceUpdatedByResult(dict):
+    def __init__(__self__, *,
+                 user_uid: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str user_uid: CoreWeave user identifier.
+        :param _builtins.str username: CoreWeave username.
+        """
+        pulumi.set(__self__, "user_uid", user_uid)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="userUid")
+    def user_uid(self) -> _builtins.str:
+        """
+        CoreWeave user identifier.
+        """
+        return pulumi.get(self, "user_uid")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        CoreWeave username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetContainerRegistryNamespacesTimeoutsResult(dict):
+    def __init__(__self__, *,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class GetContainerRegistryZonesTimeoutsResult(dict):
+    def __init__(__self__, *,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class GetContainerRegistryZonesZoneResult(dict):
+    def __init__(__self__, *,
+                 available: _builtins.bool,
+                 zone: _builtins.str):
+        """
+        :param _builtins.bool available: Whether new namespaces can currently be provisioned in this zone.
+        :param _builtins.str zone: Upper-case zone identifier.
+        """
+        pulumi.set(__self__, "available", available)
+        pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter
+    def available(self) -> _builtins.bool:
+        """
+        Whether new namespaces can currently be provisioned in this zone.
+        """
+        return pulumi.get(self, "available")
+
+    @_builtins.property
+    @pulumi.getter
+    def zone(self) -> _builtins.str:
+        """
+        Upper-case zone identifier.
+        """
+        return pulumi.get(self, "zone")
+
+
+@pulumi.output_type
+class GetInferenceCapacityClaimParametersZoneInstanceTypesResult(dict):
+    def __init__(__self__, *,
+                 instance_types: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] instance_types: Instance type IDs that can be claimed in this zone.
+        """
+        pulumi.set(__self__, "instance_types", instance_types)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceTypes")
+    def instance_types(self) -> Sequence[_builtins.str]:
+        """
+        Instance type IDs that can be claimed in this zone.
+        """
+        return pulumi.get(self, "instance_types")
+
+
+@pulumi.output_type
+class GetInferenceDeploymentParametersEngineEnvOptionsResult(dict):
+    def __init__(__self__, *,
+                 allowed_names: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] allowed_names: Environment variable names accepted by the engine's `engine_env` field.
+        """
+        pulumi.set(__self__, "allowed_names", allowed_names)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedNames")
+    def allowed_names(self) -> Sequence[_builtins.str]:
+        """
+        Environment variable names accepted by the engine's `engine_env` field.
+        """
+        return pulumi.get(self, "allowed_names")
+
+
+@pulumi.output_type
+class GetInferenceDeploymentParametersRuntimeConfigOptionsResult(dict):
+    def __init__(__self__, *,
+                 allowed_keys: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] allowed_keys: Configuration keys accepted by the engine's `engine_config` field.
+        """
+        pulumi.set(__self__, "allowed_keys", allowed_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedKeys")
+    def allowed_keys(self) -> Sequence[_builtins.str]:
+        """
+        Configuration keys accepted by the engine's `engine_config` field.
+        """
+        return pulumi.get(self, "allowed_keys")
+
+
+@pulumi.output_type
+class GetInferenceDeploymentParametersRuntimeEngineOptionsResult(dict):
+    def __init__(__self__, *,
+                 versions: Mapping[str, 'outputs.GetInferenceDeploymentParametersRuntimeEngineOptionsVersionsResult']):
+        """
+        :param Mapping[str, 'GetInferenceDeploymentParametersRuntimeEngineOptionsVersionsArgs'] versions: Options per runtime version (keyed by semver version).
+        """
+        pulumi.set(__self__, "versions", versions)
+
+    @_builtins.property
+    @pulumi.getter
+    def versions(self) -> Mapping[str, 'outputs.GetInferenceDeploymentParametersRuntimeEngineOptionsVersionsResult']:
+        """
+        Options per runtime version (keyed by semver version).
+        """
+        return pulumi.get(self, "versions")
+
+
+@pulumi.output_type
+class GetInferenceDeploymentParametersRuntimeEngineOptionsVersionsResult(dict):
+    def __init__(__self__, *,
+                 config_options: Sequence[_builtins.str],
+                 env_options: Sequence[_builtins.str],
+                 lifecycle: _builtins.str):
+        """
+        :param Sequence[_builtins.str] config_options: Configuration keys accepted by the `engine_config` field for this version, sorted.
+        :param Sequence[_builtins.str] env_options: Environment variable names accepted by the `engine_env` field for this version, sorted.
+        :param _builtins.str lifecycle: Lifecycle state of the version: `LIFECYCLE_STABLE`, `LIFECYCLE_UNSTABLE`, or `LIFECYCLE_DEPRECATED`. Deprecated versions remain available only to existing deployments already using them; new deployments must use another version.
+        """
+        pulumi.set(__self__, "config_options", config_options)
+        pulumi.set(__self__, "env_options", env_options)
+        pulumi.set(__self__, "lifecycle", lifecycle)
+
+    @_builtins.property
+    @pulumi.getter(name="configOptions")
+    def config_options(self) -> Sequence[_builtins.str]:
+        """
+        Configuration keys accepted by the `engine_config` field for this version, sorted.
+        """
+        return pulumi.get(self, "config_options")
+
+    @_builtins.property
+    @pulumi.getter(name="envOptions")
+    def env_options(self) -> Sequence[_builtins.str]:
+        """
+        Environment variable names accepted by the `engine_env` field for this version, sorted.
+        """
+        return pulumi.get(self, "env_options")
+
+    @_builtins.property
+    @pulumi.getter
+    def lifecycle(self) -> _builtins.str:
+        """
+        Lifecycle state of the version: `LIFECYCLE_STABLE`, `LIFECYCLE_UNSTABLE`, or `LIFECYCLE_DEPRECATED`. Deprecated versions remain available only to existing deployments already using them; new deployments must use another version.
+        """
+        return pulumi.get(self, "lifecycle")
+
+
+@pulumi.output_type
+class GetInferenceDeploymentParametersRuntimeVersionsResult(dict):
+    def __init__(__self__, *,
+                 versions: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] versions: Available semver versions for the engine, sorted by the API.
+        """
+        pulumi.set(__self__, "versions", versions)
+
+    @_builtins.property
+    @pulumi.getter
+    def versions(self) -> Sequence[_builtins.str]:
+        """
+        Available semver versions for the engine, sorted by the API.
+        """
+        return pulumi.get(self, "versions")
 
 
 @pulumi.output_type
@@ -1305,12 +8059,23 @@ class GetNetworkingVpcDhcpResult(dict):
 @pulumi.output_type
 class GetNetworkingVpcDhcpDnsResult(dict):
     def __init__(__self__, *,
+                 search_domains: Sequence[_builtins.str],
                  servers: Optional[Sequence[_builtins.str]] = None):
         """
+        :param Sequence[_builtins.str] search_domains: The DNS search domains advertised to DHCP clients within the VPC, in order of resolution precedence.
         :param Sequence[_builtins.str] servers: The DNS servers advertised to DHCP clients within the VPC.
         """
+        pulumi.set(__self__, "search_domains", search_domains)
         if servers is not None:
             pulumi.set(__self__, "servers", servers)
+
+    @_builtins.property
+    @pulumi.getter(name="searchDomains")
+    def search_domains(self) -> Sequence[_builtins.str]:
+        """
+        The DNS search domains advertised to DHCP clients within the VPC, in order of resolution precedence.
+        """
+        return pulumi.get(self, "search_domains")
 
     @_builtins.property
     @pulumi.getter
@@ -1441,14 +8206,27 @@ class GetNetworkingVpcIngressResult(dict):
 class GetNetworkingVpcVpcPrefixResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
+                 type: _builtins.str,
                  value: _builtins.str):
+        """
+        :param _builtins.str type: The intended use of the prefix; null when no type is assigned.
+        """
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The intended use of the prefix; null when no type is assigned.
+        """
+        return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
@@ -1469,7 +8247,7 @@ class GetObjectStorageBucketPolicyDocumentStatementResult(dict):
         :param Sequence[_builtins.str] actions: List of action strings, e.g. `["s3:PutObject"]`
         :param Mapping[str, Mapping[str, _builtins.str]] condition: Map of condition operators to JSON expressions
         :param _builtins.str effect: `Allow` or `Deny`
-        :param Mapping[str, Sequence[_builtins.str]] principal: Map of principal types to ARNs
+        :param Mapping[str, Sequence[_builtins.str]] principal: Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
         :param Sequence[_builtins.str] resources: List of resource ARNs, e.g. `["arn:aws:s3:::bucket/*"]`
         :param _builtins.str sid: An optional statement identifier
         """
@@ -1514,7 +8292,7 @@ class GetObjectStorageBucketPolicyDocumentStatementResult(dict):
     @pulumi.getter
     def principal(self) -> Optional[Mapping[str, Sequence[_builtins.str]]]:
         """
-        Map of principal types to ARNs
+        Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
         """
         return pulumi.get(self, "principal")
 
@@ -1533,5 +8311,41 @@ class GetObjectStorageBucketPolicyDocumentStatementResult(dict):
         An optional statement identifier
         """
         return pulumi.get(self, "sid")
+
+
+@pulumi.output_type
+class GetObservabilityTelemetryRelayStreamZonesActiveResult(dict):
+    def __init__(__self__, *,
+                 clusters: Sequence['outputs.GetObservabilityTelemetryRelayStreamZonesActiveClusterResult']):
+        """
+        :param Sequence['GetObservabilityTelemetryRelayStreamZonesActiveClusterArgs'] clusters: The clusters active for the zone.
+        """
+        pulumi.set(__self__, "clusters", clusters)
+
+    @_builtins.property
+    @pulumi.getter
+    def clusters(self) -> Sequence['outputs.GetObservabilityTelemetryRelayStreamZonesActiveClusterResult']:
+        """
+        The clusters active for the zone.
+        """
+        return pulumi.get(self, "clusters")
+
+
+@pulumi.output_type
+class GetObservabilityTelemetryRelayStreamZonesActiveClusterResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str):
+        """
+        :param _builtins.str id: The ID of the cluster.
+        """
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The ID of the cluster.
+        """
+        return pulumi.get(self, "id")
 
 

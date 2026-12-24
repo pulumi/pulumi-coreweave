@@ -23,10 +23,34 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "coreweave:index/cksCluster:CksCluster":
 		r = &CksCluster{}
+	case "coreweave:index/containerRegistryAccessConfiguration:ContainerRegistryAccessConfiguration":
+		r = &ContainerRegistryAccessConfiguration{}
+	case "coreweave:index/containerRegistryLifecyclePolicy:ContainerRegistryLifecyclePolicy":
+		r = &ContainerRegistryLifecyclePolicy{}
+	case "coreweave:index/containerRegistryNamespace:ContainerRegistryNamespace":
+		r = &ContainerRegistryNamespace{}
+	case "coreweave:index/iamAccessPolicy:IamAccessPolicy":
+		r = &IamAccessPolicy{}
+	case "coreweave:index/iamServiceAccount:IamServiceAccount":
+		r = &IamServiceAccount{}
+	case "coreweave:index/iamServiceAccountOidcTrustConfig:IamServiceAccountOidcTrustConfig":
+		r = &IamServiceAccountOidcTrustConfig{}
+	case "coreweave:index/inferenceCapacityClaim:InferenceCapacityClaim":
+		r = &InferenceCapacityClaim{}
+	case "coreweave:index/inferenceDeployment:InferenceDeployment":
+		r = &InferenceDeployment{}
+	case "coreweave:index/inferenceGateway:InferenceGateway":
+		r = &InferenceGateway{}
+	case "coreweave:index/inferenceHotLoad:InferenceHotLoad":
+		r = &InferenceHotLoad{}
 	case "coreweave:index/networkingVpc:NetworkingVpc":
 		r = &NetworkingVpc{}
+	case "coreweave:index/objectStorageAccessKey:ObjectStorageAccessKey":
+		r = &ObjectStorageAccessKey{}
 	case "coreweave:index/objectStorageBucket:ObjectStorageBucket":
 		r = &ObjectStorageBucket{}
+	case "coreweave:index/objectStorageBucketInventory:ObjectStorageBucketInventory":
+		r = &ObjectStorageBucketInventory{}
 	case "coreweave:index/objectStorageBucketLifecycleConfiguration:ObjectStorageBucketLifecycleConfiguration":
 		r = &ObjectStorageBucketLifecycleConfiguration{}
 	case "coreweave:index/objectStorageBucketPolicy:ObjectStorageBucketPolicy":
@@ -37,6 +61,16 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ObjectStorageBucketVersioning{}
 	case "coreweave:index/objectStorageOrganizationAccessPolicy:ObjectStorageOrganizationAccessPolicy":
 		r = &ObjectStorageOrganizationAccessPolicy{}
+	case "coreweave:index/observabilityTelemetryRelayEndpointHttps:ObservabilityTelemetryRelayEndpointHttps":
+		r = &ObservabilityTelemetryRelayEndpointHttps{}
+	case "coreweave:index/observabilityTelemetryRelayEndpointS3:ObservabilityTelemetryRelayEndpointS3":
+		r = &ObservabilityTelemetryRelayEndpointS3{}
+	case "coreweave:index/observabilityTelemetryRelayPipeline:ObservabilityTelemetryRelayPipeline":
+		r = &ObservabilityTelemetryRelayPipeline{}
+	case "coreweave:index/sandboxManagedRunner:SandboxManagedRunner":
+		r = &SandboxManagedRunner{}
+	case "coreweave:index/workloadFederationOidcConfig:WorkloadFederationOidcConfig":
+		r = &WorkloadFederationOidcConfig{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -75,12 +109,72 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"coreweave",
+		"index/containerRegistryAccessConfiguration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/containerRegistryLifecyclePolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/containerRegistryNamespace",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/iamAccessPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/iamServiceAccount",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/iamServiceAccountOidcTrustConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/inferenceCapacityClaim",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/inferenceDeployment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/inferenceGateway",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/inferenceHotLoad",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
 		"index/networkingVpc",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"coreweave",
+		"index/objectStorageAccessKey",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
 		"index/objectStorageBucket",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/objectStorageBucketInventory",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -106,6 +200,31 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"coreweave",
 		"index/objectStorageOrganizationAccessPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/observabilityTelemetryRelayEndpointHttps",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/observabilityTelemetryRelayEndpointS3",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/observabilityTelemetryRelayPipeline",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/sandboxManagedRunner",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"coreweave",
+		"index/workloadFederationOidcConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

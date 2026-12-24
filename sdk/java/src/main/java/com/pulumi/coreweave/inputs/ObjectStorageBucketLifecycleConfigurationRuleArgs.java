@@ -74,16 +74,22 @@ public final class ObjectStorageBucketLifecycleConfigurationRuleArgs extends com
     }
 
     /**
-     * Object key prefix to which the rule applies
+     * Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
+     * 
+     * @deprecated Use filter.prefix instead. CoreWeave AI Object Storage now rejects PutBucketLifecycleConfiguration requests that include this deprecated S3 field, so the provider no longer sends it on the wire. Any value set here is retained in state for backwards compatibility (the rule&#39;s id is used to match a rule to its preserved value across refreshes; rules without an id rely on positional alignment) but is otherwise ignored.
      * 
      */
+    @Deprecated
     @Import(name="prefix")
     private @Nullable Output<String> prefix;
 
     /**
-     * @return Object key prefix to which the rule applies
+     * @return Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
+     * 
+     * @deprecated Use filter.prefix instead. CoreWeave AI Object Storage now rejects PutBucketLifecycleConfiguration requests that include this deprecated S3 field, so the provider no longer sends it on the wire. Any value set here is retained in state for backwards compatibility (the rule&#39;s id is used to match a rule to its preserved value across refreshes; rules without an id rely on positional alignment) but is otherwise ignored.
      * 
      */
+    @Deprecated
     public Optional<Output<String>> prefix() {
         return Optional.ofNullable(this.prefix);
     }
@@ -213,22 +219,28 @@ public final class ObjectStorageBucketLifecycleConfigurationRuleArgs extends com
         }
 
         /**
-         * @param prefix Object key prefix to which the rule applies
+         * @param prefix Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
          * 
          * @return builder
          * 
+         * @deprecated Use filter.prefix instead. CoreWeave AI Object Storage now rejects PutBucketLifecycleConfiguration requests that include this deprecated S3 field, so the provider no longer sends it on the wire. Any value set here is retained in state for backwards compatibility (the rule&#39;s id is used to match a rule to its preserved value across refreshes; rules without an id rely on positional alignment) but is otherwise ignored.
+         * 
          */
+        @Deprecated
         public Builder prefix(@Nullable Output<String> prefix) {
             $.prefix = prefix;
             return this;
         }
 
         /**
-         * @param prefix Object key prefix to which the rule applies
+         * @param prefix Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
          * 
          * @return builder
          * 
+         * @deprecated Use filter.prefix instead. CoreWeave AI Object Storage now rejects PutBucketLifecycleConfiguration requests that include this deprecated S3 field, so the provider no longer sends it on the wire. Any value set here is retained in state for backwards compatibility (the rule&#39;s id is used to match a rule to its preserved value across refreshes; rules without an id rely on positional alignment) but is otherwise ignored.
+         * 
          */
+        @Deprecated
         public Builder prefix(String prefix) {
             return prefix(Output.of(prefix));
         }

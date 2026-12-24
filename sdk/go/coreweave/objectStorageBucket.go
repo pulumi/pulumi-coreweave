@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
+// Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Before creation, the provider verifies the complete list of buckets owned by the organization and fails without sending a create request if that inventory cannot be completed; an existing bucket with the requested name must be imported. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
 //
 // ## Example Usage
 //
@@ -46,13 +46,15 @@ import (
 //
 // ## Import
 //
+// The `pulumi import` command can be used, for example:
+//
 // ```sh
 // $ pulumi import coreweave:index/objectStorageBucket:ObjectStorageBucket default {{name}}
 // ```
 type ObjectStorageBucket struct {
 	pulumi.CustomResourceState
 
-	// The name of the bucket, must be unique
+	// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Map of tags to assign to the bucket.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -93,7 +95,7 @@ func GetObjectStorageBucket(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ObjectStorageBucket resources.
 type objectStorageBucketState struct {
-	// The name of the bucket, must be unique
+	// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
 	Name *string `pulumi:"name"`
 	// Map of tags to assign to the bucket.
 	Tags map[string]string `pulumi:"tags"`
@@ -102,7 +104,7 @@ type objectStorageBucketState struct {
 }
 
 type ObjectStorageBucketState struct {
-	// The name of the bucket, must be unique
+	// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
 	Name pulumi.StringPtrInput
 	// Map of tags to assign to the bucket.
 	Tags pulumi.StringMapInput
@@ -121,7 +123,7 @@ func ObjectStorageBucketExists(ctx *pulumi.Context,
 }
 
 type objectStorageBucketArgs struct {
-	// The name of the bucket, must be unique
+	// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
 	Name *string `pulumi:"name"`
 	// Map of tags to assign to the bucket.
 	Tags map[string]string `pulumi:"tags"`
@@ -131,7 +133,7 @@ type objectStorageBucketArgs struct {
 
 // The set of arguments for constructing a ObjectStorageBucket resource.
 type ObjectStorageBucketArgs struct {
-	// The name of the bucket, must be unique
+	// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
 	Name pulumi.StringPtrInput
 	// Map of tags to assign to the bucket.
 	Tags pulumi.StringMapInput
@@ -226,7 +228,7 @@ func (o ObjectStorageBucketOutput) ToObjectStorageBucketOutputWithContext(ctx co
 	return o
 }
 
-// The name of the bucket, must be unique
+// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
 func (o ObjectStorageBucketOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectStorageBucket) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

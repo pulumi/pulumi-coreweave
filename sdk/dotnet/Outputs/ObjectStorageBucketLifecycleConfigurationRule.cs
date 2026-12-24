@@ -23,8 +23,9 @@ namespace Pulumi.CoreWeave.Outputs
         public readonly Outputs.ObjectStorageBucketLifecycleConfigurationRuleNoncurrentVersionExpiration? NoncurrentVersionExpiration;
         public readonly ImmutableArray<Outputs.ObjectStorageBucketLifecycleConfigurationRuleNoncurrentVersionTransition> NoncurrentVersionTransitions;
         /// <summary>
-        /// Object key prefix to which the rule applies
+        /// Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
         /// </summary>
+        [Obsolete(@"Use filter.prefix instead. CoreWeave AI Object Storage now rejects PutBucketLifecycleConfiguration requests that include this deprecated S3 field, so the provider no longer sends it on the wire. Any value set here is retained in state for backwards compatibility (the rule's id is used to match a rule to its preserved value across refreshes; rules without an id rely on positional alignment) but is otherwise ignored.")]
         public readonly string? Prefix;
         /// <summary>
         /// Rule status: Enabled or Disabled
@@ -58,7 +59,9 @@ namespace Pulumi.CoreWeave.Outputs
             Id = id;
             NoncurrentVersionExpiration = noncurrentVersionExpiration;
             NoncurrentVersionTransitions = noncurrentVersionTransitions;
+#pragma warning disable CS0618
             Prefix = prefix;
+#pragma warning restore CS0618
             Status = status;
             Transitions = transitions;
         }

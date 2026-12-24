@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.CoreWeave
 {
     /// <summary>
-    /// Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
+    /// Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Before creation, the provider verifies the complete list of buckets owned by the organization and fails without sending a create request if that inventory cannot be completed; an existing bucket with the requested name must be imported. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
     /// 
     /// ## Example Usage
     /// 
@@ -37,6 +37,8 @@ namespace Pulumi.CoreWeave
     /// 
     /// ## Import
     /// 
+    /// The `pulumi import` command can be used, for example:
+    /// 
     /// ```sh
     /// $ pulumi import coreweave:index/objectStorageBucket:ObjectStorageBucket default {{name}}
     /// ```
@@ -45,7 +47,7 @@ namespace Pulumi.CoreWeave
     public partial class ObjectStorageBucket : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of the bucket, must be unique
+        /// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -109,7 +111,7 @@ namespace Pulumi.CoreWeave
     public sealed class ObjectStorageBucketArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the bucket, must be unique
+        /// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -141,7 +143,7 @@ namespace Pulumi.CoreWeave
     public sealed class ObjectStorageBucketState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the bucket, must be unique
+        /// The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

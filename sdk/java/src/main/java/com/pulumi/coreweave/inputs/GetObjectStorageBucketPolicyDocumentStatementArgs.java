@@ -63,14 +63,14 @@ public final class GetObjectStorageBucketPolicyDocumentStatementArgs extends com
     }
 
     /**
-     * Map of principal types to ARNs
+     * Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
      * 
      */
     @Import(name="principal")
     private @Nullable Output<Map<String,List<String>>> principal;
 
     /**
-     * @return Map of principal types to ARNs
+     * @return Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
      * 
      */
     public Optional<Output<Map<String,List<String>>>> principal() {
@@ -210,7 +210,7 @@ public final class GetObjectStorageBucketPolicyDocumentStatementArgs extends com
         }
 
         /**
-         * @param principal Map of principal types to ARNs
+         * @param principal Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class GetObjectStorageBucketPolicyDocumentStatementArgs extends com
         }
 
         /**
-         * @param principal Map of principal types to ARNs
+         * @param principal Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
          * 
          * @return builder
          * 

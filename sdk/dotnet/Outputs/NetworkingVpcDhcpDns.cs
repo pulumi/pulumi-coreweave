@@ -14,13 +14,21 @@ namespace Pulumi.CoreWeave.Outputs
     public sealed class NetworkingVpcDhcpDns
     {
         /// <summary>
+        /// The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+        /// </summary>
+        public readonly ImmutableArray<string> SearchDomains;
+        /// <summary>
         /// The DNS servers to be used by DHCP clients within the VPC.
         /// </summary>
         public readonly ImmutableArray<string> Servers;
 
         [OutputConstructor]
-        private NetworkingVpcDhcpDns(ImmutableArray<string> servers)
+        private NetworkingVpcDhcpDns(
+            ImmutableArray<string> searchDomains,
+
+            ImmutableArray<string> servers)
         {
+            SearchDomains = searchDomains;
             Servers = servers;
         }
     }

@@ -26,7 +26,7 @@ class ObjectStorageBucketArgs:
         The set of arguments for constructing a ObjectStorageBucket resource.
 
         :param pulumi.Input[_builtins.str] zone: The Availability Zone in which the bucket is located.
-        :param pulumi.Input[_builtins.str] name: The name of the bucket, must be unique
+        :param pulumi.Input[_builtins.str] name: The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the bucket.
         """
         pulumi.set(__self__, "zone", zone)
@@ -51,7 +51,7 @@ class ObjectStorageBucketArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the bucket, must be unique
+        The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         """
         return pulumi.get(self, "name")
 
@@ -81,7 +81,7 @@ class _ObjectStorageBucketState:
         """
         Input properties used for looking up and filtering ObjectStorageBucket resources.
 
-        :param pulumi.Input[_builtins.str] name: The name of the bucket, must be unique
+        :param pulumi.Input[_builtins.str] name: The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the bucket.
         :param pulumi.Input[_builtins.str] zone: The Availability Zone in which the bucket is located.
         """
@@ -96,7 +96,7 @@ class _ObjectStorageBucketState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the bucket, must be unique
+        The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         """
         return pulumi.get(self, "name")
 
@@ -140,7 +140,7 @@ class ObjectStorageBucket(pulumi.CustomResource):
                  zone: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
+        Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Before creation, the provider verifies the complete list of buckets owned by the organization and fails without sending a create request if that inventory cannot be completed; an existing bucket with the requested name must be imported. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
 
         ## Example Usage
 
@@ -158,6 +158,8 @@ class ObjectStorageBucket(pulumi.CustomResource):
 
         ## Import
 
+        The `pulumi import` command can be used, for example:
+
         ```sh
         $ pulumi import coreweave:index/objectStorageBucket:ObjectStorageBucket default {{name}}
         ```
@@ -165,7 +167,7 @@ class ObjectStorageBucket(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name of the bucket, must be unique
+        :param pulumi.Input[_builtins.str] name: The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the bucket.
         :param pulumi.Input[_builtins.str] zone: The Availability Zone in which the bucket is located.
         """
@@ -176,7 +178,7 @@ class ObjectStorageBucket(pulumi.CustomResource):
                  args: ObjectStorageBucketArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
+        Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Before creation, the provider verifies the complete list of buckets owned by the organization and fails without sending a create request if that inventory cannot be completed; an existing bucket with the requested name must be imported. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
 
         ## Example Usage
 
@@ -193,6 +195,8 @@ class ObjectStorageBucket(pulumi.CustomResource):
         ```
 
         ## Import
+
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import coreweave:index/objectStorageBucket:ObjectStorageBucket default {{name}}
@@ -251,7 +255,7 @@ class ObjectStorageBucket(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name of the bucket, must be unique
+        :param pulumi.Input[_builtins.str] name: The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the bucket.
         :param pulumi.Input[_builtins.str] zone: The Availability Zone in which the bucket is located.
         """
@@ -280,7 +284,7 @@ class ObjectStorageBucket(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the bucket, must be unique
+        The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
         """
         return pulumi.get(self, "name")
 

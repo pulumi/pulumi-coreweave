@@ -32,13 +32,17 @@ class CksClusterArgs:
                  authn_webhook: pulumi.Input[Optional['CksClusterAuthnWebhookArgs']] = None,
                  authz_webhook: pulumi.Input[Optional['CksClusterAuthzWebhookArgs']] = None,
                  internal_lb_cidr_names_v6s: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 kube_api_access: pulumi.Input[Optional['CksClusterKubeApiAccessArgs']] = None,
+                 kubelet: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_port_range: pulumi.Input[Optional['CksClusterNodePortRangeArgs']] = None,
                  oidc: pulumi.Input[Optional['CksClusterOidcArgs']] = None,
                  pod_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_access: pulumi.Input[Optional['CksClusterPrivateAccessArgs']] = None,
                  public: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
-                 shared_storage_cluster_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 shared_storage_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 tailscale: pulumi.Input[Optional['CksClusterTailscaleArgs']] = None):
         """
         The set of arguments for constructing a CksCluster resource.
 
@@ -54,13 +58,17 @@ class CksClusterArgs:
         :param pulumi.Input['CksClusterAuthnWebhookArgs'] authn_webhook: Authentication webhook configuration for the cluster.
         :param pulumi.Input['CksClusterAuthzWebhookArgs'] authz_webhook: Authorization webhook configuration for the cluster.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] internal_lb_cidr_names_v6s: IPv6 Internal Load Balancer CIDR names. If any IPv6 field is set, then ALL IPv6 fields must be set.
+        :param pulumi.Input['CksClusterKubeApiAccessArgs'] kube_api_access: Access configuration for the cluster's Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        :param pulumi.Input[_builtins.str] kubelet: Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
         :param pulumi.Input[_builtins.str] name: The name of the cluster. Must not be longer than 30 characters.
         :param pulumi.Input['CksClusterNodePortRangeArgs'] node_port_range: Kubernetes Service NodePort range. NodePort range can be expanded in existing clusters but not shrunk. Updating the NodePort range to a smaller range will require a replacement of the cluster.
         :param pulumi.Input['CksClusterOidcArgs'] oidc: OpenID Connect (OIDC) configuration for authentication to the api-server.
         :param pulumi.Input[_builtins.str] pod_cidr_name_v6: IPv6 Pod CIDR name. If any IPv6 field is set, then ALL IPv6 fields must be set.
-        :param pulumi.Input[_builtins.bool] public: Whether the cluster's api-server is publicly accessible from the internet.
+        :param pulumi.Input['CksClusterPrivateAccessArgs'] private_access: Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        :param pulumi.Input[_builtins.bool] public: Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kube_api_access`.
         :param pulumi.Input[_builtins.str] service_cidr_name_v6: IPv6 Service CIDR name. If any IPv6 field is set, then ALL IPv6 fields must be set.
-        :param pulumi.Input[_builtins.str] shared_storage_cluster_id: The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        :param pulumi.Input[_builtins.str] shared_storage_cluster_id: The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
+        :param pulumi.Input['CksClusterTailscaleArgs'] tailscale: Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
         """
         pulumi.set(__self__, "internal_lb_cidr_names", internal_lb_cidr_names)
         pulumi.set(__self__, "pod_cidr_name", pod_cidr_name)
@@ -78,6 +86,10 @@ class CksClusterArgs:
             pulumi.set(__self__, "authz_webhook", authz_webhook)
         if internal_lb_cidr_names_v6s is not None:
             pulumi.set(__self__, "internal_lb_cidr_names_v6s", internal_lb_cidr_names_v6s)
+        if kube_api_access is not None:
+            pulumi.set(__self__, "kube_api_access", kube_api_access)
+        if kubelet is not None:
+            pulumi.set(__self__, "kubelet", kubelet)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if node_port_range is not None:
@@ -86,12 +98,16 @@ class CksClusterArgs:
             pulumi.set(__self__, "oidc", oidc)
         if pod_cidr_name_v6 is not None:
             pulumi.set(__self__, "pod_cidr_name_v6", pod_cidr_name_v6)
+        if private_access is not None:
+            pulumi.set(__self__, "private_access", private_access)
         if public is not None:
             pulumi.set(__self__, "public", public)
         if service_cidr_name_v6 is not None:
             pulumi.set(__self__, "service_cidr_name_v6", service_cidr_name_v6)
         if shared_storage_cluster_id is not None:
             pulumi.set(__self__, "shared_storage_cluster_id", shared_storage_cluster_id)
+        if tailscale is not None:
+            pulumi.set(__self__, "tailscale", tailscale)
 
     @_builtins.property
     @pulumi.getter(name="internalLbCidrNames")
@@ -227,6 +243,30 @@ class CksClusterArgs:
         pulumi.set(self, "internal_lb_cidr_names_v6s", value)
 
     @_builtins.property
+    @pulumi.getter(name="kubeApiAccess")
+    def kube_api_access(self) -> pulumi.Input[Optional['CksClusterKubeApiAccessArgs']]:
+        """
+        Access configuration for the cluster's Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        """
+        return pulumi.get(self, "kube_api_access")
+
+    @kube_api_access.setter
+    def kube_api_access(self, value: pulumi.Input[Optional['CksClusterKubeApiAccessArgs']]):
+        pulumi.set(self, "kube_api_access", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kubelet(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+        """
+        return pulumi.get(self, "kubelet")
+
+    @kubelet.setter
+    def kubelet(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kubelet", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -275,10 +315,22 @@ class CksClusterArgs:
         pulumi.set(self, "pod_cidr_name_v6", value)
 
     @_builtins.property
+    @pulumi.getter(name="privateAccess")
+    def private_access(self) -> pulumi.Input[Optional['CksClusterPrivateAccessArgs']]:
+        """
+        Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        """
+        return pulumi.get(self, "private_access")
+
+    @private_access.setter
+    def private_access(self, value: pulumi.Input[Optional['CksClusterPrivateAccessArgs']]):
+        pulumi.set(self, "private_access", value)
+
+    @_builtins.property
     @pulumi.getter
     def public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the cluster's api-server is publicly accessible from the internet.
+        Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kube_api_access`.
         """
         return pulumi.get(self, "public")
 
@@ -302,13 +354,25 @@ class CksClusterArgs:
     @pulumi.getter(name="sharedStorageClusterId")
     def shared_storage_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         """
         return pulumi.get(self, "shared_storage_cluster_id")
 
     @shared_storage_cluster_id.setter
     def shared_storage_cluster_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "shared_storage_cluster_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tailscale(self) -> pulumi.Input[Optional['CksClusterTailscaleArgs']]:
+        """
+        Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+        """
+        return pulumi.get(self, "tailscale")
+
+    @tailscale.setter
+    def tailscale(self, value: pulumi.Input[Optional['CksClusterTailscaleArgs']]):
+        pulumi.set(self, "tailscale", value)
 
 
 @pulumi.input_type
@@ -321,17 +385,22 @@ class _CksClusterState:
                  authz_webhook: pulumi.Input[Optional['CksClusterAuthzWebhookArgs']] = None,
                  internal_lb_cidr_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  internal_lb_cidr_names_v6s: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 kube_api_access: pulumi.Input[Optional['CksClusterKubeApiAccessArgs']] = None,
+                 kube_api_access_status: pulumi.Input[Optional['CksClusterKubeApiAccessStatusArgs']] = None,
+                 kubelet: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_port_range: pulumi.Input[Optional['CksClusterNodePortRangeArgs']] = None,
                  oidc: pulumi.Input[Optional['CksClusterOidcArgs']] = None,
                  pod_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
                  pod_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_access: pulumi.Input[Optional['CksClusterPrivateAccessArgs']] = None,
                  public: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_account_oidc_issuer_url: pulumi.Input[Optional[_builtins.str]] = None,
                  service_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
                  service_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
                  shared_storage_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
+                 tailscale: pulumi.Input[Optional['CksClusterTailscaleArgs']] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None):
@@ -346,17 +415,22 @@ class _CksClusterState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] internal_lb_cidr_names: The names of the vpc prefixes to use as internal load balancer CIDR ranges. Internal load balancers are reachable within the VPC but not accessible from the internet.
                The prefixes must exist in the cluster's VPC. This field is append-only.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] internal_lb_cidr_names_v6s: IPv6 Internal Load Balancer CIDR names. If any IPv6 field is set, then ALL IPv6 fields must be set.
+        :param pulumi.Input['CksClusterKubeApiAccessArgs'] kube_api_access: Access configuration for the cluster's Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        :param pulumi.Input['CksClusterKubeApiAccessStatusArgs'] kube_api_access_status: Observed state of Kubernetes API access, known after apply and updated on refresh. Values may lag a configuration change until the API observes it. They are unknown during any in-place update plan, so providers configured from them receive unknown values during that plan.
+        :param pulumi.Input[_builtins.str] kubelet: Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
         :param pulumi.Input[_builtins.str] name: The name of the cluster. Must not be longer than 30 characters.
         :param pulumi.Input['CksClusterNodePortRangeArgs'] node_port_range: Kubernetes Service NodePort range. NodePort range can be expanded in existing clusters but not shrunk. Updating the NodePort range to a smaller range will require a replacement of the cluster.
         :param pulumi.Input['CksClusterOidcArgs'] oidc: OpenID Connect (OIDC) configuration for authentication to the api-server.
         :param pulumi.Input[_builtins.str] pod_cidr_name: The name of the vpc prefix to use as the pod CIDR range. The prefix must exist in the cluster's VPC.
         :param pulumi.Input[_builtins.str] pod_cidr_name_v6: IPv6 Pod CIDR name. If any IPv6 field is set, then ALL IPv6 fields must be set.
-        :param pulumi.Input[_builtins.bool] public: Whether the cluster's api-server is publicly accessible from the internet.
+        :param pulumi.Input['CksClusterPrivateAccessArgs'] private_access: Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        :param pulumi.Input[_builtins.bool] public: Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kube_api_access`.
         :param pulumi.Input[_builtins.str] service_account_oidc_issuer_url: The URL of the OIDC issuer for the cluster's service account tokens. This value corresponds to the `--service-account-issuer` flag on the kube-apiserver.
         :param pulumi.Input[_builtins.str] service_cidr_name: The name of the vpc prefix to use as the service CIDR range. The prefix must exist in the cluster's VPC.
         :param pulumi.Input[_builtins.str] service_cidr_name_v6: IPv6 Service CIDR name. If any IPv6 field is set, then ALL IPv6 fields must be set.
-        :param pulumi.Input[_builtins.str] shared_storage_cluster_id: The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        :param pulumi.Input[_builtins.str] shared_storage_cluster_id: The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         :param pulumi.Input[_builtins.str] status: The current status of the cluster.
+        :param pulumi.Input['CksClusterTailscaleArgs'] tailscale: Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
         :param pulumi.Input[_builtins.str] version: The version of Kubernetes to run on the cluster, in minor version format (e.g. 'v1.35'). Patch versions are automatically applied by CKS as they are released.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC in which the cluster is located. Must be a VPC in the same Availability Zone as the cluster.
         :param pulumi.Input[_builtins.str] zone: The Availability Zone in which the cluster is located.
@@ -375,6 +449,12 @@ class _CksClusterState:
             pulumi.set(__self__, "internal_lb_cidr_names", internal_lb_cidr_names)
         if internal_lb_cidr_names_v6s is not None:
             pulumi.set(__self__, "internal_lb_cidr_names_v6s", internal_lb_cidr_names_v6s)
+        if kube_api_access is not None:
+            pulumi.set(__self__, "kube_api_access", kube_api_access)
+        if kube_api_access_status is not None:
+            pulumi.set(__self__, "kube_api_access_status", kube_api_access_status)
+        if kubelet is not None:
+            pulumi.set(__self__, "kubelet", kubelet)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if node_port_range is not None:
@@ -385,6 +465,8 @@ class _CksClusterState:
             pulumi.set(__self__, "pod_cidr_name", pod_cidr_name)
         if pod_cidr_name_v6 is not None:
             pulumi.set(__self__, "pod_cidr_name_v6", pod_cidr_name_v6)
+        if private_access is not None:
+            pulumi.set(__self__, "private_access", private_access)
         if public is not None:
             pulumi.set(__self__, "public", public)
         if service_account_oidc_issuer_url is not None:
@@ -397,6 +479,8 @@ class _CksClusterState:
             pulumi.set(__self__, "shared_storage_cluster_id", shared_storage_cluster_id)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if tailscale is not None:
+            pulumi.set(__self__, "tailscale", tailscale)
         if version is not None:
             pulumi.set(__self__, "version", version)
         if vpc_id is not None:
@@ -490,6 +574,42 @@ class _CksClusterState:
         pulumi.set(self, "internal_lb_cidr_names_v6s", value)
 
     @_builtins.property
+    @pulumi.getter(name="kubeApiAccess")
+    def kube_api_access(self) -> pulumi.Input[Optional['CksClusterKubeApiAccessArgs']]:
+        """
+        Access configuration for the cluster's Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        """
+        return pulumi.get(self, "kube_api_access")
+
+    @kube_api_access.setter
+    def kube_api_access(self, value: pulumi.Input[Optional['CksClusterKubeApiAccessArgs']]):
+        pulumi.set(self, "kube_api_access", value)
+
+    @_builtins.property
+    @pulumi.getter(name="kubeApiAccessStatus")
+    def kube_api_access_status(self) -> pulumi.Input[Optional['CksClusterKubeApiAccessStatusArgs']]:
+        """
+        Observed state of Kubernetes API access, known after apply and updated on refresh. Values may lag a configuration change until the API observes it. They are unknown during any in-place update plan, so providers configured from them receive unknown values during that plan.
+        """
+        return pulumi.get(self, "kube_api_access_status")
+
+    @kube_api_access_status.setter
+    def kube_api_access_status(self, value: pulumi.Input[Optional['CksClusterKubeApiAccessStatusArgs']]):
+        pulumi.set(self, "kube_api_access_status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kubelet(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+        """
+        return pulumi.get(self, "kubelet")
+
+    @kubelet.setter
+    def kubelet(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kubelet", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -550,10 +670,22 @@ class _CksClusterState:
         pulumi.set(self, "pod_cidr_name_v6", value)
 
     @_builtins.property
+    @pulumi.getter(name="privateAccess")
+    def private_access(self) -> pulumi.Input[Optional['CksClusterPrivateAccessArgs']]:
+        """
+        Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        """
+        return pulumi.get(self, "private_access")
+
+    @private_access.setter
+    def private_access(self, value: pulumi.Input[Optional['CksClusterPrivateAccessArgs']]):
+        pulumi.set(self, "private_access", value)
+
+    @_builtins.property
     @pulumi.getter
     def public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the cluster's api-server is publicly accessible from the internet.
+        Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kube_api_access`.
         """
         return pulumi.get(self, "public")
 
@@ -601,7 +733,7 @@ class _CksClusterState:
     @pulumi.getter(name="sharedStorageClusterId")
     def shared_storage_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         """
         return pulumi.get(self, "shared_storage_cluster_id")
 
@@ -620,6 +752,18 @@ class _CksClusterState:
     @status.setter
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tailscale(self) -> pulumi.Input[Optional['CksClusterTailscaleArgs']]:
+        """
+        Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+        """
+        return pulumi.get(self, "tailscale")
+
+    @tailscale.setter
+    def tailscale(self, value: pulumi.Input[Optional['CksClusterTailscaleArgs']]):
+        pulumi.set(self, "tailscale", value)
 
     @_builtins.property
     @pulumi.getter
@@ -670,15 +814,19 @@ class CksCluster(pulumi.CustomResource):
                  authz_webhook: pulumi.Input[Optional[Union['CksClusterAuthzWebhookArgs', 'CksClusterAuthzWebhookArgsDict', 'outputs.CksClusterAuthzWebhook']]] = None,
                  internal_lb_cidr_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  internal_lb_cidr_names_v6s: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 kube_api_access: pulumi.Input[Optional[Union['CksClusterKubeApiAccessArgs', 'CksClusterKubeApiAccessArgsDict', 'outputs.CksClusterKubeApiAccess']]] = None,
+                 kubelet: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_port_range: pulumi.Input[Optional[Union['CksClusterNodePortRangeArgs', 'CksClusterNodePortRangeArgsDict', 'outputs.CksClusterNodePortRange']]] = None,
                  oidc: pulumi.Input[Optional[Union['CksClusterOidcArgs', 'CksClusterOidcArgsDict', 'outputs.CksClusterOidc']]] = None,
                  pod_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
                  pod_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_access: pulumi.Input[Optional[Union['CksClusterPrivateAccessArgs', 'CksClusterPrivateAccessArgsDict', 'outputs.CksClusterPrivateAccess']]] = None,
                  public: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
                  service_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
                  shared_storage_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 tailscale: pulumi.Input[Optional[Union['CksClusterTailscaleArgs', 'CksClusterTailscaleArgsDict', 'outputs.CksClusterTailscale']]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -687,6 +835,8 @@ class CksCluster(pulumi.CustomResource):
         Create and manage clusters on [CoreWeave Kubernetes Service (CKS)](https://docs.coreweave.com/products/cks/clusters/introduction).
 
         ## Import
+
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import coreweave:index/cksCluster:CksCluster default {{id}}
@@ -702,15 +852,19 @@ class CksCluster(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] internal_lb_cidr_names: The names of the vpc prefixes to use as internal load balancer CIDR ranges. Internal load balancers are reachable within the VPC but not accessible from the internet.
                The prefixes must exist in the cluster's VPC. This field is append-only.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] internal_lb_cidr_names_v6s: IPv6 Internal Load Balancer CIDR names. If any IPv6 field is set, then ALL IPv6 fields must be set.
+        :param pulumi.Input[Union['CksClusterKubeApiAccessArgs', 'CksClusterKubeApiAccessArgsDict', 'outputs.CksClusterKubeApiAccess']] kube_api_access: Access configuration for the cluster's Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        :param pulumi.Input[_builtins.str] kubelet: Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
         :param pulumi.Input[_builtins.str] name: The name of the cluster. Must not be longer than 30 characters.
         :param pulumi.Input[Union['CksClusterNodePortRangeArgs', 'CksClusterNodePortRangeArgsDict', 'outputs.CksClusterNodePortRange']] node_port_range: Kubernetes Service NodePort range. NodePort range can be expanded in existing clusters but not shrunk. Updating the NodePort range to a smaller range will require a replacement of the cluster.
         :param pulumi.Input[Union['CksClusterOidcArgs', 'CksClusterOidcArgsDict', 'outputs.CksClusterOidc']] oidc: OpenID Connect (OIDC) configuration for authentication to the api-server.
         :param pulumi.Input[_builtins.str] pod_cidr_name: The name of the vpc prefix to use as the pod CIDR range. The prefix must exist in the cluster's VPC.
         :param pulumi.Input[_builtins.str] pod_cidr_name_v6: IPv6 Pod CIDR name. If any IPv6 field is set, then ALL IPv6 fields must be set.
-        :param pulumi.Input[_builtins.bool] public: Whether the cluster's api-server is publicly accessible from the internet.
+        :param pulumi.Input[Union['CksClusterPrivateAccessArgs', 'CksClusterPrivateAccessArgsDict', 'outputs.CksClusterPrivateAccess']] private_access: Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        :param pulumi.Input[_builtins.bool] public: Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kube_api_access`.
         :param pulumi.Input[_builtins.str] service_cidr_name: The name of the vpc prefix to use as the service CIDR range. The prefix must exist in the cluster's VPC.
         :param pulumi.Input[_builtins.str] service_cidr_name_v6: IPv6 Service CIDR name. If any IPv6 field is set, then ALL IPv6 fields must be set.
-        :param pulumi.Input[_builtins.str] shared_storage_cluster_id: The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        :param pulumi.Input[_builtins.str] shared_storage_cluster_id: The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
+        :param pulumi.Input[Union['CksClusterTailscaleArgs', 'CksClusterTailscaleArgsDict', 'outputs.CksClusterTailscale']] tailscale: Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
         :param pulumi.Input[_builtins.str] version: The version of Kubernetes to run on the cluster, in minor version format (e.g. 'v1.35'). Patch versions are automatically applied by CKS as they are released.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC in which the cluster is located. Must be a VPC in the same Availability Zone as the cluster.
         :param pulumi.Input[_builtins.str] zone: The Availability Zone in which the cluster is located.
@@ -725,6 +879,8 @@ class CksCluster(pulumi.CustomResource):
         Create and manage clusters on [CoreWeave Kubernetes Service (CKS)](https://docs.coreweave.com/products/cks/clusters/introduction).
 
         ## Import
+
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import coreweave:index/cksCluster:CksCluster default {{id}}
@@ -752,15 +908,19 @@ class CksCluster(pulumi.CustomResource):
                  authz_webhook: pulumi.Input[Optional[Union['CksClusterAuthzWebhookArgs', 'CksClusterAuthzWebhookArgsDict', 'outputs.CksClusterAuthzWebhook']]] = None,
                  internal_lb_cidr_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  internal_lb_cidr_names_v6s: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 kube_api_access: pulumi.Input[Optional[Union['CksClusterKubeApiAccessArgs', 'CksClusterKubeApiAccessArgsDict', 'outputs.CksClusterKubeApiAccess']]] = None,
+                 kubelet: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_port_range: pulumi.Input[Optional[Union['CksClusterNodePortRangeArgs', 'CksClusterNodePortRangeArgsDict', 'outputs.CksClusterNodePortRange']]] = None,
                  oidc: pulumi.Input[Optional[Union['CksClusterOidcArgs', 'CksClusterOidcArgsDict', 'outputs.CksClusterOidc']]] = None,
                  pod_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
                  pod_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_access: pulumi.Input[Optional[Union['CksClusterPrivateAccessArgs', 'CksClusterPrivateAccessArgsDict', 'outputs.CksClusterPrivateAccess']]] = None,
                  public: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
                  service_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
                  shared_storage_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 tailscale: pulumi.Input[Optional[Union['CksClusterTailscaleArgs', 'CksClusterTailscaleArgsDict', 'outputs.CksClusterTailscale']]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -781,6 +941,8 @@ class CksCluster(pulumi.CustomResource):
                 raise TypeError("Missing required property 'internal_lb_cidr_names'")
             __props__.__dict__["internal_lb_cidr_names"] = internal_lb_cidr_names
             __props__.__dict__["internal_lb_cidr_names_v6s"] = internal_lb_cidr_names_v6s
+            __props__.__dict__["kube_api_access"] = kube_api_access
+            __props__.__dict__["kubelet"] = kubelet
             __props__.__dict__["name"] = name
             __props__.__dict__["node_port_range"] = node_port_range
             __props__.__dict__["oidc"] = oidc
@@ -788,12 +950,14 @@ class CksCluster(pulumi.CustomResource):
                 raise TypeError("Missing required property 'pod_cidr_name'")
             __props__.__dict__["pod_cidr_name"] = pod_cidr_name
             __props__.__dict__["pod_cidr_name_v6"] = pod_cidr_name_v6
+            __props__.__dict__["private_access"] = private_access
             __props__.__dict__["public"] = public
             if service_cidr_name is None and not opts.urn:
                 raise TypeError("Missing required property 'service_cidr_name'")
             __props__.__dict__["service_cidr_name"] = service_cidr_name
             __props__.__dict__["service_cidr_name_v6"] = service_cidr_name_v6
             __props__.__dict__["shared_storage_cluster_id"] = shared_storage_cluster_id
+            __props__.__dict__["tailscale"] = tailscale
             if version is None and not opts.urn:
                 raise TypeError("Missing required property 'version'")
             __props__.__dict__["version"] = version
@@ -804,6 +968,7 @@ class CksCluster(pulumi.CustomResource):
                 raise TypeError("Missing required property 'zone'")
             __props__.__dict__["zone"] = zone
             __props__.__dict__["api_server_endpoint"] = None
+            __props__.__dict__["kube_api_access_status"] = None
             __props__.__dict__["service_account_oidc_issuer_url"] = None
             __props__.__dict__["status"] = None
         super(CksCluster, __self__).__init__(
@@ -823,17 +988,22 @@ class CksCluster(pulumi.CustomResource):
             authz_webhook: pulumi.Input[Optional[Union['CksClusterAuthzWebhookArgs', 'CksClusterAuthzWebhookArgsDict', 'outputs.CksClusterAuthzWebhook']]] = None,
             internal_lb_cidr_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             internal_lb_cidr_names_v6s: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            kube_api_access: pulumi.Input[Optional[Union['CksClusterKubeApiAccessArgs', 'CksClusterKubeApiAccessArgsDict', 'outputs.CksClusterKubeApiAccess']]] = None,
+            kube_api_access_status: pulumi.Input[Optional[Union['CksClusterKubeApiAccessStatusArgs', 'CksClusterKubeApiAccessStatusArgsDict', 'outputs.CksClusterKubeApiAccessStatus']]] = None,
+            kubelet: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             node_port_range: pulumi.Input[Optional[Union['CksClusterNodePortRangeArgs', 'CksClusterNodePortRangeArgsDict', 'outputs.CksClusterNodePortRange']]] = None,
             oidc: pulumi.Input[Optional[Union['CksClusterOidcArgs', 'CksClusterOidcArgsDict', 'outputs.CksClusterOidc']]] = None,
             pod_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
             pod_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
+            private_access: pulumi.Input[Optional[Union['CksClusterPrivateAccessArgs', 'CksClusterPrivateAccessArgsDict', 'outputs.CksClusterPrivateAccess']]] = None,
             public: pulumi.Input[Optional[_builtins.bool]] = None,
             service_account_oidc_issuer_url: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
             shared_storage_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
+            tailscale: pulumi.Input[Optional[Union['CksClusterTailscaleArgs', 'CksClusterTailscaleArgsDict', 'outputs.CksClusterTailscale']]] = None,
             version: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> 'CksCluster':
@@ -852,17 +1022,22 @@ class CksCluster(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] internal_lb_cidr_names: The names of the vpc prefixes to use as internal load balancer CIDR ranges. Internal load balancers are reachable within the VPC but not accessible from the internet.
                The prefixes must exist in the cluster's VPC. This field is append-only.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] internal_lb_cidr_names_v6s: IPv6 Internal Load Balancer CIDR names. If any IPv6 field is set, then ALL IPv6 fields must be set.
+        :param pulumi.Input[Union['CksClusterKubeApiAccessArgs', 'CksClusterKubeApiAccessArgsDict', 'outputs.CksClusterKubeApiAccess']] kube_api_access: Access configuration for the cluster's Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        :param pulumi.Input[Union['CksClusterKubeApiAccessStatusArgs', 'CksClusterKubeApiAccessStatusArgsDict', 'outputs.CksClusterKubeApiAccessStatus']] kube_api_access_status: Observed state of Kubernetes API access, known after apply and updated on refresh. Values may lag a configuration change until the API observes it. They are unknown during any in-place update plan, so providers configured from them receive unknown values during that plan.
+        :param pulumi.Input[_builtins.str] kubelet: Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
         :param pulumi.Input[_builtins.str] name: The name of the cluster. Must not be longer than 30 characters.
         :param pulumi.Input[Union['CksClusterNodePortRangeArgs', 'CksClusterNodePortRangeArgsDict', 'outputs.CksClusterNodePortRange']] node_port_range: Kubernetes Service NodePort range. NodePort range can be expanded in existing clusters but not shrunk. Updating the NodePort range to a smaller range will require a replacement of the cluster.
         :param pulumi.Input[Union['CksClusterOidcArgs', 'CksClusterOidcArgsDict', 'outputs.CksClusterOidc']] oidc: OpenID Connect (OIDC) configuration for authentication to the api-server.
         :param pulumi.Input[_builtins.str] pod_cidr_name: The name of the vpc prefix to use as the pod CIDR range. The prefix must exist in the cluster's VPC.
         :param pulumi.Input[_builtins.str] pod_cidr_name_v6: IPv6 Pod CIDR name. If any IPv6 field is set, then ALL IPv6 fields must be set.
-        :param pulumi.Input[_builtins.bool] public: Whether the cluster's api-server is publicly accessible from the internet.
+        :param pulumi.Input[Union['CksClusterPrivateAccessArgs', 'CksClusterPrivateAccessArgsDict', 'outputs.CksClusterPrivateAccess']] private_access: Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        :param pulumi.Input[_builtins.bool] public: Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kube_api_access`.
         :param pulumi.Input[_builtins.str] service_account_oidc_issuer_url: The URL of the OIDC issuer for the cluster's service account tokens. This value corresponds to the `--service-account-issuer` flag on the kube-apiserver.
         :param pulumi.Input[_builtins.str] service_cidr_name: The name of the vpc prefix to use as the service CIDR range. The prefix must exist in the cluster's VPC.
         :param pulumi.Input[_builtins.str] service_cidr_name_v6: IPv6 Service CIDR name. If any IPv6 field is set, then ALL IPv6 fields must be set.
-        :param pulumi.Input[_builtins.str] shared_storage_cluster_id: The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        :param pulumi.Input[_builtins.str] shared_storage_cluster_id: The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         :param pulumi.Input[_builtins.str] status: The current status of the cluster.
+        :param pulumi.Input[Union['CksClusterTailscaleArgs', 'CksClusterTailscaleArgsDict', 'outputs.CksClusterTailscale']] tailscale: Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
         :param pulumi.Input[_builtins.str] version: The version of Kubernetes to run on the cluster, in minor version format (e.g. 'v1.35'). Patch versions are automatically applied by CKS as they are released.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC in which the cluster is located. Must be a VPC in the same Availability Zone as the cluster.
         :param pulumi.Input[_builtins.str] zone: The Availability Zone in which the cluster is located.
@@ -878,17 +1053,22 @@ class CksCluster(pulumi.CustomResource):
         __props__.__dict__["authz_webhook"] = authz_webhook
         __props__.__dict__["internal_lb_cidr_names"] = internal_lb_cidr_names
         __props__.__dict__["internal_lb_cidr_names_v6s"] = internal_lb_cidr_names_v6s
+        __props__.__dict__["kube_api_access"] = kube_api_access
+        __props__.__dict__["kube_api_access_status"] = kube_api_access_status
+        __props__.__dict__["kubelet"] = kubelet
         __props__.__dict__["name"] = name
         __props__.__dict__["node_port_range"] = node_port_range
         __props__.__dict__["oidc"] = oidc
         __props__.__dict__["pod_cidr_name"] = pod_cidr_name
         __props__.__dict__["pod_cidr_name_v6"] = pod_cidr_name_v6
+        __props__.__dict__["private_access"] = private_access
         __props__.__dict__["public"] = public
         __props__.__dict__["service_account_oidc_issuer_url"] = service_account_oidc_issuer_url
         __props__.__dict__["service_cidr_name"] = service_cidr_name
         __props__.__dict__["service_cidr_name_v6"] = service_cidr_name_v6
         __props__.__dict__["shared_storage_cluster_id"] = shared_storage_cluster_id
         __props__.__dict__["status"] = status
+        __props__.__dict__["tailscale"] = tailscale
         __props__.__dict__["version"] = version
         __props__.__dict__["vpc_id"] = vpc_id
         __props__.__dict__["zone"] = zone
@@ -904,17 +1084,22 @@ class CksCluster(pulumi.CustomResource):
             authz_webhook: pulumi.Input[Optional[Union['CksClusterAuthzWebhookArgs', 'CksClusterAuthzWebhookArgsDict', 'outputs.CksClusterAuthzWebhook']]] = None,
             internal_lb_cidr_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             internal_lb_cidr_names_v6s: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            kube_api_access: pulumi.Input[Optional[Union['CksClusterKubeApiAccessArgs', 'CksClusterKubeApiAccessArgsDict', 'outputs.CksClusterKubeApiAccess']]] = None,
+            kube_api_access_status: pulumi.Input[Optional[Union['CksClusterKubeApiAccessStatusArgs', 'CksClusterKubeApiAccessStatusArgsDict', 'outputs.CksClusterKubeApiAccessStatus']]] = None,
+            kubelet: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             node_port_range: pulumi.Input[Optional[Union['CksClusterNodePortRangeArgs', 'CksClusterNodePortRangeArgsDict', 'outputs.CksClusterNodePortRange']]] = None,
             oidc: pulumi.Input[Optional[Union['CksClusterOidcArgs', 'CksClusterOidcArgsDict', 'outputs.CksClusterOidc']]] = None,
             pod_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
             pod_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
+            private_access: pulumi.Input[Optional[Union['CksClusterPrivateAccessArgs', 'CksClusterPrivateAccessArgsDict', 'outputs.CksClusterPrivateAccess']]] = None,
             public: pulumi.Input[Optional[_builtins.bool]] = None,
             service_account_oidc_issuer_url: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr_name: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr_name_v6: pulumi.Input[Optional[_builtins.str]] = None,
             shared_storage_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
+            tailscale: pulumi.Input[Optional[Union['CksClusterTailscaleArgs', 'CksClusterTailscaleArgsDict', 'outputs.CksClusterTailscale']]] = None,
             version: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             zone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -926,17 +1111,22 @@ class CksCluster(pulumi.CustomResource):
         __props__["authzWebhook"] = authz_webhook
         __props__["internalLbCidrNames"] = internal_lb_cidr_names
         __props__["internalLbCidrNamesV6s"] = internal_lb_cidr_names_v6s
+        __props__["kubeApiAccess"] = kube_api_access
+        __props__["kubeApiAccessStatus"] = kube_api_access_status
+        __props__["kubelet"] = kubelet
         __props__["name"] = name
         __props__["nodePortRange"] = node_port_range
         __props__["oidc"] = oidc
         __props__["podCidrName"] = pod_cidr_name
         __props__["podCidrNameV6"] = pod_cidr_name_v6
+        __props__["privateAccess"] = private_access
         __props__["public"] = public
         __props__["serviceAccountOidcIssuerUrl"] = service_account_oidc_issuer_url
         __props__["serviceCidrName"] = service_cidr_name
         __props__["serviceCidrNameV6"] = service_cidr_name_v6
         __props__["sharedStorageClusterId"] = shared_storage_cluster_id
         __props__["status"] = status
+        __props__["tailscale"] = tailscale
         __props__["version"] = version
         __props__["vpcId"] = vpc_id
         __props__["zone"] = zone
@@ -1000,6 +1190,30 @@ class CksCluster(pulumi.CustomResource):
         return pulumi.get(self, "internal_lb_cidr_names_v6s")
 
     @_builtins.property
+    @pulumi.getter(name="kubeApiAccess")
+    def kube_api_access(self) -> pulumi.Output[Optional['outputs.CksClusterKubeApiAccess']]:
+        """
+        Access configuration for the cluster's Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        """
+        return pulumi.get(self, "kube_api_access")
+
+    @_builtins.property
+    @pulumi.getter(name="kubeApiAccessStatus")
+    def kube_api_access_status(self) -> pulumi.Output['outputs.CksClusterKubeApiAccessStatus']:
+        """
+        Observed state of Kubernetes API access, known after apply and updated on refresh. Values may lag a configuration change until the API observes it. They are unknown during any in-place update plan, so providers configured from them receive unknown values during that plan.
+        """
+        return pulumi.get(self, "kube_api_access_status")
+
+    @_builtins.property
+    @pulumi.getter
+    def kubelet(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+        """
+        return pulumi.get(self, "kubelet")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1040,10 +1254,18 @@ class CksCluster(pulumi.CustomResource):
         return pulumi.get(self, "pod_cidr_name_v6")
 
     @_builtins.property
+    @pulumi.getter(name="privateAccess")
+    def private_access(self) -> pulumi.Output['outputs.CksClusterPrivateAccess']:
+        """
+        Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        """
+        return pulumi.get(self, "private_access")
+
+    @_builtins.property
     @pulumi.getter
     def public(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the cluster's api-server is publicly accessible from the internet.
+        Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kube_api_access`.
         """
         return pulumi.get(self, "public")
 
@@ -1075,7 +1297,7 @@ class CksCluster(pulumi.CustomResource):
     @pulumi.getter(name="sharedStorageClusterId")
     def shared_storage_cluster_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         """
         return pulumi.get(self, "shared_storage_cluster_id")
 
@@ -1086,6 +1308,14 @@ class CksCluster(pulumi.CustomResource):
         The current status of the cluster.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tailscale(self) -> pulumi.Output[Optional['outputs.CksClusterTailscale']]:
+        """
+        Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+        """
+        return pulumi.get(self, "tailscale")
 
     @_builtins.property
     @pulumi.getter

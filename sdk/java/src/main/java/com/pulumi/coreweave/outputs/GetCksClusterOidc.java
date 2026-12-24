@@ -6,22 +6,77 @@ package com.pulumi.coreweave.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetCksClusterOidc {
+    /**
+     * @return The OIDC group that is bound to the cluster-admin role for bootstrap access to the cluster.
+     * 
+     */
+    private String adminGroupBinding;
+    /**
+     * @return The CA certificate for the OIDC issuer. Must be a base64-encoded PEM-encoded certificate.
+     * 
+     */
+    private String ca;
     /**
      * @return The client ID of the OIDC configuration.
      * 
      */
     private String clientId;
     /**
+     * @return The claim to use as the groups.
+     * 
+     */
+    private String groupsClaim;
+    /**
+     * @return The prefix to use for the groups.
+     * 
+     */
+    private String groupsPrefix;
+    /**
      * @return The issuer URL of the OIDC configuration.
      * 
      */
     private String issuerUrl;
+    /**
+     * @return The claim to require for authentication.
+     * 
+     */
+    private String requiredClaim;
+    /**
+     * @return A list of signing algorithms that the OpenID Connect discovery endpoint uses.
+     * 
+     */
+    private List<String> signingAlgs;
+    /**
+     * @return The claim to use as the username.
+     * 
+     */
+    private String usernameClaim;
+    /**
+     * @return The prefix to use for the username.
+     * 
+     */
+    private String usernamePrefix;
 
     private GetCksClusterOidc() {}
+    /**
+     * @return The OIDC group that is bound to the cluster-admin role for bootstrap access to the cluster.
+     * 
+     */
+    public String adminGroupBinding() {
+        return this.adminGroupBinding;
+    }
+    /**
+     * @return The CA certificate for the OIDC issuer. Must be a base64-encoded PEM-encoded certificate.
+     * 
+     */
+    public String ca() {
+        return this.ca;
+    }
     /**
      * @return The client ID of the OIDC configuration.
      * 
@@ -30,11 +85,53 @@ public final class GetCksClusterOidc {
         return this.clientId;
     }
     /**
+     * @return The claim to use as the groups.
+     * 
+     */
+    public String groupsClaim() {
+        return this.groupsClaim;
+    }
+    /**
+     * @return The prefix to use for the groups.
+     * 
+     */
+    public String groupsPrefix() {
+        return this.groupsPrefix;
+    }
+    /**
      * @return The issuer URL of the OIDC configuration.
      * 
      */
     public String issuerUrl() {
         return this.issuerUrl;
+    }
+    /**
+     * @return The claim to require for authentication.
+     * 
+     */
+    public String requiredClaim() {
+        return this.requiredClaim;
+    }
+    /**
+     * @return A list of signing algorithms that the OpenID Connect discovery endpoint uses.
+     * 
+     */
+    public List<String> signingAlgs() {
+        return this.signingAlgs;
+    }
+    /**
+     * @return The claim to use as the username.
+     * 
+     */
+    public String usernameClaim() {
+        return this.usernameClaim;
+    }
+    /**
+     * @return The prefix to use for the username.
+     * 
+     */
+    public String usernamePrefix() {
+        return this.usernamePrefix;
     }
 
     public static Builder builder() {
@@ -46,21 +143,69 @@ public final class GetCksClusterOidc {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String adminGroupBinding;
+        private String ca;
         private String clientId;
+        private String groupsClaim;
+        private String groupsPrefix;
         private String issuerUrl;
+        private String requiredClaim;
+        private List<String> signingAlgs;
+        private String usernameClaim;
+        private String usernamePrefix;
         public Builder() {}
         public Builder(GetCksClusterOidc defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.adminGroupBinding = defaults.adminGroupBinding;
+    	      this.ca = defaults.ca;
     	      this.clientId = defaults.clientId;
+    	      this.groupsClaim = defaults.groupsClaim;
+    	      this.groupsPrefix = defaults.groupsPrefix;
     	      this.issuerUrl = defaults.issuerUrl;
+    	      this.requiredClaim = defaults.requiredClaim;
+    	      this.signingAlgs = defaults.signingAlgs;
+    	      this.usernameClaim = defaults.usernameClaim;
+    	      this.usernamePrefix = defaults.usernamePrefix;
         }
 
+        @CustomType.Setter
+        public Builder adminGroupBinding(String adminGroupBinding) {
+            if (adminGroupBinding == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterOidc", "adminGroupBinding");
+            }
+            this.adminGroupBinding = adminGroupBinding;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder ca(String ca) {
+            if (ca == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterOidc", "ca");
+            }
+            this.ca = ca;
+            return this;
+        }
         @CustomType.Setter
         public Builder clientId(String clientId) {
             if (clientId == null) {
               throw new MissingRequiredPropertyException("GetCksClusterOidc", "clientId");
             }
             this.clientId = clientId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder groupsClaim(String groupsClaim) {
+            if (groupsClaim == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterOidc", "groupsClaim");
+            }
+            this.groupsClaim = groupsClaim;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder groupsPrefix(String groupsPrefix) {
+            if (groupsPrefix == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterOidc", "groupsPrefix");
+            }
+            this.groupsPrefix = groupsPrefix;
             return this;
         }
         @CustomType.Setter
@@ -71,10 +216,53 @@ public final class GetCksClusterOidc {
             this.issuerUrl = issuerUrl;
             return this;
         }
+        @CustomType.Setter
+        public Builder requiredClaim(String requiredClaim) {
+            if (requiredClaim == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterOidc", "requiredClaim");
+            }
+            this.requiredClaim = requiredClaim;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder signingAlgs(List<String> signingAlgs) {
+            if (signingAlgs == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterOidc", "signingAlgs");
+            }
+            this.signingAlgs = signingAlgs;
+            return this;
+        }
+        public Builder signingAlgs(String... signingAlgs) {
+            return signingAlgs(List.of(signingAlgs));
+        }
+        @CustomType.Setter
+        public Builder usernameClaim(String usernameClaim) {
+            if (usernameClaim == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterOidc", "usernameClaim");
+            }
+            this.usernameClaim = usernameClaim;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder usernamePrefix(String usernamePrefix) {
+            if (usernamePrefix == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterOidc", "usernamePrefix");
+            }
+            this.usernamePrefix = usernamePrefix;
+            return this;
+        }
         public GetCksClusterOidc build() {
             final var _resultValue = new GetCksClusterOidc();
+            _resultValue.adminGroupBinding = adminGroupBinding;
+            _resultValue.ca = ca;
             _resultValue.clientId = clientId;
+            _resultValue.groupsClaim = groupsClaim;
+            _resultValue.groupsPrefix = groupsPrefix;
             _resultValue.issuerUrl = issuerUrl;
+            _resultValue.requiredClaim = requiredClaim;
+            _resultValue.signingAlgs = signingAlgs;
+            _resultValue.usernameClaim = usernameClaim;
+            _resultValue.usernamePrefix = usernamePrefix;
             return _resultValue;
         }
     }

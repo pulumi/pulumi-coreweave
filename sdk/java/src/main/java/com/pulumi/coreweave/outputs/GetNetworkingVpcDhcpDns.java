@@ -4,6 +4,7 @@
 package com.pulumi.coreweave.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -12,12 +13,24 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetNetworkingVpcDhcpDns {
     /**
+     * @return The DNS search domains advertised to DHCP clients within the VPC, in order of resolution precedence.
+     * 
+     */
+    private List<String> searchDomains;
+    /**
      * @return The DNS servers advertised to DHCP clients within the VPC.
      * 
      */
     private @Nullable List<String> servers;
 
     private GetNetworkingVpcDhcpDns() {}
+    /**
+     * @return The DNS search domains advertised to DHCP clients within the VPC, in order of resolution precedence.
+     * 
+     */
+    public List<String> searchDomains() {
+        return this.searchDomains;
+    }
     /**
      * @return The DNS servers advertised to DHCP clients within the VPC.
      * 
@@ -35,13 +48,26 @@ public final class GetNetworkingVpcDhcpDns {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<String> searchDomains;
         private @Nullable List<String> servers;
         public Builder() {}
         public Builder(GetNetworkingVpcDhcpDns defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.searchDomains = defaults.searchDomains;
     	      this.servers = defaults.servers;
         }
 
+        @CustomType.Setter
+        public Builder searchDomains(List<String> searchDomains) {
+            if (searchDomains == null) {
+              throw new MissingRequiredPropertyException("GetNetworkingVpcDhcpDns", "searchDomains");
+            }
+            this.searchDomains = searchDomains;
+            return this;
+        }
+        public Builder searchDomains(String... searchDomains) {
+            return searchDomains(List.of(searchDomains));
+        }
         @CustomType.Setter
         public Builder servers(@Nullable List<String> servers) {
 
@@ -53,6 +79,7 @@ public final class GetNetworkingVpcDhcpDns {
         }
         public GetNetworkingVpcDhcpDns build() {
             final var _resultValue = new GetNetworkingVpcDhcpDns();
+            _resultValue.searchDomains = searchDomains;
             _resultValue.servers = servers;
             return _resultValue;
         }

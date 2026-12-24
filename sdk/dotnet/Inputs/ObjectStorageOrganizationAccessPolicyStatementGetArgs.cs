@@ -40,7 +40,7 @@ namespace Pulumi.CoreWeave.Inputs
         private InputList<string>? _principals;
 
         /// <summary>
-        /// Defines which users, roles, or groups the policy applies to. Only short-form identifiers are supported. If you use a full ARN, the policy will fail with an error. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/concepts/policies/organization-policies#resources) for guidelines on defining principals.
+        /// Defines which users, roles, or groups the policy applies to. Only short-form identifiers are supported. If you use a full ARN, the policy will fail with an error. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/auth-access/organization-policies/about) for guidelines on defining principals.
         /// </summary>
         public InputList<string> Principals
         {
@@ -52,7 +52,7 @@ namespace Pulumi.CoreWeave.Inputs
         private InputList<string>? _resources;
 
         /// <summary>
-        /// Defines which resources the policy applies to. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/concepts/policies/organization-policies#resources) for guidelines on defining resources.
+        /// Defines which resources the policy applies to. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/auth-access/organization-policies/about) for guidelines on defining resources.
         /// </summary>
         public InputList<string> Resources
         {

@@ -12,6 +12,18 @@ namespace Pulumi.CoreWeave.Inputs
 
     public sealed class NetworkingVpcDhcpDnsGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("searchDomains")]
+        private InputList<string>? _searchDomains;
+
+        /// <summary>
+        /// The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+        /// </summary>
+        public InputList<string> SearchDomains
+        {
+            get => _searchDomains ?? (_searchDomains = new InputList<string>());
+            set => _searchDomains = value;
+        }
+
         [Input("servers")]
         private InputList<string>? _servers;
 

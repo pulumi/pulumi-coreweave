@@ -18,14 +18,14 @@ public final class ObjectStorageBucketArgs extends com.pulumi.resources.Resource
     public static final ObjectStorageBucketArgs Empty = new ObjectStorageBucketArgs();
 
     /**
-     * The name of the bucket, must be unique
+     * The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the bucket, must be unique
+     * @return The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -89,7 +89,7 @@ public final class ObjectStorageBucketArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name The name of the bucket, must be unique
+         * @param name The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class ObjectStorageBucketArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name The name of the bucket, must be unique
+         * @param name The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
          * 
          * @return builder
          * 

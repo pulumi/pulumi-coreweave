@@ -29,7 +29,7 @@ public final class GetObjectStorageBucketPolicyDocumentStatement {
      */
     private @Nullable String effect;
     /**
-     * @return Map of principal types to ARNs
+     * @return Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
      * 
      */
     private @Nullable Map<String,List<String>> principal;
@@ -67,7 +67,7 @@ public final class GetObjectStorageBucketPolicyDocumentStatement {
         return Optional.ofNullable(this.effect);
     }
     /**
-     * @return Map of principal types to ARNs
+     * @return Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
      * 
      */
     public Map<String,List<String>> principal() {

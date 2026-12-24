@@ -27,6 +27,46 @@ export interface CksClusterAuthzWebhook {
     server: pulumi.Input<string>;
 }
 
+export interface CksClusterKubeApiAccess {
+    /**
+     * Direct public access to the Kubernetes API server. A present `public` object, including `{}`, enables access. Omitting it or setting it to `null` disables access. CoreWeave-managed authentication isn't currently supported on this endpoint. Kubernetes authentication and authorization still apply.
+     */
+    public?: pulumi.Input<inputs.CksClusterKubeApiAccessPublic | undefined>;
+}
+
+export interface CksClusterKubeApiAccessPublic {
+    /**
+     * Source network prefixes allowed to reach the endpoint. An empty set allows all sources, subject to `denyCidrs`. A non-empty set denies every other source, so `0.0.0.0/0` alone allows only IPv4 sources and `::/0` alone allows only IPv6 sources. At most 1024 entries. Each must be an IPv4 or IPv6 network address with no host bits set, such as `203.0.113.0/24`.
+     */
+    allowCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Source network prefixes denied access to the endpoint. Entries take precedence over `allowCidrs`. At most 1024 entries. Each must be an IPv4 or IPv6 network address with no host bits set, such as `203.0.113.0/24`.
+     */
+    denyCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface CksClusterKubeApiAccessStatus {
+    /**
+     * The base64-encoded PEM CA bundle for the Kubernetes API server. Use `base64decode()` to obtain the PEM text. `null` until the API reports a CA.
+     */
+    caData?: pulumi.Input<string | undefined>;
+    /**
+     * Observed state of direct public access. `null` when the API reports no public access status.
+     */
+    public?: pulumi.Input<inputs.CksClusterKubeApiAccessStatusPublic | undefined>;
+}
+
+export interface CksClusterKubeApiAccessStatusPublic {
+    /**
+     * The HTTPS URL of the public Kubernetes API endpoint, suitable for a kubeconfig `server`. `null` until the endpoint is available.
+     */
+    endpoint?: pulumi.Input<string | undefined>;
+    /**
+     * Acceptance of the endpoint's route and access policy. The value is one of the following: `STATUS_UNSPECIFIED`, `STATUS_UNKNOWN`, `STATUS_PENDING`, `STATUS_ACCEPTED`, `STATUS_REJECTED`, `STATUS_ERROR`. `STATUS_ACCEPTED` does not confirm that the endpoint is reachable or that CIDR rules are enforced.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
 export interface CksClusterNodePortRange {
     end?: pulumi.Input<number | undefined>;
     start?: pulumi.Input<number | undefined>;
@@ -75,6 +115,271 @@ export interface CksClusterOidc {
     usernamePrefix?: pulumi.Input<string | undefined>;
 }
 
+export interface CksClusterPrivateAccess {
+    /**
+     * Name of the IPv4 PRIVATE_ACCESS prefix in the cluster's VPC.
+     */
+    prefixNameIpv4?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the IPv6 PRIVATE_ACCESS prefix in the cluster's VPC.
+     */
+    prefixNameIpv6?: pulumi.Input<string | undefined>;
+}
+
+export interface CksClusterTailscale {
+    /**
+     * The Tailscale Client ID for the federated identity.
+     */
+    clientId: pulumi.Input<string>;
+}
+
+export interface ContainerRegistryAccessConfigurationPolicySets {
+    /**
+     * Identity class evaluated by this policy set. Supported values: `COREWEAVE`, `WORKLOAD_FEDERATION`, `ANY_AUTHENTICATED`, `ANONYMOUS`, `COREWEAVE_KUBERNETES`. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+     */
+    identitySelector: pulumi.Input<string>;
+    /**
+     * Authoritative rules keyed by stable IDs. Omitted rules are removed.
+     */
+    rules: pulumi.Input<{[key: string]: pulumi.Input<inputs.ContainerRegistryAccessConfigurationPolicySetsRules>}>;
+}
+
+export interface ContainerRegistryAccessConfigurationPolicySetsRules {
+    /**
+     * CEL expression evaluated against the request identity and context.
+     */
+    expression: pulumi.Input<string>;
+}
+
+export interface ContainerRegistryAccessConfigurationRequestIpAcl {
+    /**
+     * Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+     */
+    allowCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+     */
+    denyCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface ContainerRegistryAccessConfigurationTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface ContainerRegistryLifecyclePolicyRules {
+    /**
+     * Number of newest matching images to retain, from 1 to 100.
+     */
+    keepNewest?: pulumi.Input<number | undefined>;
+    /**
+     * Canonical positive protobuf duration, such as 86400s.
+     */
+    olderThan?: pulumi.Input<string | undefined>;
+    /**
+     * Go RE2 expression matched against the complete repository name or repository:tag. Matching is anchored to the whole input.
+     */
+    regex: pulumi.Input<string>;
+}
+
+export interface ContainerRegistryLifecyclePolicyTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface ContainerRegistryNamespaceAccessMode {
+    /**
+     * Effective access mode reported by the server.
+     */
+    mode?: pulumi.Input<string | undefined>;
+    /**
+     * Server-reported reasons for the effective access mode.
+     */
+    reasons?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Last update timestamp in RFC3339 format.
+     */
+    updatedAt?: pulumi.Input<string | undefined>;
+}
+
+export interface ContainerRegistryNamespaceContentStatus {
+    /**
+     * Number of stored blobs.
+     */
+    blobCount?: pulumi.Input<number | undefined>;
+    /**
+     * Number of stored manifests.
+     */
+    manifestCount?: pulumi.Input<number | undefined>;
+    /**
+     * Number of repositories.
+     */
+    repositoryCount?: pulumi.Input<number | undefined>;
+    /**
+     * Number of tags.
+     */
+    tagCount?: pulumi.Input<number | undefined>;
+    /**
+     * Last update timestamp in RFC3339 format.
+     */
+    updatedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Total stored content size in bytes.
+     */
+    usageBytes?: pulumi.Input<number | undefined>;
+}
+
+export interface ContainerRegistryNamespaceCreatedBy {
+    /**
+     * CoreWeave user identifier.
+     */
+    userUid?: pulumi.Input<string | undefined>;
+    /**
+     * CoreWeave username.
+     */
+    username?: pulumi.Input<string | undefined>;
+}
+
+export interface ContainerRegistryNamespaceInitialAccessConfiguration {
+    /**
+     * Authoritative policy sets keyed by stable IDs. Omitted entries are removed. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+     */
+    policySets?: pulumi.Input<{[key: string]: pulumi.Input<inputs.ContainerRegistryNamespaceInitialAccessConfigurationPolicySets>} | undefined>;
+    /**
+     * Optional request filter. At least one allow or deny network is required; omission removes the ACL. An ACL grants no authorization.
+     */
+    requestIpAcl?: pulumi.Input<inputs.ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl | undefined>;
+}
+
+export interface ContainerRegistryNamespaceInitialAccessConfigurationPolicySets {
+    /**
+     * Identity class evaluated by this policy set. Supported values: `COREWEAVE`, `WORKLOAD_FEDERATION`, `ANY_AUTHENTICATED`, `ANONYMOUS`, `COREWEAVE_KUBERNETES`. COREWEAVE*KUBERNETES is deprecated; use WORKLOAD*FEDERATION.
+     */
+    identitySelector: pulumi.Input<string>;
+    /**
+     * Authoritative rules keyed by stable IDs. Omitted rules are removed.
+     */
+    rules: pulumi.Input<{[key: string]: pulumi.Input<inputs.ContainerRegistryNamespaceInitialAccessConfigurationPolicySetsRules>}>;
+}
+
+export interface ContainerRegistryNamespaceInitialAccessConfigurationPolicySetsRules {
+    /**
+     * CEL expression evaluated against the request identity and context.
+     */
+    expression: pulumi.Input<string>;
+}
+
+export interface ContainerRegistryNamespaceInitialAccessConfigurationRequestIpAcl {
+    /**
+     * Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+     */
+    allowCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Canonical IPv4 or IPv6 networks; host bits and IPv4-mapped IPv6 are rejected.
+     */
+    denyCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface ContainerRegistryNamespaceTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface ContainerRegistryNamespaceUpdatedBy {
+    /**
+     * CoreWeave user identifier.
+     */
+    userUid?: pulumi.Input<string | undefined>;
+    /**
+     * CoreWeave username.
+     */
+    username?: pulumi.Input<string | undefined>;
+}
+
+export interface GetContainerRegistryNamespaceTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetContainerRegistryNamespaceTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
+export interface GetContainerRegistryNamespacesTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetContainerRegistryNamespacesTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
+export interface GetContainerRegistryZonesTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetContainerRegistryZonesTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
 export interface GetObjectStorageBucketPolicyDocumentStatement {
     /**
      * List of action strings, e.g. `["s3:PutObject"]`
@@ -89,7 +394,7 @@ export interface GetObjectStorageBucketPolicyDocumentStatement {
      */
     effect?: string;
     /**
-     * Map of principal types to ARNs
+     * Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
      */
     principal?: {[key: string]: string[]};
     /**
@@ -116,7 +421,7 @@ export interface GetObjectStorageBucketPolicyDocumentStatementArgs {
      */
     effect?: pulumi.Input<string | undefined>;
     /**
-     * Map of principal types to ARNs
+     * Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
      */
     principal?: pulumi.Input<{[key: string]: pulumi.Input<pulumi.Input<string>[]>} | undefined>;
     /**
@@ -129,6 +434,381 @@ export interface GetObjectStorageBucketPolicyDocumentStatementArgs {
     sid?: pulumi.Input<string | undefined>;
 }
 
+export interface IamAccessPolicyRule {
+    /**
+     * The console action identifiers granted by this rule.
+     */
+    actions: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Canonical group resource names assigned directly to this rule.
+     */
+    groups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Canonical service account resource names assigned directly to this rule, in `organizations/{organization}/serviceAccounts/{service_account}` format.
+     */
+    serviceAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Canonical user resource names assigned directly to this rule.
+     */
+    users?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface InferenceCapacityClaimCondition {
+    /**
+     * RFC3339 timestamp of the last condition transition.
+     */
+    lastUpdateTime?: pulumi.Input<string | undefined>;
+    /**
+     * A human-readable message about the condition's last transition.
+     */
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * A short, machine-readable reason for the condition's last transition.
+     */
+    reason?: pulumi.Input<string | undefined>;
+    /**
+     * The condition status (`True`, `False`, or `Unknown`).
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * The condition type (e.g. `Ready`, `Progressing`).
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface InferenceCapacityClaimResources {
+    /**
+     * The [capacity type](https://docs.coreweave.com/products/inference/scaling#capacity-claims) for the capacity claim. Must be `CAPACITY_TYPE_MANAGED`.
+     */
+    capacityType: pulumi.Input<string>;
+    /**
+     * The number of instances to reserve. Must be at least 1.
+     */
+    instanceCount: pulumi.Input<number>;
+    /**
+     * The instance type to reserve (e.g. `gb200-4x`). Case-sensitive.
+     */
+    instanceType: pulumi.Input<string>;
+    /**
+     * The availability zones where the capacity claim may use resources from (e.g. `US-WEST-04A`), case-sensitive. At least one is required.
+     */
+    zones: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface InferenceDeploymentAutoscaling {
+    /**
+     * Ordered preference list of [capacity classes](https://docs.coreweave.com/products/inference/scaling#capacity-claims) to use. Order is significant: the first satisfiable class wins. Allowed values: `CAPACITY_CLASS_RESERVED`, `CAPACITY_CLASS_ON_DEMAND`.
+     */
+    capacityClasses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Concurrency per instance target (≥1). Controls latency vs throughput tradeoffs.
+     */
+    concurrency?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum number of instances. Must be ≥1.
+     */
+    max: pulumi.Input<number>;
+    /**
+     * Minimum number of instances. Must be ≥1.
+     */
+    min: pulumi.Input<number>;
+    /**
+     * Priority for cross-deployment scaling, from 1 to 100. Omit or set to 0 to leave unset. Higher values win when there is contention.
+     */
+    priority?: pulumi.Input<number | undefined>;
+}
+
+export interface InferenceDeploymentCondition {
+    /**
+     * RFC3339 timestamp of the last condition transition.
+     */
+    lastUpdateTime?: pulumi.Input<string | undefined>;
+    /**
+     * A human-readable message about the condition's last transition.
+     */
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * A short, machine-readable reason for the condition's last transition.
+     */
+    reason?: pulumi.Input<string | undefined>;
+    /**
+     * The condition status (`True`, `False`, or `Unknown`).
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * The condition type (e.g. `Ready`, `Progressing`).
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface InferenceDeploymentHotLoad {
+    /**
+     * CoreWeave Object Storage bucket holding checkpoint snapshots.
+     */
+    bucket: pulumi.Input<string>;
+    /**
+     * Path prefix holding snapshots. Defaults to an empty string (bucket root). The snapshot identity is appended to this prefix.
+     */
+    pathPrefix?: pulumi.Input<string | undefined>;
+    /**
+     * Request transition mode during checkpoint swaps. Use TRANSITION*MODE*ASYNC.
+     */
+    transitionMode: pulumi.Input<string>;
+}
+
+export interface InferenceDeploymentModel {
+    /**
+     * The CAIOS bucket the model is stored in. The inference service account must have [bucket access](https://docs.coreweave.com/products/inference/models#grant-inference-access-to-your-bucket).
+     */
+    bucket: pulumi.Input<string>;
+    /**
+     * The model name used in API requests (e.g. the `/models` endpoint). Length must be 4-63 characters.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * The CAIOS path to the model and its configuration files.
+     */
+    path: pulumi.Input<string>;
+}
+
+export interface InferenceDeploymentPd {
+    /**
+     * Autoscaling configuration for the prefill pool. The deployment-wide `autoscaling.priority` applies to both pools. The prefill pool uses the API default capacity classes and does not inherit `autoscaling.capacity_classes`.
+     */
+    prefillAutoscaling: pulumi.Input<inputs.InferenceDeploymentPdPrefillAutoscaling>;
+    /**
+     * GPU resource configuration for the prefill pool.
+     */
+    prefillResources: pulumi.Input<inputs.InferenceDeploymentPdPrefillResources>;
+}
+
+export interface InferenceDeploymentPdPrefillAutoscaling {
+    /**
+     * Concurrency per prefill instance target (≥1).
+     */
+    concurrency?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum number of prefill instances. Must be ≥1.
+     */
+    max: pulumi.Input<number>;
+    /**
+     * Minimum number of prefill instances. Must be ≥1.
+     */
+    min: pulumi.Input<number>;
+}
+
+export interface InferenceDeploymentPdPrefillResources {
+    /**
+     * Number of GPUs per prefill instance. Must be one of: 1, 2, 4, 8, 16, 32, 64. Values above 16 require an enabled organization.
+     */
+    gpuCount: pulumi.Input<number>;
+    /**
+     * The instance type to use for prefill workers.
+     */
+    instanceType: pulumi.Input<string>;
+}
+
+export interface InferenceDeploymentResources {
+    /**
+     * Number of GPUs per instance. Must be one of: 1, 2, 4, 8, 16, 32, 64. Values above 16 require an enabled organization.
+     */
+    gpuCount: pulumi.Input<number>;
+    /**
+     * The instance type to use.
+     */
+    instanceType: pulumi.Input<string>;
+}
+
+export interface InferenceDeploymentRuntime {
+    /**
+     * The inference engine to use.
+     */
+    engine: pulumi.Input<string>;
+    /**
+     * Engine-specific configuration key/value pairs.
+     */
+    engineConfig?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Engine-specific environment variables to inject into the model runtime container. Variable names must come from the selected engine version's server-side allow list, exposed by `data.coreweave_inference_deployment_parameters.<name>.runtime_engine_options[<engine>].versions[<version>].env_options`; unsupported names are rejected by the API.
+     */
+    engineEnv?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * The version of the engine. If not set, defaults to the latest available version. Must follow semver format (e.g. `1.2.3`).
+     */
+    version?: pulumi.Input<string | undefined>;
+}
+
+export interface InferenceDeploymentTraffic {
+    /**
+     * Traffic weight (0-1000). Values are normalized into percentages across deployments with the same model name.
+     */
+    weight?: pulumi.Input<number | undefined>;
+}
+
+export interface InferenceGatewayAuth {
+    /**
+     * Use CoreWeave IAM authentication.
+     */
+    coreweave?: pulumi.Input<inputs.InferenceGatewayAuthCoreweave | undefined>;
+    /**
+     * Use [Weights & Biases authentication](https://docs.coreweave.com/products/inference/gateways#w&b-authentication).
+     */
+    weightsAndBiases?: pulumi.Input<inputs.InferenceGatewayAuthWeightsAndBiases | undefined>;
+}
+
+export interface InferenceGatewayAuthCoreweave {
+}
+
+export interface InferenceGatewayAuthWeightsAndBiases {
+    /**
+     * The organization API key for Weights & Biases. Requires `serverUrl` to also be set.
+     */
+    apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * Whether to enable Weights & Biases controlled rate limiting.
+     */
+    enableRateLimiting?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to send usage data to Weights & Biases.
+     */
+    enableUsageReports?: pulumi.Input<boolean | undefined>;
+    /**
+     * The Weights & Biases server URL. Defaults to the shared SaaS instance if not set.
+     */
+    serverUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface InferenceGatewayCondition {
+    /**
+     * RFC3339 timestamp of the last condition transition.
+     */
+    lastUpdateTime?: pulumi.Input<string | undefined>;
+    /**
+     * A human-readable message about the condition's last transition.
+     */
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * A short, machine-readable reason for the condition's last transition.
+     */
+    reason?: pulumi.Input<string | undefined>;
+    /**
+     * The condition status (`True`, `False`, or `Unknown`).
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * The condition type (e.g. `Ready`, `Progressing`).
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface InferenceGatewayEndpointConfiguration {
+    /**
+     * Additional DNS names for the gateway endpoint. These DNS names must be manually configured to point to the gateway endpoint.
+     */
+    additionalDns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Client source IP ranges permitted to reach the gateway, in CIDR notation (IPv4 or IPv6). Up to 50 entries; an empty list applies no source restriction. Use a full-length prefix for a single address (e.g. `203.0.113.5/32`).
+     */
+    allowedSourceIpRanges?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * How client traffic reaches the gateway. Must be one of: `EDGE_PROXY_MODE_MANAGED` (traffic is proxied through CoreWeave's managed edge network: DDoS mitigation and WAF, with TLS terminated at the edge and the origin address kept out of public DNS) or `EDGE_PROXY_MODE_DIRECT` (clients connect straight to the gateway's load balancer, with no edge filtering and the load balancer address published in DNS). When unset, the platform default (currently `EDGE_PROXY_MODE_MANAGED`) applies.
+     */
+    edgeProxyMode?: pulumi.Input<string | undefined>;
+}
+
+export interface InferenceGatewayRouting {
+    /**
+     * Body-based routing configuration. Routes requests based on the request body content.
+     */
+    bodyBased?: pulumi.Input<inputs.InferenceGatewayRoutingBodyBased | undefined>;
+    /**
+     * Header-based routing configuration. Routes requests using a header value to match the model by name.
+     */
+    headerBased?: pulumi.Input<inputs.InferenceGatewayRoutingHeaderBased | undefined>;
+    /**
+     * Path-based routing configuration. Routes requests based on the URL path.
+     */
+    pathBased?: pulumi.Input<inputs.InferenceGatewayRoutingPathBased | undefined>;
+}
+
+export interface InferenceGatewayRoutingBodyBased {
+    /**
+     * The well-known API type for routing. Must be one of: `API_TYPE_OPENAI`.
+     */
+    apiType: pulumi.Input<string>;
+}
+
+export interface InferenceGatewayRoutingHeaderBased {
+    /**
+     * The name of the header to use for routing.
+     */
+    headerName: pulumi.Input<string>;
+}
+
+export interface InferenceGatewayRoutingPathBased {
+}
+
+export interface InferenceHotLoadCondition {
+    /**
+     * Last condition update in RFC3339.
+     */
+    lastUpdateTime?: pulumi.Input<string | undefined>;
+    /**
+     * Condition details.
+     */
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * Machine-readable condition reason.
+     */
+    reason?: pulumi.Input<string | undefined>;
+    /**
+     * Condition status.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Condition type.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface InferenceHotLoadIncrementalSnapshotMetadata {
+    /**
+     * Snapshot integrity checksum: CHECKSUM*FORMAT*ADLER32.
+     */
+    checksumFormat: pulumi.Input<string>;
+    /**
+     * Incremental snapshot compression: COMPRESSION*FORMAT*ZSTD.
+     */
+    compressionFormat: pulumi.Input<string>;
+    /**
+     * Identity of the predecessor snapshot.
+     */
+    previousSnapshotIdentity: pulumi.Input<string>;
+}
+
+export interface InferenceHotLoadSnapshotChain {
+    /**
+     * Checksum format.
+     */
+    checksumFormat?: pulumi.Input<string | undefined>;
+    /**
+     * Compression format.
+     */
+    compressionFormat?: pulumi.Input<string | undefined>;
+    /**
+     * Operation that introduced this snapshot.
+     */
+    hotLoadId?: pulumi.Input<string | undefined>;
+    /**
+     * Snapshot identity.
+     */
+    identity?: pulumi.Input<string | undefined>;
+    /**
+     * Snapshot type.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
 export interface NetworkingVpcDhcp {
     /**
      * Settings affecting DNS for DHCP within the VPC
@@ -137,6 +817,10 @@ export interface NetworkingVpcDhcp {
 }
 
 export interface NetworkingVpcDhcpDns {
+    /**
+     * The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+     */
+    searchDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The DNS servers to be used by DHCP clients within the VPC.
      */
@@ -189,7 +873,51 @@ export interface NetworkingVpcIngress {
 
 export interface NetworkingVpcVpcPrefix {
     name: pulumi.Input<string>;
+    /**
+     * The intended use of the prefix. Must be one of: `PRIVATE_ACCESS`, `POD`, `SERVICE`, `LOAD_BALANCER`. Omit this attribute instead of setting `UNSPECIFIED`. When omitted on creation, the prefix has no type; when omitted on update, its existing type is preserved, including an untyped value, so unrelated changes do not invalidate references filtered by type. Prefix type changes are submitted as in-place updates and validated by the VPC API. Unsupported changes return an error during apply; they do not automatically replace the VPC. To change an immutable type, remove the prefix and apply, then re-add it with the new type and apply again. First remove any dependencies that prevent deleting the prefix; this can disrupt workloads using it.
+     */
+    type?: pulumi.Input<string | undefined>;
     value: pulumi.Input<string>;
+}
+
+export interface ObjectStorageBucketInventoryDestination {
+    /**
+     * Required. Destination bucket for the report (may equal the source bucket).
+     */
+    bucket: pulumi.Input<inputs.ObjectStorageBucketInventoryDestinationBucket>;
+}
+
+export interface ObjectStorageBucketInventoryDestinationBucket {
+    /**
+     * Account ID of the destination bucket owner.
+     */
+    accountId?: pulumi.Input<string | undefined>;
+    /**
+     * ARN of the destination bucket.
+     */
+    bucketArn: pulumi.Input<string>;
+    /**
+     * Output format: `CSV`, `TSV`, `JSON`, `ORC`, or `Parquet`.
+     */
+    format: pulumi.Input<string>;
+    /**
+     * Prefix prepended to the report output path.
+     */
+    prefix?: pulumi.Input<string | undefined>;
+}
+
+export interface ObjectStorageBucketInventoryFilter {
+    /**
+     * Source-object prefix to filter on.
+     */
+    prefix?: pulumi.Input<string | undefined>;
+}
+
+export interface ObjectStorageBucketInventorySchedule {
+    /**
+     * How frequently the report is generated: `Daily` or `Weekly`.
+     */
+    frequency: pulumi.Input<string>;
 }
 
 export interface ObjectStorageBucketLifecycleConfigurationRule {
@@ -203,7 +931,9 @@ export interface ObjectStorageBucketLifecycleConfigurationRule {
     noncurrentVersionExpiration?: pulumi.Input<inputs.ObjectStorageBucketLifecycleConfigurationRuleNoncurrentVersionExpiration | undefined>;
     noncurrentVersionTransitions?: pulumi.Input<pulumi.Input<inputs.ObjectStorageBucketLifecycleConfigurationRuleNoncurrentVersionTransition>[] | undefined>;
     /**
-     * Object key prefix to which the rule applies
+     * Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
+     *
+     * @deprecated Use filter.prefix instead. CoreWeave AI Object Storage now rejects PutBucketLifecycleConfiguration requests that include this deprecated S3 field, so the provider no longer sends it on the wire. Any value set here is retained in state for backwards compatibility (the rule's id is used to match a rule to its preserved value across refreshes; rules without an id rely on positional alignment) but is otherwise ignored.
      */
     prefix?: pulumi.Input<string | undefined>;
     /**
@@ -347,11 +1077,869 @@ export interface ObjectStorageOrganizationAccessPolicyStatement {
      */
     name: pulumi.Input<string>;
     /**
-     * Defines which users, roles, or groups the policy applies to. Only short-form identifiers are supported. If you use a full ARN, the policy will fail with an error. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/concepts/policies/organization-policies#resources) for guidelines on defining principals.
+     * Defines which users, roles, or groups the policy applies to. Only short-form identifiers are supported. If you use a full ARN, the policy will fail with an error. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/auth-access/organization-policies/about) for guidelines on defining principals.
      */
     principals: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * Defines which resources the policy applies to. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/concepts/policies/organization-policies#resources) for guidelines on defining resources.
+     * Defines which resources the policy applies to. See the [AI Object Storage documentation](https://docs.coreweave.com/products/storage/object-storage/auth-access/organization-policies/about) for guidelines on defining resources.
      */
     resources: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface ObservabilityTelemetryRelayEndpointHttpsCredentials {
+    /**
+     * Custom HTTP headers for authentication.
+     */
+    authHeaders?: pulumi.Input<inputs.ObservabilityTelemetryRelayEndpointHttpsCredentialsAuthHeaders | undefined>;
+    /**
+     * HTTP Basic authentication credentials.
+     */
+    basicAuth?: pulumi.Input<inputs.ObservabilityTelemetryRelayEndpointHttpsCredentialsBasicAuth | undefined>;
+}
+
+export interface ObservabilityTelemetryRelayEndpointHttpsCredentialsAuthHeaders {
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Map of HTTP header names to values for authentication. 1 to 20 entries. Names must be unique ignoring case, since HTTP field names are case-insensitive and the endpoint would receive the header twice. `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Connection` and `Transfer-Encoding` are set by the forwarder and cannot be overridden. Neither names nor values may contain a comma or `${`, and values cannot begin or end with whitespace.
+     */
+    headers: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+}
+
+export interface ObservabilityTelemetryRelayEndpointHttpsCredentialsBasicAuth {
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for HTTP Basic authentication.
+     */
+    password: pulumi.Input<string>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Username for HTTP Basic authentication.
+     */
+    username: pulumi.Input<string>;
+}
+
+export interface ObservabilityTelemetryRelayEndpointHttpsTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface ObservabilityTelemetryRelayEndpointHttpsTls {
+    /**
+     * Base64 encoded CA certificate data.
+     */
+    certificateAuthorityData: pulumi.Input<string>;
+}
+
+export interface ObservabilityTelemetryRelayEndpointS3Credentials {
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * AWS Access Key ID for S3 authentication.
+     */
+    accessKeyId: pulumi.Input<string>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * AWS Secret Access Key for S3 authentication.
+     */
+    secretAccessKey: pulumi.Input<string>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * AWS Session Token for temporary S3 credentials (optional).
+     */
+    sessionToken?: pulumi.Input<string | undefined>;
+}
+
+export interface ObservabilityTelemetryRelayEndpointS3Timeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface ObservabilityTelemetryRelayPipelineTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicy {
+    /**
+     * Runtime defaults and attachments as a JSON object, for example `jsonencode({ ... })`. Typed constraints belong in constraints. Values are stored in Terraform state.
+     */
+    base?: pulumi.Input<string | undefined>;
+    /**
+     * Typed constraints applied to the resolved sandbox specification. Omitted groups impose no constraint of that kind; individual security allowlists remain fail-closed.
+     */
+    constraints?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraints | undefined>;
+    /**
+     * Request-time controls in addition to authentication and tenant authorization.
+     */
+    controlPlaneAccess?: pulumi.Input<inputs.SandboxManagedRunnerPolicyControlPlaneAccess | undefined>;
+    /**
+     * Human-readable policy name.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraints {
+    /**
+     * Image restrictions.
+     */
+    image?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsImage | undefined>;
+    /**
+     * Node instance-type restrictions.
+     */
+    instance?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsInstance | undefined>;
+    /**
+     * Lifetime defaults.
+     */
+    lifecycle?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsLifecycle | undefined>;
+    /**
+     * Annotation restrictions.
+     */
+    metadata?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsMetadata | undefined>;
+    /**
+     * Network envelopes and defaults. Empty allowed envelopes impose no restriction.
+     */
+    network?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetwork | undefined>;
+    /**
+     * Per-container bounds, defaults, and whole-sandbox ceilings.
+     */
+    resources?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsResources | undefined>;
+    /**
+     * Container privilege and runtime-class constraints.
+     */
+    security?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsSecurity | undefined>;
+    /**
+     * Sandbox volume restrictions.
+     */
+    volumes?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsVolumes | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsImage {
+    /**
+     * Allowed image references. Empty permits any image within the registry restrictions.
+     */
+    allowedImages?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Allowed registry prefixes. Empty permits any registry.
+     */
+    allowedRegistries?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsInstance {
+    /**
+     * Allowed instance types. Empty permits any offered by the runner.
+     */
+    allowedInstanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsLifecycle {
+    /**
+     * Default sandbox lifetime in seconds; zero leaves the platform default. Maximum 30 days.
+     */
+    defaultLifetimeSeconds?: pulumi.Input<number | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsMetadata {
+    /**
+     * Rejected annotation key prefixes.
+     */
+    deniedAnnotationPrefixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Maximum annotations; zero means no limit.
+     */
+    maxAnnotationCount?: pulumi.Input<number | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetwork {
+    /**
+     * Allowed egress envelope. HTTPS hostname wildcard `*` is permitted here. Select exactly one peer kind per rule.
+     */
+    allowedEgresses?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress>[] | undefined>;
+    /**
+     * Allowed ingress sources for custom-visibility ports. Select exactly one peer kind per rule.
+     */
+    allowedIngresses?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngress>[] | undefined>;
+    /**
+     * Egress applied when the sandbox specifies none. HTTPS hostname destinations are not permitted here. Select exactly one peer kind per rule.
+     */
+    defaultEgresses?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress>[] | undefined>;
+    /**
+     * Ingress applied when the sandbox specifies none. Select exactly one peer kind per rule.
+     */
+    defaultIngresses?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngress>[] | undefined>;
+    /**
+     * Deprecated alias for deny*https*hostname_rules. Does not disable DNS resolution.
+     *
+     * @deprecated Use denyHttpsHostnameRules instead; dnsEgress separately controls DNS traffic.
+     */
+    denyDns?: pulumi.Input<boolean | undefined>;
+    /**
+     * Forbid hostname-based HTTPS egress grants. Does not disable DNS resolution.
+     */
+    denyHttpsHostnameRules?: pulumi.Input<boolean | undefined>;
+    /**
+     * Outbound DNS traffic ceiling on UDP/TCP port 53. Unspecified permits DNS; DENY requires sandboxes to block it. Independent of hostname-based HTTPS grants. Values: `DNS_EGRESS_MODE_ALLOW`, `DNS_EGRESS_MODE_DENY`.
+     */
+    dnsEgress?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgress {
+    /**
+     * Set to true to select any address-shaped peer.
+     */
+    any?: pulumi.Input<boolean | undefined>;
+    /**
+     * CIDR range with optional carve-outs.
+     */
+    cidr?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressCidr | undefined>;
+    /**
+     * Deprecated alias for https_hostname.
+     *
+     * @deprecated Use httpsHostname instead.
+     */
+    dnsName?: pulumi.Input<string | undefined>;
+    /**
+     * Deprecated alias for https*hostname*except.
+     *
+     * @deprecated Use httpsHostnameExcept instead.
+     */
+    dnsNameExcepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Exact HTTPS hostname or a single leftmost wildcard label; `*` is allowed only in allowed_egress.
+     */
+    httpsHostname?: pulumi.Input<string | undefined>;
+    /**
+     * Hostnames excluded from an allowedEgress HTTPS envelope.
+     */
+    httpsHostnameExcepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+     */
+    ports?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort>[] | undefined>;
+    /**
+     * Explicit entitlement to reach cluster workloads by label.
+     */
+    selector?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector | undefined>;
+    /**
+     * Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+     */
+    tenant?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressCidr {
+    /**
+     * IPv4 or IPv6 CIDR.
+     */
+    cidr: pulumi.Input<string>;
+    /**
+     * Excluded subranges.
+     */
+    excepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressPort {
+    /**
+     * Inclusive end port; zero or omitted means a single port.
+     */
+    endPort?: pulumi.Input<number | undefined>;
+    /**
+     * Starting port.
+     */
+    port: pulumi.Input<number>;
+    /**
+     * TCP (default), UDP, or SCTP.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkAllowedEgressSelector {
+    /**
+     * Namespace labels to match. Omitted means the sandbox's own namespace.
+     */
+    namespaceLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Pod labels to match (at least one required).
+     */
+    podLabels: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngress {
+    /**
+     * Set to true to select any address-shaped peer.
+     */
+    any?: pulumi.Input<boolean | undefined>;
+    /**
+     * CIDR range with optional carve-outs.
+     */
+    cidr?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressCidr | undefined>;
+    /**
+     * Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+     */
+    ports?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort>[] | undefined>;
+    /**
+     * Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+     */
+    tenant?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressCidr {
+    /**
+     * IPv4 or IPv6 CIDR.
+     */
+    cidr: pulumi.Input<string>;
+    /**
+     * Excluded subranges.
+     */
+    excepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkAllowedIngressPort {
+    /**
+     * Inclusive end port; zero or omitted means a single port.
+     */
+    endPort?: pulumi.Input<number | undefined>;
+    /**
+     * Starting port.
+     */
+    port: pulumi.Input<number>;
+    /**
+     * TCP (default), UDP, or SCTP.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgress {
+    /**
+     * Set to true to select any address-shaped peer.
+     */
+    any?: pulumi.Input<boolean | undefined>;
+    /**
+     * CIDR range with optional carve-outs.
+     */
+    cidr?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressCidr | undefined>;
+    /**
+     * Deprecated alias for https_hostname.
+     *
+     * @deprecated Use httpsHostname instead.
+     */
+    dnsName?: pulumi.Input<string | undefined>;
+    /**
+     * Deprecated alias for https*hostname*except.
+     *
+     * @deprecated Use httpsHostnameExcept instead.
+     */
+    dnsNameExcepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Exact HTTPS hostname or a single leftmost wildcard label; `*` is allowed only in allowed_egress.
+     */
+    httpsHostname?: pulumi.Input<string | undefined>;
+    /**
+     * Hostnames excluded from an allowedEgress HTTPS envelope.
+     */
+    httpsHostnameExcepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+     */
+    ports?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort>[] | undefined>;
+    /**
+     * Explicit entitlement to reach cluster workloads by label.
+     */
+    selector?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector | undefined>;
+    /**
+     * Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+     */
+    tenant?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressCidr {
+    /**
+     * IPv4 or IPv6 CIDR.
+     */
+    cidr: pulumi.Input<string>;
+    /**
+     * Excluded subranges.
+     */
+    excepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressPort {
+    /**
+     * Inclusive end port; zero or omitted means a single port.
+     */
+    endPort?: pulumi.Input<number | undefined>;
+    /**
+     * Starting port.
+     */
+    port: pulumi.Input<number>;
+    /**
+     * TCP (default), UDP, or SCTP.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkDefaultEgressSelector {
+    /**
+     * Namespace labels to match. Omitted means the sandbox's own namespace.
+     */
+    namespaceLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Pod labels to match (at least one required).
+     */
+    podLabels: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngress {
+    /**
+     * Set to true to select any address-shaped peer.
+     */
+    any?: pulumi.Input<boolean | undefined>;
+    /**
+     * CIDR range with optional carve-outs.
+     */
+    cidr?: pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressCidr | undefined>;
+    /**
+     * Allowed ports. Empty means all ports, except HTTPS hostname destinations which use HTTPS (TCP 443).
+     */
+    ports?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort>[] | undefined>;
+    /**
+     * Relational tenant selection. Values: `TENANT_SCOPE_SAME_USER`, `TENANT_SCOPE_SAME_ORG`, `TENANT_SCOPE_SANDBOX_NETWORK`.
+     */
+    tenant?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressCidr {
+    /**
+     * IPv4 or IPv6 CIDR.
+     */
+    cidr: pulumi.Input<string>;
+    /**
+     * Excluded subranges.
+     */
+    excepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsNetworkDefaultIngressPort {
+    /**
+     * Inclusive end port; zero or omitted means a single port.
+     */
+    endPort?: pulumi.Input<number | undefined>;
+    /**
+     * Starting port.
+     */
+    port: pulumi.Input<number>;
+    /**
+     * TCP (default), UDP, or SCTP.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsResources {
+    /**
+     * Sum-of-requests CPU ceiling across the sandbox.
+     */
+    cpuCeiling?: pulumi.Input<string | undefined>;
+    /**
+     * Default CPU per container. When a container declares neither requests nor limits, a positive default also sets its CPU limit.
+     */
+    defaultCpu?: pulumi.Input<string | undefined>;
+    /**
+     * Default memory per container. When a container declares neither requests nor limits, a positive default also sets its memory limit.
+     */
+    defaultMemory?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum CPU per container, as a Kubernetes quantity.
+     */
+    maxCpu?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum GPUs per container. Omitted means no cap; explicit zero forbids GPUs.
+     */
+    maxGpuCount?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum memory per container.
+     */
+    maxMemory?: pulumi.Input<string | undefined>;
+    /**
+     * Sum-of-requests memory ceiling across the sandbox.
+     */
+    memoryCeiling?: pulumi.Input<string | undefined>;
+    /**
+     * Minimum CPU per container.
+     */
+    minCpu?: pulumi.Input<string | undefined>;
+    /**
+     * Minimum memory per container.
+     */
+    minMemory?: pulumi.Input<string | undefined>;
+    /**
+     * Require every container to have requests and limits after defaults are applied.
+     */
+    requireLimits?: pulumi.Input<boolean | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsSecurity {
+    /**
+     * Permit privileged containers.
+     */
+    allowPrivileged?: pulumi.Input<boolean | undefined>;
+    /**
+     * Linux capabilities containers may add. Empty permits none beyond defaults.
+     */
+    allowedCapabilities?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Runtime classes callers may explicitly select. Empty forbids caller-selected runtime classes. Cannot be combined with runtime*class*mappings.
+     */
+    allowedRuntimeClasses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Permitted seccomp profiles, such as RuntimeDefault or Unconfined.
+     */
+    allowedSeccompProfiles?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Default CPU runtime class. Must fit a nonempty runtime-class allowlist. Cannot be combined with runtime*class*mappings.
+     */
+    defaultCpuRuntimeClass?: pulumi.Input<string | undefined>;
+    /**
+     * Default GPU runtime class. Must fit a nonempty runtime-class allowlist. Cannot be combined with runtime*class*mappings.
+     */
+    defaultGpuRuntimeClass?: pulumi.Input<string | undefined>;
+    /**
+     * Bindings from portable runtime classes to concrete runtimes. A non-empty set switches the runner to mappings: a mapped class is available both for caller selection and as the automatic CPU or GPU default, an unmapped class is unavailable, and callers cannot pin a concrete runtime class. Omitting a default class disables automatic selection for that resource family. Each class appears at most once. Cannot be combined with allowed*runtime*classes, default*cpu*runtime*class, or default*gpu*runtime*class.
+     */
+    runtimeClassMappings?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsSecurityRuntimeClassMapping {
+    /**
+     * Kubernetes RuntimeClass name. Set exactly one of kubernetes*runtime*class*name or node*default.
+     */
+    kubernetesRuntimeClassName?: pulumi.Input<string | undefined>;
+    /**
+     * Set to true to use the node's default container runtime. Permitted only for `RUNTIME_CLASS_CPU_DEFAULT` and `RUNTIME_CLASS_GPU_DEFAULT`, and only serves CKS-mode placement outside the shared serverless pool.
+     */
+    nodeDefault?: pulumi.Input<boolean | undefined>;
+    /**
+     * Portable runtime class provided by the target. Values: `RUNTIME_CLASS_CPU_DEFAULT`, `RUNTIME_CLASS_CPU_NESTED_VIRT`, `RUNTIME_CLASS_CPU_SNAPSHOT_RESTORE`, `RUNTIME_CLASS_GPU_DEFAULT`.
+     */
+    runtimeClass: pulumi.Input<string>;
+}
+
+export interface SandboxManagedRunnerPolicyConstraintsVolumes {
+    /**
+     * Allowed storage media. Empty permits any.
+     */
+    allowedMedia?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Maximum size per volume, for example 100Gi.
+     */
+    maxSize?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyControlPlaneAccess {
+    /**
+     * Public source IP restriction. A present empty object denies every public source; an absent object imposes no source IP restriction.
+     */
+    sourceIpAllowlist?: pulumi.Input<inputs.SandboxManagedRunnerPolicyControlPlaneAccessSourceIpAllowlist | undefined>;
+}
+
+export interface SandboxManagedRunnerPolicyControlPlaneAccessSourceIpAllowlist {
+    /**
+     * Canonical, nonredundant IPv4/IPv6 prefixes (at most 256). Do not include a prefix already covered by another entry. An empty set denies every public source. Omitting the enclosing source*ip*allowlist leaves access unrestricted.
+     */
+    cidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerSpec {
+    /**
+     * Direct sandbox data endpoint. Select exactly one of disabled, cluster*ip, load*balancer, or custom. Certificates are managed by the platform.
+     */
+    dataPlane?: pulumi.Input<inputs.SandboxManagedRunnerSpecDataPlane | undefined>;
+    /**
+     * Require sandboxes to declare both memory and CPU limits.
+     */
+    enforceResourceLimits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Workload container image pull behavior.
+     */
+    imagePull?: pulumi.Input<inputs.SandboxManagedRunnerSpecImagePull | undefined>;
+    /**
+     * Update scheduling in UTC. Exclusions take precedence over windows.
+     */
+    maintenancePolicy?: pulumi.Input<inputs.SandboxManagedRunnerSpecMaintenancePolicy | undefined>;
+    /**
+     * Customer-settable runner deployment overrides.
+     */
+    overrides?: pulumi.Input<inputs.SandboxManagedRunnerSpecOverrides | undefined>;
+    /**
+     * Automatic update channel. Defaults to stable. Values: `RELEASE_CHANNEL_STABLE`, `RELEASE_CHANNEL_RAPID`.
+     */
+    releaseChannel?: pulumi.Input<string | undefined>;
+    /**
+     * Per-sandbox tenant usage collection. Overrides corresponding deployment environment entries.
+     */
+    tenantMetrics?: pulumi.Input<inputs.SandboxManagedRunnerSpecTenantMetrics | undefined>;
+    /**
+     * Registered volume support. These settings take precedence over corresponding deployment environment entries.
+     */
+    volumes?: pulumi.Input<inputs.SandboxManagedRunnerSpecVolumes | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecDataPlane {
+    /**
+     * Expose through a ClusterIP service.
+     */
+    clusterIp?: pulumi.Input<inputs.SandboxManagedRunnerSpecDataPlaneClusterIp | undefined>;
+    /**
+     * Advertise a customer-managed network path.
+     */
+    custom?: pulumi.Input<inputs.SandboxManagedRunnerSpecDataPlaneCustom | undefined>;
+    /**
+     * Set to true to explicitly disable the direct endpoint.
+     */
+    disabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Expose through an L4 load balancer forwarding mutual TLS to the runner.
+     */
+    loadBalancer?: pulumi.Input<inputs.SandboxManagedRunnerSpecDataPlaneLoadBalancer | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecDataPlaneClusterIp {
+    /**
+     * Service annotations.
+     */
+    annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecDataPlaneCustom {
+    /**
+     * Stable absolute URI returned to direct clients.
+     */
+    advertisedUri: pulumi.Input<string>;
+    /**
+     * Annotations on the backing ClusterIP service.
+     */
+    serviceAnnotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecDataPlaneLoadBalancer {
+    /**
+     * Service annotations.
+     */
+    annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * External traffic policy. Values: `RUNNER_DATA_PLANE_EXTERNAL_TRAFFIC_POLICY_CLUSTER`, `RUNNER_DATA_PLANE_EXTERNAL_TRAFFIC_POLICY_LOCAL`.
+     */
+    externalTrafficPolicy?: pulumi.Input<string | undefined>;
+    /**
+     * Endpoint DNS name included in the server certificate. The platform may assign one when empty.
+     */
+    hostname?: pulumi.Input<string | undefined>;
+    /**
+     * Kubernetes load balancer class.
+     */
+    loadBalancerClass?: pulumi.Input<string | undefined>;
+    /**
+     * Load balancer scope. Values: `RUNNER_DATA_PLANE_SERVICE_SCOPE_PUBLIC`, `RUNNER_DATA_PLANE_SERVICE_SCOPE_PRIVATE`.
+     */
+    scope?: pulumi.Input<string | undefined>;
+    /**
+     * Allowed client source CIDRs.
+     */
+    sourceRanges?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecImagePull {
+    /**
+     * Image pull policy. The platform default is IF*NOT*PRESENT. ALWAYS reauthorizes pull credentials on every start. Values: `SANDBOX_IMAGE_PULL_POLICY_IF_NOT_PRESENT`, `SANDBOX_IMAGE_PULL_POLICY_ALWAYS`.
+     */
+    policy?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecMaintenancePolicy {
+    /**
+     * One-time periods during which updates cannot start.
+     */
+    exclusions?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerSpecMaintenancePolicyExclusion>[] | undefined>;
+    /**
+     * Recurring update windows. An empty list permits updates at any time outside exclusions.
+     */
+    windows?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerSpecMaintenancePolicyWindow>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecMaintenancePolicyExclusion {
+    /**
+     * Exclusive RFC 3339 end timestamp, after start_time.
+     */
+    endTime: pulumi.Input<string>;
+    /**
+     * Reason for the exclusion.
+     */
+    reason?: pulumi.Input<string | undefined>;
+    /**
+     * Inclusive RFC 3339 start timestamp.
+     */
+    startTime: pulumi.Input<string>;
+}
+
+export interface SandboxManagedRunnerSpecMaintenancePolicyWindow {
+    /**
+     * Five-field cron expression in UTC, for example `0 2 * * SAT`.
+     */
+    cron: pulumi.Input<string>;
+    /**
+     * Window duration in seconds (60-604800).
+     */
+    durationSeconds: pulumi.Input<number>;
+}
+
+export interface SandboxManagedRunnerSpecOverrides {
+    /**
+     * Kubernetes Affinity JSON object for runner Pods, for example `jsonencode({ nodeAffinity = { ... } })`. Supports node affinity, Pod affinity, and Pod anti-affinity with Kubernetes camelCase keys. Replaced as a whole. Use `jsonencode({})` to clear inherited affinity; omit to restore platform defaults. Does not affect sandbox Pod placement or node budgets.
+     */
+    affinity?: pulumi.Input<string | undefined>;
+    /**
+     * Annotations on runner pods.
+     */
+    annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Ordered runner command-line arguments.
+     */
+    args?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Runtime class for CPU sandboxes.
+     */
+    cpuRuntimeClass?: pulumi.Input<string | undefined>;
+    /**
+     * Runner environment overrides. Values are stored in Terraform state; use a protected state backend.
+     */
+    env?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Runtime class for GPU sandboxes.
+     */
+    gpuRuntimeClass?: pulumi.Input<string | undefined>;
+    /**
+     * Labels on runner pods.
+     */
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Node label selectors for the runner deployment.
+     */
+    nodeSelector?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * CPU and memory requests and limits for runner pods, as Kubernetes quantities.
+     */
+    resources?: pulumi.Input<inputs.SandboxManagedRunnerSpecOverridesResources | undefined>;
+    /**
+     * Runner replica and autoscaling configuration.
+     */
+    scaling?: pulumi.Input<inputs.SandboxManagedRunnerSpecOverridesScaling | undefined>;
+    /**
+     * Kubernetes tolerations for runner pods.
+     */
+    tolerations?: pulumi.Input<pulumi.Input<inputs.SandboxManagedRunnerSpecOverridesToleration>[] | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecOverridesResources {
+    /**
+     * CPU limit.
+     */
+    cpuLimit?: pulumi.Input<string | undefined>;
+    /**
+     * CPU request.
+     */
+    cpuRequest?: pulumi.Input<string | undefined>;
+    /**
+     * Memory limit.
+     */
+    memoryLimit?: pulumi.Input<string | undefined>;
+    /**
+     * Memory request.
+     */
+    memoryRequest?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecOverridesScaling {
+    /**
+     * Enable runner autoscaling.
+     */
+    autoscalingEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Maximum replicas.
+     */
+    maxReplicas?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum replicas.
+     */
+    minReplicas?: pulumi.Input<number | undefined>;
+    /**
+     * Desired replicas when autoscaling is disabled.
+     */
+    replicas?: pulumi.Input<number | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecOverridesToleration {
+    /**
+     * Taint effect. Empty matches all effects.
+     */
+    effect?: pulumi.Input<string | undefined>;
+    /**
+     * Taint key.
+     */
+    key?: pulumi.Input<string | undefined>;
+    /**
+     * Toleration operator (`Equal` or `Exists`).
+     */
+    operator?: pulumi.Input<string | undefined>;
+    /**
+     * Taint value.
+     */
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecTenantMetrics {
+    /**
+     * Enable the tenant metrics collector.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Release-pinned collector image. Empty retains the deployment environment's image.
+     */
+    image?: pulumi.Input<string | undefined>;
+}
+
+export interface SandboxManagedRunnerSpecVolumes {
+    /**
+     * Allowed CSI drivers. Empty uses the platform default (`csi.vastdata.com`).
+     */
+    csiDriverAllowlists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Enable registered volume mounts; the runner's PVC/PV permission preflight must also pass.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
 }

@@ -8,17 +8,6 @@ import * as utilities from "./utilities";
 
 /**
  * Query information about an existing CoreWeave Kubernetes Service (CKS) cluster by ID. See the [CKS API reference](https://docs.coreweave.com/products/cks/reference/cks-api).
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as coreweave from "@pulumi/coreweave";
- *
- * const _default = coreweave.getCksCluster({
- *     id: "1063bce6-6e5b-4b0a-b73a-7e6106b2a77c",
- * });
- * ```
  */
 export function getCksCluster(args: GetCksClusterArgs, opts?: pulumi.InvokeOptions): Promise<GetCksClusterResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -74,6 +63,18 @@ export interface GetCksClusterResult {
      */
     readonly internalLbCidrNamesV6s: string[];
     /**
+     * Access configuration for the cluster's Kubernetes API server, independent of `public`. Contact CoreWeave support to enable this feature for your organization. `null` when no access configuration is set.
+     */
+    readonly kubeApiAccess: outputs.GetCksClusterKubeApiAccess;
+    /**
+     * Observed state of Kubernetes API access. Values may lag a recent configuration change until the API observes it.
+     */
+    readonly kubeApiAccessStatus: outputs.GetCksClusterKubeApiAccessStatus;
+    /**
+     * Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object.
+     */
+    readonly kubelet: string;
+    /**
      * The name of the cluster.
      */
     readonly name: string;
@@ -94,7 +95,11 @@ export interface GetCksClusterResult {
      */
     readonly podCidrNameV6: string;
     /**
-     * Whether the cluster is public.
+     * Private control plane access configuration. Null when private access is not configured.
+     */
+    readonly privateAccess: outputs.GetCksClusterPrivateAccess;
+    /**
+     * Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
      */
     readonly public: boolean;
     /**
@@ -110,13 +115,17 @@ export interface GetCksClusterResult {
      */
     readonly serviceCidrNameV6: string;
     /**
-     * The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+     * The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
      */
     readonly sharedStorageClusterId: string;
     /**
      * The status of the cluster.
      */
     readonly status: string;
+    /**
+     * Tailscale configuration for the cluster. Enables cluster access over a Tailscale VPN.
+     */
+    readonly tailscale: outputs.GetCksClusterTailscale;
     /**
      * The version of the cluster.
      */
@@ -132,17 +141,6 @@ export interface GetCksClusterResult {
 }
 /**
  * Query information about an existing CoreWeave Kubernetes Service (CKS) cluster by ID. See the [CKS API reference](https://docs.coreweave.com/products/cks/reference/cks-api).
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as coreweave from "@pulumi/coreweave";
- *
- * const _default = coreweave.getCksCluster({
- *     id: "1063bce6-6e5b-4b0a-b73a-7e6106b2a77c",
- * });
- * ```
  */
 export function getCksClusterOutput(args: GetCksClusterOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCksClusterResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

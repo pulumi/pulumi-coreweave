@@ -17,6 +17,21 @@ public final class NetworkingVpcDhcpDnsArgs extends com.pulumi.resources.Resourc
     public static final NetworkingVpcDhcpDnsArgs Empty = new NetworkingVpcDhcpDnsArgs();
 
     /**
+     * The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+     * 
+     */
+    @Import(name="searchDomains")
+    private @Nullable Output<List<String>> searchDomains;
+
+    /**
+     * @return The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+     * 
+     */
+    public Optional<Output<List<String>>> searchDomains() {
+        return Optional.ofNullable(this.searchDomains);
+    }
+
+    /**
      * The DNS servers to be used by DHCP clients within the VPC.
      * 
      */
@@ -34,6 +49,7 @@ public final class NetworkingVpcDhcpDnsArgs extends com.pulumi.resources.Resourc
     private NetworkingVpcDhcpDnsArgs() {}
 
     private NetworkingVpcDhcpDnsArgs(NetworkingVpcDhcpDnsArgs $) {
+        this.searchDomains = $.searchDomains;
         this.servers = $.servers;
     }
 
@@ -53,6 +69,37 @@ public final class NetworkingVpcDhcpDnsArgs extends com.pulumi.resources.Resourc
 
         public Builder(NetworkingVpcDhcpDnsArgs defaults) {
             $ = new NetworkingVpcDhcpDnsArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param searchDomains The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchDomains(@Nullable Output<List<String>> searchDomains) {
+            $.searchDomains = searchDomains;
+            return this;
+        }
+
+        /**
+         * @param searchDomains The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchDomains(List<String> searchDomains) {
+            return searchDomains(Output.of(searchDomains));
+        }
+
+        /**
+         * @param searchDomains The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchDomains(String... searchDomains) {
+            return searchDomains(List.of(searchDomains));
         }
 
         /**

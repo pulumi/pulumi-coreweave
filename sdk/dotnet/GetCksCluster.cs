@@ -13,72 +13,18 @@ namespace Pulumi.CoreWeave
     {
         /// <summary>
         /// Query information about an existing CoreWeave Kubernetes Service (CKS) cluster by ID. See the [CKS API reference](https://docs.coreweave.com/products/cks/reference/cks-api).
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using CoreWeave = Pulumi.CoreWeave;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = CoreWeave.GetCksCluster.Invoke(new()
-        ///     {
-        ///         Id = "1063bce6-6e5b-4b0a-b73a-7e6106b2a77c",
-        ///     });
-        /// 
-        /// });
-        /// ```
         /// </summary>
         public static Task<GetCksClusterResult> InvokeAsync(GetCksClusterArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetCksClusterResult>("coreweave:index/getCksCluster:getCksCluster", args ?? new GetCksClusterArgs(), options.WithDefaults());
 
         /// <summary>
         /// Query information about an existing CoreWeave Kubernetes Service (CKS) cluster by ID. See the [CKS API reference](https://docs.coreweave.com/products/cks/reference/cks-api).
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using CoreWeave = Pulumi.CoreWeave;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = CoreWeave.GetCksCluster.Invoke(new()
-        ///     {
-        ///         Id = "1063bce6-6e5b-4b0a-b73a-7e6106b2a77c",
-        ///     });
-        /// 
-        /// });
-        /// ```
         /// </summary>
         public static Output<GetCksClusterResult> Invoke(GetCksClusterInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetCksClusterResult>("coreweave:index/getCksCluster:getCksCluster", args ?? new GetCksClusterInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Query information about an existing CoreWeave Kubernetes Service (CKS) cluster by ID. See the [CKS API reference](https://docs.coreweave.com/products/cks/reference/cks-api).
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using CoreWeave = Pulumi.CoreWeave;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var @default = CoreWeave.GetCksCluster.Invoke(new()
-        ///     {
-        ///         Id = "1063bce6-6e5b-4b0a-b73a-7e6106b2a77c",
-        ///     });
-        /// 
-        /// });
-        /// ```
         /// </summary>
         public static Output<GetCksClusterResult> Invoke(GetCksClusterInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetCksClusterResult>("coreweave:index/getCksCluster:getCksCluster", args ?? new GetCksClusterInvokeArgs(), options.WithDefaults());
@@ -150,6 +96,18 @@ namespace Pulumi.CoreWeave
         /// </summary>
         public readonly ImmutableArray<string> InternalLbCidrNamesV6s;
         /// <summary>
+        /// Access configuration for the cluster's Kubernetes API server, independent of `Public`. Contact CoreWeave support to enable this feature for your organization. `Null` when no access configuration is set.
+        /// </summary>
+        public readonly Outputs.GetCksClusterKubeApiAccessResult KubeApiAccess;
+        /// <summary>
+        /// Observed state of Kubernetes API access. Values may lag a recent configuration change until the API observes it.
+        /// </summary>
+        public readonly Outputs.GetCksClusterKubeApiAccessStatusResult KubeApiAccessStatus;
+        /// <summary>
+        /// Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object.
+        /// </summary>
+        public readonly string Kubelet;
+        /// <summary>
         /// The name of the cluster.
         /// </summary>
         public readonly string Name;
@@ -170,7 +128,11 @@ namespace Pulumi.CoreWeave
         /// </summary>
         public readonly string PodCidrNameV6;
         /// <summary>
-        /// Whether the cluster is public.
+        /// Private control plane access configuration. Null when private access is not configured.
+        /// </summary>
+        public readonly Outputs.GetCksClusterPrivateAccessResult PrivateAccess;
+        /// <summary>
+        /// Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `KubeApiAccess`.
         /// </summary>
         public readonly bool Public;
         /// <summary>
@@ -186,13 +148,17 @@ namespace Pulumi.CoreWeave
         /// </summary>
         public readonly string ServiceCidrNameV6;
         /// <summary>
-        /// The `ClusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        /// The `ClusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         /// </summary>
         public readonly string SharedStorageClusterId;
         /// <summary>
         /// The status of the cluster.
         /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// Tailscale configuration for the cluster. Enables cluster access over a Tailscale VPN.
+        /// </summary>
+        public readonly Outputs.GetCksClusterTailscaleResult Tailscale;
         /// <summary>
         /// The version of the cluster.
         /// </summary>
@@ -224,6 +190,12 @@ namespace Pulumi.CoreWeave
 
             ImmutableArray<string> internalLbCidrNamesV6s,
 
+            Outputs.GetCksClusterKubeApiAccessResult kubeApiAccess,
+
+            Outputs.GetCksClusterKubeApiAccessStatusResult kubeApiAccessStatus,
+
+            string kubelet,
+
             string name,
 
             Outputs.GetCksClusterNodePortRangeResult nodePortRange,
@@ -233,6 +205,8 @@ namespace Pulumi.CoreWeave
             string podCidrName,
 
             string podCidrNameV6,
+
+            Outputs.GetCksClusterPrivateAccessResult privateAccess,
 
             bool @public,
 
@@ -245,6 +219,8 @@ namespace Pulumi.CoreWeave
             string sharedStorageClusterId,
 
             string status,
+
+            Outputs.GetCksClusterTailscaleResult tailscale,
 
             string version,
 
@@ -260,17 +236,22 @@ namespace Pulumi.CoreWeave
             Id = id;
             InternalLbCidrNames = internalLbCidrNames;
             InternalLbCidrNamesV6s = internalLbCidrNamesV6s;
+            KubeApiAccess = kubeApiAccess;
+            KubeApiAccessStatus = kubeApiAccessStatus;
+            Kubelet = kubelet;
             Name = name;
             NodePortRange = nodePortRange;
             Oidc = oidc;
             PodCidrName = podCidrName;
             PodCidrNameV6 = podCidrNameV6;
+            PrivateAccess = privateAccess;
             Public = @public;
             ServiceAccountOidcIssuerUrl = serviceAccountOidcIssuerUrl;
             ServiceCidrName = serviceCidrName;
             ServiceCidrNameV6 = serviceCidrNameV6;
             SharedStorageClusterId = sharedStorageClusterId;
             Status = status;
+            Tailscale = tailscale;
             Version = version;
             VpcId = vpcId;
             Zone = zone;

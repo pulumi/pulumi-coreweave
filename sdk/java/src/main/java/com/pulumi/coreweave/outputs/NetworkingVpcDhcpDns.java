@@ -12,12 +12,24 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NetworkingVpcDhcpDns {
     /**
+     * @return The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+     * 
+     */
+    private @Nullable List<String> searchDomains;
+    /**
      * @return The DNS servers to be used by DHCP clients within the VPC.
      * 
      */
     private @Nullable List<String> servers;
 
     private NetworkingVpcDhcpDns() {}
+    /**
+     * @return The DNS search domains to be used by DHCP clients within the VPC, in order of resolution precedence. Each entry must be a unique, valid DNS name (RFC 1123) of at most 253 characters with no trailing dot, and at most 100 may be specified.
+     * 
+     */
+    public List<String> searchDomains() {
+        return this.searchDomains == null ? List.of() : this.searchDomains;
+    }
     /**
      * @return The DNS servers to be used by DHCP clients within the VPC.
      * 
@@ -35,13 +47,24 @@ public final class NetworkingVpcDhcpDns {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable List<String> searchDomains;
         private @Nullable List<String> servers;
         public Builder() {}
         public Builder(NetworkingVpcDhcpDns defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.searchDomains = defaults.searchDomains;
     	      this.servers = defaults.servers;
         }
 
+        @CustomType.Setter
+        public Builder searchDomains(@Nullable List<String> searchDomains) {
+
+            this.searchDomains = searchDomains;
+            return this;
+        }
+        public Builder searchDomains(String... searchDomains) {
+            return searchDomains(List.of(searchDomains));
+        }
         @CustomType.Setter
         public Builder servers(@Nullable List<String> servers) {
 
@@ -53,6 +76,7 @@ public final class NetworkingVpcDhcpDns {
         }
         public NetworkingVpcDhcpDns build() {
             final var _resultValue = new NetworkingVpcDhcpDns();
+            _resultValue.searchDomains = searchDomains;
             _resultValue.servers = servers;
             return _resultValue;
         }

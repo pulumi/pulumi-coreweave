@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
+ * Buckets are the primary organizational containers for your data in CoreWeave AI Object Storage. Bucket names must be globally-unique and not begin with `cw-` or `vip-`, which are reserved for internal use. Before creation, the provider verifies the complete list of buckets owned by the organization and fails without sending a create request if that inventory cannot be completed; an existing bucket with the requested name must be imported. Learn more about [creating buckets](https://docs.coreweave.com/products/storage/object-storage/buckets/create-bucket).
  *
  * ## Example Usage
  *
@@ -23,6 +23,8 @@ import * as utilities from "./utilities";
  * ```
  *
  * ## Import
+ *
+ * The `pulumi import` command can be used, for example:
  *
  * ```sh
  * $ pulumi import coreweave:index/objectStorageBucket:ObjectStorageBucket default {{name}}
@@ -68,7 +70,7 @@ export class ObjectStorageBucket extends pulumi.CustomResource {
     }
 
     /**
-     * The name of the bucket, must be unique
+     * The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -115,7 +117,7 @@ export class ObjectStorageBucket extends pulumi.CustomResource {
  */
 export interface ObjectStorageBucketState {
     /**
-     * The name of the bucket, must be unique
+     * The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -133,7 +135,7 @@ export interface ObjectStorageBucketState {
  */
 export interface ObjectStorageBucketArgs {
     /**
-     * The name of the bucket, must be unique
+     * The bucket name. Must be globally unique and must not begin with `cw-` or `vip-`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
