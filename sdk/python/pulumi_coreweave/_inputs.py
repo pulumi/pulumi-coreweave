@@ -1481,27 +1481,27 @@ class ObjectStorageOrganizationAccessPolicyStatementArgs:
 
 
 class GetObjectStorageBucketPolicyDocumentStatementArgsDict(TypedDict):
-    actions: NotRequired[Sequence[_builtins.str]]
+    actions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of action strings, e.g. `["s3:PutObject"]`
     """
-    condition: NotRequired[Mapping[str, Mapping[str, _builtins.str]]]
+    condition: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]]
     """
     Map of condition operators to JSON expressions
     """
-    effect: NotRequired[_builtins.str]
+    effect: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     `Allow` or `Deny`
     """
-    principal: NotRequired[Mapping[str, Sequence[_builtins.str]]]
+    principal: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]]
     """
     Map of principal types to ARNs
     """
-    resources: NotRequired[Sequence[_builtins.str]]
+    resources: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of resource ARNs, e.g. `["arn:aws:s3:::bucket/*"]`
     """
-    sid: NotRequired[_builtins.str]
+    sid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional statement identifier
     """
@@ -1509,19 +1509,19 @@ class GetObjectStorageBucketPolicyDocumentStatementArgsDict(TypedDict):
 @pulumi.input_type
 class GetObjectStorageBucketPolicyDocumentStatementArgs:
     def __init__(__self__, *,
-                 actions: Optional[Sequence[_builtins.str]] = None,
-                 condition: Optional[Mapping[str, Mapping[str, _builtins.str]]] = None,
-                 effect: Optional[_builtins.str] = None,
-                 principal: Optional[Mapping[str, Sequence[_builtins.str]]] = None,
-                 resources: Optional[Sequence[_builtins.str]] = None,
-                 sid: Optional[_builtins.str] = None):
+                 actions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 condition: pulumi.Input[Optional[Mapping[str, pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
+                 effect: pulumi.Input[Optional[_builtins.str]] = None,
+                 principal: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 sid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param Sequence[_builtins.str] actions: List of action strings, e.g. `["s3:PutObject"]`
-        :param Mapping[str, Mapping[str, _builtins.str]] condition: Map of condition operators to JSON expressions
-        :param _builtins.str effect: `Allow` or `Deny`
-        :param Mapping[str, Sequence[_builtins.str]] principal: Map of principal types to ARNs
-        :param Sequence[_builtins.str] resources: List of resource ARNs, e.g. `["arn:aws:s3:::bucket/*"]`
-        :param _builtins.str sid: An optional statement identifier
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] actions: List of action strings, e.g. `["s3:PutObject"]`
+        :param pulumi.Input[Mapping[str, pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] condition: Map of condition operators to JSON expressions
+        :param pulumi.Input[_builtins.str] effect: `Allow` or `Deny`
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] principal: Map of principal types to ARNs
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: List of resource ARNs, e.g. `["arn:aws:s3:::bucket/*"]`
+        :param pulumi.Input[_builtins.str] sid: An optional statement identifier
         """
         if actions is not None:
             pulumi.set(__self__, "actions", actions)
@@ -1538,74 +1538,74 @@ class GetObjectStorageBucketPolicyDocumentStatementArgs:
 
     @_builtins.property
     @pulumi.getter
-    def actions(self) -> Optional[Sequence[_builtins.str]]:
+    def actions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of action strings, e.g. `["s3:PutObject"]`
         """
         return pulumi.get(self, "actions")
 
     @actions.setter
-    def actions(self, value: Optional[Sequence[_builtins.str]]):
+    def actions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "actions", value)
 
     @_builtins.property
     @pulumi.getter
-    def condition(self) -> Optional[Mapping[str, Mapping[str, _builtins.str]]]:
+    def condition(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]:
         """
         Map of condition operators to JSON expressions
         """
         return pulumi.get(self, "condition")
 
     @condition.setter
-    def condition(self, value: Optional[Mapping[str, Mapping[str, _builtins.str]]]):
+    def condition(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]):
         pulumi.set(self, "condition", value)
 
     @_builtins.property
     @pulumi.getter
-    def effect(self) -> Optional[_builtins.str]:
+    def effect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `Allow` or `Deny`
         """
         return pulumi.get(self, "effect")
 
     @effect.setter
-    def effect(self, value: Optional[_builtins.str]):
+    def effect(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "effect", value)
 
     @_builtins.property
     @pulumi.getter
-    def principal(self) -> Optional[Mapping[str, Sequence[_builtins.str]]]:
+    def principal(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]:
         """
         Map of principal types to ARNs
         """
         return pulumi.get(self, "principal")
 
     @principal.setter
-    def principal(self, value: Optional[Mapping[str, Sequence[_builtins.str]]]):
+    def principal(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]):
         pulumi.set(self, "principal", value)
 
     @_builtins.property
     @pulumi.getter
-    def resources(self) -> Optional[Sequence[_builtins.str]]:
+    def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of resource ARNs, e.g. `["arn:aws:s3:::bucket/*"]`
         """
         return pulumi.get(self, "resources")
 
     @resources.setter
-    def resources(self, value: Optional[Sequence[_builtins.str]]):
+    def resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resources", value)
 
     @_builtins.property
     @pulumi.getter
-    def sid(self) -> Optional[_builtins.str]:
+    def sid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional statement identifier
         """
         return pulumi.get(self, "sid")
 
     @sid.setter
-    def sid(self, value: Optional[_builtins.str]):
+    def sid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sid", value)
 
 

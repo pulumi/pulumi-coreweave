@@ -39,7 +39,7 @@ import (
 //						Resources: []string{
 //							"arn:aws:s3:::*",
 //						},
-//						Principal: {
+//						Principal: map[string][]string{
 //							"CW": []string{
 //								"*",
 //							},
