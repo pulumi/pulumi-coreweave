@@ -10,10 +10,65 @@ export type CksCluster = import("./cksCluster").CksCluster;
 export const CksCluster: typeof import("./cksCluster").CksCluster = null as any;
 utilities.lazyLoad(exports, ["CksCluster"], () => require("./cksCluster"));
 
+export { ContainerRegistryAccessConfigurationArgs, ContainerRegistryAccessConfigurationState } from "./containerRegistryAccessConfiguration";
+export type ContainerRegistryAccessConfiguration = import("./containerRegistryAccessConfiguration").ContainerRegistryAccessConfiguration;
+export const ContainerRegistryAccessConfiguration: typeof import("./containerRegistryAccessConfiguration").ContainerRegistryAccessConfiguration = null as any;
+utilities.lazyLoad(exports, ["ContainerRegistryAccessConfiguration"], () => require("./containerRegistryAccessConfiguration"));
+
+export { ContainerRegistryLifecyclePolicyArgs, ContainerRegistryLifecyclePolicyState } from "./containerRegistryLifecyclePolicy";
+export type ContainerRegistryLifecyclePolicy = import("./containerRegistryLifecyclePolicy").ContainerRegistryLifecyclePolicy;
+export const ContainerRegistryLifecyclePolicy: typeof import("./containerRegistryLifecyclePolicy").ContainerRegistryLifecyclePolicy = null as any;
+utilities.lazyLoad(exports, ["ContainerRegistryLifecyclePolicy"], () => require("./containerRegistryLifecyclePolicy"));
+
+export { ContainerRegistryNamespaceArgs, ContainerRegistryNamespaceState } from "./containerRegistryNamespace";
+export type ContainerRegistryNamespace = import("./containerRegistryNamespace").ContainerRegistryNamespace;
+export const ContainerRegistryNamespace: typeof import("./containerRegistryNamespace").ContainerRegistryNamespace = null as any;
+utilities.lazyLoad(exports, ["ContainerRegistryNamespace"], () => require("./containerRegistryNamespace"));
+
+export { GetCallerIdentityResult } from "./getCallerIdentity";
+export const getCallerIdentity: typeof import("./getCallerIdentity").getCallerIdentity = null as any;
+export const getCallerIdentityOutput: typeof import("./getCallerIdentity").getCallerIdentityOutput = null as any;
+utilities.lazyLoad(exports, ["getCallerIdentity","getCallerIdentityOutput"], () => require("./getCallerIdentity"));
+
 export { GetCksClusterArgs, GetCksClusterResult, GetCksClusterOutputArgs } from "./getCksCluster";
 export const getCksCluster: typeof import("./getCksCluster").getCksCluster = null as any;
 export const getCksClusterOutput: typeof import("./getCksCluster").getCksClusterOutput = null as any;
 utilities.lazyLoad(exports, ["getCksCluster","getCksClusterOutput"], () => require("./getCksCluster"));
+
+export { GetContainerRegistryNamespaceArgs, GetContainerRegistryNamespaceResult, GetContainerRegistryNamespaceOutputArgs } from "./getContainerRegistryNamespace";
+export const getContainerRegistryNamespace: typeof import("./getContainerRegistryNamespace").getContainerRegistryNamespace = null as any;
+export const getContainerRegistryNamespaceOutput: typeof import("./getContainerRegistryNamespace").getContainerRegistryNamespaceOutput = null as any;
+utilities.lazyLoad(exports, ["getContainerRegistryNamespace","getContainerRegistryNamespaceOutput"], () => require("./getContainerRegistryNamespace"));
+
+export { GetContainerRegistryNamespacesArgs, GetContainerRegistryNamespacesResult, GetContainerRegistryNamespacesOutputArgs } from "./getContainerRegistryNamespaces";
+export const getContainerRegistryNamespaces: typeof import("./getContainerRegistryNamespaces").getContainerRegistryNamespaces = null as any;
+export const getContainerRegistryNamespacesOutput: typeof import("./getContainerRegistryNamespaces").getContainerRegistryNamespacesOutput = null as any;
+utilities.lazyLoad(exports, ["getContainerRegistryNamespaces","getContainerRegistryNamespacesOutput"], () => require("./getContainerRegistryNamespaces"));
+
+export { GetContainerRegistryZonesArgs, GetContainerRegistryZonesResult, GetContainerRegistryZonesOutputArgs } from "./getContainerRegistryZones";
+export const getContainerRegistryZones: typeof import("./getContainerRegistryZones").getContainerRegistryZones = null as any;
+export const getContainerRegistryZonesOutput: typeof import("./getContainerRegistryZones").getContainerRegistryZonesOutput = null as any;
+utilities.lazyLoad(exports, ["getContainerRegistryZones","getContainerRegistryZonesOutput"], () => require("./getContainerRegistryZones"));
+
+export { GetIamAccessPolicyRolesResult } from "./getIamAccessPolicyRoles";
+export const getIamAccessPolicyRoles: typeof import("./getIamAccessPolicyRoles").getIamAccessPolicyRoles = null as any;
+export const getIamAccessPolicyRolesOutput: typeof import("./getIamAccessPolicyRoles").getIamAccessPolicyRolesOutput = null as any;
+utilities.lazyLoad(exports, ["getIamAccessPolicyRoles","getIamAccessPolicyRolesOutput"], () => require("./getIamAccessPolicyRoles"));
+
+export { GetInferenceCapacityClaimParametersResult } from "./getInferenceCapacityClaimParameters";
+export const getInferenceCapacityClaimParameters: typeof import("./getInferenceCapacityClaimParameters").getInferenceCapacityClaimParameters = null as any;
+export const getInferenceCapacityClaimParametersOutput: typeof import("./getInferenceCapacityClaimParameters").getInferenceCapacityClaimParametersOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceCapacityClaimParameters","getInferenceCapacityClaimParametersOutput"], () => require("./getInferenceCapacityClaimParameters"));
+
+export { GetInferenceDeploymentParametersResult } from "./getInferenceDeploymentParameters";
+export const getInferenceDeploymentParameters: typeof import("./getInferenceDeploymentParameters").getInferenceDeploymentParameters = null as any;
+export const getInferenceDeploymentParametersOutput: typeof import("./getInferenceDeploymentParameters").getInferenceDeploymentParametersOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceDeploymentParameters","getInferenceDeploymentParametersOutput"], () => require("./getInferenceDeploymentParameters"));
+
+export { GetInferenceGatewayParametersResult } from "./getInferenceGatewayParameters";
+export const getInferenceGatewayParameters: typeof import("./getInferenceGatewayParameters").getInferenceGatewayParameters = null as any;
+export const getInferenceGatewayParametersOutput: typeof import("./getInferenceGatewayParameters").getInferenceGatewayParametersOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceGatewayParameters","getInferenceGatewayParametersOutput"], () => require("./getInferenceGatewayParameters"));
 
 export { GetNetworkingVpcArgs, GetNetworkingVpcResult, GetNetworkingVpcOutputArgs } from "./getNetworkingVpc";
 export const getNetworkingVpc: typeof import("./getNetworkingVpc").getNetworkingVpc = null as any;
@@ -25,15 +80,70 @@ export const getObjectStorageBucketPolicyDocument: typeof import("./getObjectSto
 export const getObjectStorageBucketPolicyDocumentOutput: typeof import("./getObjectStorageBucketPolicyDocument").getObjectStorageBucketPolicyDocumentOutput = null as any;
 utilities.lazyLoad(exports, ["getObjectStorageBucketPolicyDocument","getObjectStorageBucketPolicyDocumentOutput"], () => require("./getObjectStorageBucketPolicyDocument"));
 
+export { GetObservabilityTelemetryRelayStreamArgs, GetObservabilityTelemetryRelayStreamResult, GetObservabilityTelemetryRelayStreamOutputArgs } from "./getObservabilityTelemetryRelayStream";
+export const getObservabilityTelemetryRelayStream: typeof import("./getObservabilityTelemetryRelayStream").getObservabilityTelemetryRelayStream = null as any;
+export const getObservabilityTelemetryRelayStreamOutput: typeof import("./getObservabilityTelemetryRelayStream").getObservabilityTelemetryRelayStreamOutput = null as any;
+utilities.lazyLoad(exports, ["getObservabilityTelemetryRelayStream","getObservabilityTelemetryRelayStreamOutput"], () => require("./getObservabilityTelemetryRelayStream"));
+
+export { GetWorkloadFederationOidcConfigArgs, GetWorkloadFederationOidcConfigResult, GetWorkloadFederationOidcConfigOutputArgs } from "./getWorkloadFederationOidcConfig";
+export const getWorkloadFederationOidcConfig: typeof import("./getWorkloadFederationOidcConfig").getWorkloadFederationOidcConfig = null as any;
+export const getWorkloadFederationOidcConfigOutput: typeof import("./getWorkloadFederationOidcConfig").getWorkloadFederationOidcConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkloadFederationOidcConfig","getWorkloadFederationOidcConfigOutput"], () => require("./getWorkloadFederationOidcConfig"));
+
+export { IamAccessPolicyArgs, IamAccessPolicyState } from "./iamAccessPolicy";
+export type IamAccessPolicy = import("./iamAccessPolicy").IamAccessPolicy;
+export const IamAccessPolicy: typeof import("./iamAccessPolicy").IamAccessPolicy = null as any;
+utilities.lazyLoad(exports, ["IamAccessPolicy"], () => require("./iamAccessPolicy"));
+
+export { IamServiceAccountArgs, IamServiceAccountState } from "./iamServiceAccount";
+export type IamServiceAccount = import("./iamServiceAccount").IamServiceAccount;
+export const IamServiceAccount: typeof import("./iamServiceAccount").IamServiceAccount = null as any;
+utilities.lazyLoad(exports, ["IamServiceAccount"], () => require("./iamServiceAccount"));
+
+export { IamServiceAccountOidcTrustConfigArgs, IamServiceAccountOidcTrustConfigState } from "./iamServiceAccountOidcTrustConfig";
+export type IamServiceAccountOidcTrustConfig = import("./iamServiceAccountOidcTrustConfig").IamServiceAccountOidcTrustConfig;
+export const IamServiceAccountOidcTrustConfig: typeof import("./iamServiceAccountOidcTrustConfig").IamServiceAccountOidcTrustConfig = null as any;
+utilities.lazyLoad(exports, ["IamServiceAccountOidcTrustConfig"], () => require("./iamServiceAccountOidcTrustConfig"));
+
+export { InferenceCapacityClaimArgs, InferenceCapacityClaimState } from "./inferenceCapacityClaim";
+export type InferenceCapacityClaim = import("./inferenceCapacityClaim").InferenceCapacityClaim;
+export const InferenceCapacityClaim: typeof import("./inferenceCapacityClaim").InferenceCapacityClaim = null as any;
+utilities.lazyLoad(exports, ["InferenceCapacityClaim"], () => require("./inferenceCapacityClaim"));
+
+export { InferenceDeploymentArgs, InferenceDeploymentState } from "./inferenceDeployment";
+export type InferenceDeployment = import("./inferenceDeployment").InferenceDeployment;
+export const InferenceDeployment: typeof import("./inferenceDeployment").InferenceDeployment = null as any;
+utilities.lazyLoad(exports, ["InferenceDeployment"], () => require("./inferenceDeployment"));
+
+export { InferenceGatewayArgs, InferenceGatewayState } from "./inferenceGateway";
+export type InferenceGateway = import("./inferenceGateway").InferenceGateway;
+export const InferenceGateway: typeof import("./inferenceGateway").InferenceGateway = null as any;
+utilities.lazyLoad(exports, ["InferenceGateway"], () => require("./inferenceGateway"));
+
+export { InferenceHotLoadArgs, InferenceHotLoadState } from "./inferenceHotLoad";
+export type InferenceHotLoad = import("./inferenceHotLoad").InferenceHotLoad;
+export const InferenceHotLoad: typeof import("./inferenceHotLoad").InferenceHotLoad = null as any;
+utilities.lazyLoad(exports, ["InferenceHotLoad"], () => require("./inferenceHotLoad"));
+
 export { NetworkingVpcArgs, NetworkingVpcState } from "./networkingVpc";
 export type NetworkingVpc = import("./networkingVpc").NetworkingVpc;
 export const NetworkingVpc: typeof import("./networkingVpc").NetworkingVpc = null as any;
 utilities.lazyLoad(exports, ["NetworkingVpc"], () => require("./networkingVpc"));
 
+export { ObjectStorageAccessKeyArgs, ObjectStorageAccessKeyState } from "./objectStorageAccessKey";
+export type ObjectStorageAccessKey = import("./objectStorageAccessKey").ObjectStorageAccessKey;
+export const ObjectStorageAccessKey: typeof import("./objectStorageAccessKey").ObjectStorageAccessKey = null as any;
+utilities.lazyLoad(exports, ["ObjectStorageAccessKey"], () => require("./objectStorageAccessKey"));
+
 export { ObjectStorageBucketArgs, ObjectStorageBucketState } from "./objectStorageBucket";
 export type ObjectStorageBucket = import("./objectStorageBucket").ObjectStorageBucket;
 export const ObjectStorageBucket: typeof import("./objectStorageBucket").ObjectStorageBucket = null as any;
 utilities.lazyLoad(exports, ["ObjectStorageBucket"], () => require("./objectStorageBucket"));
+
+export { ObjectStorageBucketInventoryArgs, ObjectStorageBucketInventoryState } from "./objectStorageBucketInventory";
+export type ObjectStorageBucketInventory = import("./objectStorageBucketInventory").ObjectStorageBucketInventory;
+export const ObjectStorageBucketInventory: typeof import("./objectStorageBucketInventory").ObjectStorageBucketInventory = null as any;
+utilities.lazyLoad(exports, ["ObjectStorageBucketInventory"], () => require("./objectStorageBucketInventory"));
 
 export { ObjectStorageBucketLifecycleConfigurationArgs, ObjectStorageBucketLifecycleConfigurationState } from "./objectStorageBucketLifecycleConfiguration";
 export type ObjectStorageBucketLifecycleConfiguration = import("./objectStorageBucketLifecycleConfiguration").ObjectStorageBucketLifecycleConfiguration;
@@ -60,8 +170,33 @@ export type ObjectStorageOrganizationAccessPolicy = import("./objectStorageOrgan
 export const ObjectStorageOrganizationAccessPolicy: typeof import("./objectStorageOrganizationAccessPolicy").ObjectStorageOrganizationAccessPolicy = null as any;
 utilities.lazyLoad(exports, ["ObjectStorageOrganizationAccessPolicy"], () => require("./objectStorageOrganizationAccessPolicy"));
 
+export { ObservabilityTelemetryRelayEndpointHttpsArgs, ObservabilityTelemetryRelayEndpointHttpsState } from "./observabilityTelemetryRelayEndpointHttps";
+export type ObservabilityTelemetryRelayEndpointHttps = import("./observabilityTelemetryRelayEndpointHttps").ObservabilityTelemetryRelayEndpointHttps;
+export const ObservabilityTelemetryRelayEndpointHttps: typeof import("./observabilityTelemetryRelayEndpointHttps").ObservabilityTelemetryRelayEndpointHttps = null as any;
+utilities.lazyLoad(exports, ["ObservabilityTelemetryRelayEndpointHttps"], () => require("./observabilityTelemetryRelayEndpointHttps"));
+
+export { ObservabilityTelemetryRelayEndpointS3Args, ObservabilityTelemetryRelayEndpointS3State } from "./observabilityTelemetryRelayEndpointS3";
+export type ObservabilityTelemetryRelayEndpointS3 = import("./observabilityTelemetryRelayEndpointS3").ObservabilityTelemetryRelayEndpointS3;
+export const ObservabilityTelemetryRelayEndpointS3: typeof import("./observabilityTelemetryRelayEndpointS3").ObservabilityTelemetryRelayEndpointS3 = null as any;
+utilities.lazyLoad(exports, ["ObservabilityTelemetryRelayEndpointS3"], () => require("./observabilityTelemetryRelayEndpointS3"));
+
+export { ObservabilityTelemetryRelayPipelineArgs, ObservabilityTelemetryRelayPipelineState } from "./observabilityTelemetryRelayPipeline";
+export type ObservabilityTelemetryRelayPipeline = import("./observabilityTelemetryRelayPipeline").ObservabilityTelemetryRelayPipeline;
+export const ObservabilityTelemetryRelayPipeline: typeof import("./observabilityTelemetryRelayPipeline").ObservabilityTelemetryRelayPipeline = null as any;
+utilities.lazyLoad(exports, ["ObservabilityTelemetryRelayPipeline"], () => require("./observabilityTelemetryRelayPipeline"));
+
 export * from "./provider";
 import { Provider } from "./provider";
+
+export { SandboxManagedRunnerArgs, SandboxManagedRunnerState } from "./sandboxManagedRunner";
+export type SandboxManagedRunner = import("./sandboxManagedRunner").SandboxManagedRunner;
+export const SandboxManagedRunner: typeof import("./sandboxManagedRunner").SandboxManagedRunner = null as any;
+utilities.lazyLoad(exports, ["SandboxManagedRunner"], () => require("./sandboxManagedRunner"));
+
+export { WorkloadFederationOidcConfigArgs, WorkloadFederationOidcConfigState } from "./workloadFederationOidcConfig";
+export type WorkloadFederationOidcConfig = import("./workloadFederationOidcConfig").WorkloadFederationOidcConfig;
+export const WorkloadFederationOidcConfig: typeof import("./workloadFederationOidcConfig").WorkloadFederationOidcConfig = null as any;
+utilities.lazyLoad(exports, ["WorkloadFederationOidcConfig"], () => require("./workloadFederationOidcConfig"));
 
 
 // Export sub-modules:
@@ -79,10 +214,34 @@ const _module = {
         switch (type) {
             case "coreweave:index/cksCluster:CksCluster":
                 return new CksCluster(name, <any>undefined, { urn })
+            case "coreweave:index/containerRegistryAccessConfiguration:ContainerRegistryAccessConfiguration":
+                return new ContainerRegistryAccessConfiguration(name, <any>undefined, { urn })
+            case "coreweave:index/containerRegistryLifecyclePolicy:ContainerRegistryLifecyclePolicy":
+                return new ContainerRegistryLifecyclePolicy(name, <any>undefined, { urn })
+            case "coreweave:index/containerRegistryNamespace:ContainerRegistryNamespace":
+                return new ContainerRegistryNamespace(name, <any>undefined, { urn })
+            case "coreweave:index/iamAccessPolicy:IamAccessPolicy":
+                return new IamAccessPolicy(name, <any>undefined, { urn })
+            case "coreweave:index/iamServiceAccount:IamServiceAccount":
+                return new IamServiceAccount(name, <any>undefined, { urn })
+            case "coreweave:index/iamServiceAccountOidcTrustConfig:IamServiceAccountOidcTrustConfig":
+                return new IamServiceAccountOidcTrustConfig(name, <any>undefined, { urn })
+            case "coreweave:index/inferenceCapacityClaim:InferenceCapacityClaim":
+                return new InferenceCapacityClaim(name, <any>undefined, { urn })
+            case "coreweave:index/inferenceDeployment:InferenceDeployment":
+                return new InferenceDeployment(name, <any>undefined, { urn })
+            case "coreweave:index/inferenceGateway:InferenceGateway":
+                return new InferenceGateway(name, <any>undefined, { urn })
+            case "coreweave:index/inferenceHotLoad:InferenceHotLoad":
+                return new InferenceHotLoad(name, <any>undefined, { urn })
             case "coreweave:index/networkingVpc:NetworkingVpc":
                 return new NetworkingVpc(name, <any>undefined, { urn })
+            case "coreweave:index/objectStorageAccessKey:ObjectStorageAccessKey":
+                return new ObjectStorageAccessKey(name, <any>undefined, { urn })
             case "coreweave:index/objectStorageBucket:ObjectStorageBucket":
                 return new ObjectStorageBucket(name, <any>undefined, { urn })
+            case "coreweave:index/objectStorageBucketInventory:ObjectStorageBucketInventory":
+                return new ObjectStorageBucketInventory(name, <any>undefined, { urn })
             case "coreweave:index/objectStorageBucketLifecycleConfiguration:ObjectStorageBucketLifecycleConfiguration":
                 return new ObjectStorageBucketLifecycleConfiguration(name, <any>undefined, { urn })
             case "coreweave:index/objectStorageBucketPolicy:ObjectStorageBucketPolicy":
@@ -93,19 +252,46 @@ const _module = {
                 return new ObjectStorageBucketVersioning(name, <any>undefined, { urn })
             case "coreweave:index/objectStorageOrganizationAccessPolicy:ObjectStorageOrganizationAccessPolicy":
                 return new ObjectStorageOrganizationAccessPolicy(name, <any>undefined, { urn })
+            case "coreweave:index/observabilityTelemetryRelayEndpointHttps:ObservabilityTelemetryRelayEndpointHttps":
+                return new ObservabilityTelemetryRelayEndpointHttps(name, <any>undefined, { urn })
+            case "coreweave:index/observabilityTelemetryRelayEndpointS3:ObservabilityTelemetryRelayEndpointS3":
+                return new ObservabilityTelemetryRelayEndpointS3(name, <any>undefined, { urn })
+            case "coreweave:index/observabilityTelemetryRelayPipeline:ObservabilityTelemetryRelayPipeline":
+                return new ObservabilityTelemetryRelayPipeline(name, <any>undefined, { urn })
+            case "coreweave:index/sandboxManagedRunner:SandboxManagedRunner":
+                return new SandboxManagedRunner(name, <any>undefined, { urn })
+            case "coreweave:index/workloadFederationOidcConfig:WorkloadFederationOidcConfig":
+                return new WorkloadFederationOidcConfig(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
 pulumi.runtime.registerResourceModule("coreweave", "index/cksCluster", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/containerRegistryAccessConfiguration", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/containerRegistryLifecyclePolicy", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/containerRegistryNamespace", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/iamAccessPolicy", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/iamServiceAccount", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/iamServiceAccountOidcTrustConfig", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/inferenceCapacityClaim", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/inferenceDeployment", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/inferenceGateway", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/inferenceHotLoad", _module)
 pulumi.runtime.registerResourceModule("coreweave", "index/networkingVpc", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/objectStorageAccessKey", _module)
 pulumi.runtime.registerResourceModule("coreweave", "index/objectStorageBucket", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/objectStorageBucketInventory", _module)
 pulumi.runtime.registerResourceModule("coreweave", "index/objectStorageBucketLifecycleConfiguration", _module)
 pulumi.runtime.registerResourceModule("coreweave", "index/objectStorageBucketPolicy", _module)
 pulumi.runtime.registerResourceModule("coreweave", "index/objectStorageBucketSettings", _module)
 pulumi.runtime.registerResourceModule("coreweave", "index/objectStorageBucketVersioning", _module)
 pulumi.runtime.registerResourceModule("coreweave", "index/objectStorageOrganizationAccessPolicy", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/observabilityTelemetryRelayEndpointHttps", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/observabilityTelemetryRelayEndpointS3", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/observabilityTelemetryRelayPipeline", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/sandboxManagedRunner", _module)
+pulumi.runtime.registerResourceModule("coreweave", "index/workloadFederationOidcConfig", _module)
 pulumi.runtime.registerResourcePackage("coreweave", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

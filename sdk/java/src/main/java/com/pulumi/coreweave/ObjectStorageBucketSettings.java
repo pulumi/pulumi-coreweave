@@ -11,11 +11,13 @@ import com.pulumi.coreweave.ObjectStorageBucketSettingsArgs;
 import com.pulumi.coreweave.Utilities;
 import com.pulumi.coreweave.inputs.ObjectStorageBucketSettingsState;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages settings for an Object Storage Bucket.
+ * Manage settings for a CoreWeave AI Object Storage bucket.
  * 
  * ## Example Usage
  * 
@@ -51,6 +53,10 @@ import javax.annotation.Nullable;
  *         var defaultObjectStorageBucketSettings = new ObjectStorageBucketSettings("defaultObjectStorageBucketSettings", ObjectStorageBucketSettingsArgs.builder()
  *             .bucket(default_.name())
  *             .auditLoggingEnabled(true)
+ *             .capacityCapBytes(1099511627776)
+ *             .archiveEnabled(true)
+ *             .archiveAfterLastAccessDays(60)
+ *             .metadataTableEnabled(true)
  *             .build());
  * 
  *     }
@@ -60,6 +66,8 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
+ * The `pulumi import` command can be used, for example:
+ * 
  * ```sh
  * $ pulumi import coreweave:index/objectStorageBucketSettings:ObjectStorageBucketSettings default {{bucket_name}}
  * ```
@@ -68,14 +76,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="coreweave:index/objectStorageBucketSettings:ObjectStorageBucketSettings")
 public class ObjectStorageBucketSettings extends com.pulumi.resources.CustomResource {
     /**
-     * Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+     * Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization&#39;s entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+     * 
+     */
+    @Export(name="archiveAfterLastAccessDays", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> archiveAfterLastAccessDays;
+
+    /**
+     * @return Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization&#39;s entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+     * 
+     */
+    public Output<Optional<Integer>> archiveAfterLastAccessDays() {
+        return Codegen.optional(this.archiveAfterLastAccessDays);
+    }
+    /**
+     * When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+     * 
+     */
+    @Export(name="archiveEnabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> archiveEnabled;
+
+    /**
+     * @return When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+     * 
+     */
+    public Output<Boolean> archiveEnabled() {
+        return this.archiveEnabled;
+    }
+    /**
+     * Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
      * 
      */
     @Export(name="auditLoggingEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> auditLoggingEnabled;
 
     /**
-     * @return Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+     * @return Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
      * 
      */
     public Output<Boolean> auditLoggingEnabled() {
@@ -94,6 +130,34 @@ public class ObjectStorageBucketSettings extends com.pulumi.resources.CustomReso
      */
     public Output<String> bucket() {
         return this.bucket;
+    }
+    /**
+     * Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+     * 
+     */
+    @Export(name="capacityCapBytes", refs={Integer.class}, tree="[0]")
+    private Output<Integer> capacityCapBytes;
+
+    /**
+     * @return Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+     * 
+     */
+    public Output<Integer> capacityCapBytes() {
+        return this.capacityCapBytes;
+    }
+    /**
+     * When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+     * 
+     */
+    @Export(name="metadataTableEnabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> metadataTableEnabled;
+
+    /**
+     * @return When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+     * 
+     */
+    public Output<Boolean> metadataTableEnabled() {
+        return this.metadataTableEnabled;
     }
 
     /**

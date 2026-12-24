@@ -14,6 +14,8 @@ namespace Pulumi.CoreWeave
     /// 
     /// ## Import
     /// 
+    /// The `pulumi import` command can be used, for example:
+    /// 
     /// ```sh
     /// $ pulumi import coreweave:index/cksCluster:CksCluster default {{id}}
     /// ```
@@ -65,6 +67,24 @@ namespace Pulumi.CoreWeave
         public Output<ImmutableArray<string>> InternalLbCidrNamesV6s { get; private set; } = null!;
 
         /// <summary>
+        /// Access configuration for the cluster's Kubernetes API server, independent of `Public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        /// </summary>
+        [Output("kubeApiAccess")]
+        public Output<Outputs.CksClusterKubeApiAccess?> KubeApiAccess { get; private set; } = null!;
+
+        /// <summary>
+        /// Observed state of Kubernetes API access, known after apply and updated on refresh. Values may lag a configuration change until the API observes it. They are unknown during any in-place update plan, so providers configured from them receive unknown values during that plan.
+        /// </summary>
+        [Output("kubeApiAccessStatus")]
+        public Output<Outputs.CksClusterKubeApiAccessStatus> KubeApiAccessStatus { get; private set; } = null!;
+
+        /// <summary>
+        /// Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+        /// </summary>
+        [Output("kubelet")]
+        public Output<string?> Kubelet { get; private set; } = null!;
+
+        /// <summary>
         /// The name of the cluster. Must not be longer than 30 characters.
         /// </summary>
         [Output("name")]
@@ -95,7 +115,13 @@ namespace Pulumi.CoreWeave
         public Output<string?> PodCidrNameV6 { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the cluster's api-server is publicly accessible from the internet.
+        /// Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        /// </summary>
+        [Output("privateAccess")]
+        public Output<Outputs.CksClusterPrivateAccess> PrivateAccess { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `KubeApiAccess`.
         /// </summary>
         [Output("public")]
         public Output<bool> Public { get; private set; } = null!;
@@ -119,7 +145,7 @@ namespace Pulumi.CoreWeave
         public Output<string?> ServiceCidrNameV6 { get; private set; } = null!;
 
         /// <summary>
-        /// The `ClusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        /// The `ClusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         /// </summary>
         [Output("sharedStorageClusterId")]
         public Output<string?> SharedStorageClusterId { get; private set; } = null!;
@@ -129,6 +155,12 @@ namespace Pulumi.CoreWeave
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+        /// </summary>
+        [Output("tailscale")]
+        public Output<Outputs.CksClusterTailscale?> Tailscale { get; private set; } = null!;
 
         /// <summary>
         /// The version of Kubernetes to run on the cluster, in minor version format (e.g. 'v1.35'). Patch versions are automatically applied by CKS as they are released.
@@ -250,6 +282,18 @@ namespace Pulumi.CoreWeave
         }
 
         /// <summary>
+        /// Access configuration for the cluster's Kubernetes API server, independent of `Public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        /// </summary>
+        [Input("kubeApiAccess")]
+        public Input<Inputs.CksClusterKubeApiAccessArgs>? KubeApiAccess { get; set; }
+
+        /// <summary>
+        /// Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+        /// </summary>
+        [Input("kubelet")]
+        public Input<string>? Kubelet { get; set; }
+
+        /// <summary>
         /// The name of the cluster. Must not be longer than 30 characters.
         /// </summary>
         [Input("name")]
@@ -280,7 +324,13 @@ namespace Pulumi.CoreWeave
         public Input<string>? PodCidrNameV6 { get; set; }
 
         /// <summary>
-        /// Whether the cluster's api-server is publicly accessible from the internet.
+        /// Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        /// </summary>
+        [Input("privateAccess")]
+        public Input<Inputs.CksClusterPrivateAccessArgs>? PrivateAccess { get; set; }
+
+        /// <summary>
+        /// Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `KubeApiAccess`.
         /// </summary>
         [Input("public")]
         public Input<bool>? Public { get; set; }
@@ -298,10 +348,16 @@ namespace Pulumi.CoreWeave
         public Input<string>? ServiceCidrNameV6 { get; set; }
 
         /// <summary>
-        /// The `ClusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        /// The `ClusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         /// </summary>
         [Input("sharedStorageClusterId")]
         public Input<string>? SharedStorageClusterId { get; set; }
+
+        /// <summary>
+        /// Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+        /// </summary>
+        [Input("tailscale")]
+        public Input<Inputs.CksClusterTailscaleArgs>? Tailscale { get; set; }
 
         /// <summary>
         /// The version of Kubernetes to run on the cluster, in minor version format (e.g. 'v1.35'). Patch versions are automatically applied by CKS as they are released.
@@ -391,6 +447,24 @@ namespace Pulumi.CoreWeave
         }
 
         /// <summary>
+        /// Access configuration for the cluster's Kubernetes API server, independent of `Public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+        /// </summary>
+        [Input("kubeApiAccess")]
+        public Input<Inputs.CksClusterKubeApiAccessGetArgs>? KubeApiAccess { get; set; }
+
+        /// <summary>
+        /// Observed state of Kubernetes API access, known after apply and updated on refresh. Values may lag a configuration change until the API observes it. They are unknown during any in-place update plan, so providers configured from them receive unknown values during that plan.
+        /// </summary>
+        [Input("kubeApiAccessStatus")]
+        public Input<Inputs.CksClusterKubeApiAccessStatusGetArgs>? KubeApiAccessStatus { get; set; }
+
+        /// <summary>
+        /// Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+        /// </summary>
+        [Input("kubelet")]
+        public Input<string>? Kubelet { get; set; }
+
+        /// <summary>
         /// The name of the cluster. Must not be longer than 30 characters.
         /// </summary>
         [Input("name")]
@@ -421,7 +495,13 @@ namespace Pulumi.CoreWeave
         public Input<string>? PodCidrNameV6 { get; set; }
 
         /// <summary>
-        /// Whether the cluster's api-server is publicly accessible from the internet.
+        /// Expose the control plane privately into the cluster's VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+        /// </summary>
+        [Input("privateAccess")]
+        public Input<Inputs.CksClusterPrivateAccessGetArgs>? PrivateAccess { get; set; }
+
+        /// <summary>
+        /// Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `KubeApiAccess`.
         /// </summary>
         [Input("public")]
         public Input<bool>? Public { get; set; }
@@ -445,7 +525,7 @@ namespace Pulumi.CoreWeave
         public Input<string>? ServiceCidrNameV6 { get; set; }
 
         /// <summary>
-        /// The `ClusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        /// The `ClusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         /// </summary>
         [Input("sharedStorageClusterId")]
         public Input<string>? SharedStorageClusterId { get; set; }
@@ -455,6 +535,12 @@ namespace Pulumi.CoreWeave
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+        /// </summary>
+        [Input("tailscale")]
+        public Input<Inputs.CksClusterTailscaleGetArgs>? Tailscale { get; set; }
 
         /// <summary>
         /// The version of Kubernetes to run on the cluster, in minor version format (e.g. 'v1.35'). Patch versions are automatically applied by CKS as they are released.

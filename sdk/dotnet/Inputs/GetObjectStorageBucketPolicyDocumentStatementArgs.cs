@@ -46,7 +46,7 @@ namespace Pulumi.CoreWeave.Inputs
         private InputMap<ImmutableArray<string>>? _principal;
 
         /// <summary>
-        /// Map of principal types to ARNs
+        /// Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
         /// </summary>
         public InputMap<ImmutableArray<string>> Principal
         {

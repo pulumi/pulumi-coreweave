@@ -14,15 +14,22 @@ namespace Pulumi.CoreWeave.Outputs
     public sealed class GetNetworkingVpcVpcPrefixResult
     {
         public readonly string Name;
+        /// <summary>
+        /// The intended use of the prefix; null when no type is assigned.
+        /// </summary>
+        public readonly string Type;
         public readonly string Value;
 
         [OutputConstructor]
         private GetNetworkingVpcVpcPrefixResult(
             string name,
 
+            string type,
+
             string value)
         {
             Name = name;
+            Type = type;
             Value = value;
         }
     }

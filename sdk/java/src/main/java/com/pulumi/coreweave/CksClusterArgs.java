@@ -7,8 +7,11 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.coreweave.inputs.CksClusterAuthnWebhookArgs;
 import com.pulumi.coreweave.inputs.CksClusterAuthzWebhookArgs;
+import com.pulumi.coreweave.inputs.CksClusterKubeApiAccessArgs;
 import com.pulumi.coreweave.inputs.CksClusterNodePortRangeArgs;
 import com.pulumi.coreweave.inputs.CksClusterOidcArgs;
+import com.pulumi.coreweave.inputs.CksClusterPrivateAccessArgs;
+import com.pulumi.coreweave.inputs.CksClusterTailscaleArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
@@ -115,6 +118,36 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Access configuration for the cluster&#39;s Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+     * 
+     */
+    @Import(name="kubeApiAccess")
+    private @Nullable Output<CksClusterKubeApiAccessArgs> kubeApiAccess;
+
+    /**
+     * @return Access configuration for the cluster&#39;s Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+     * 
+     */
+    public Optional<Output<CksClusterKubeApiAccessArgs>> kubeApiAccess() {
+        return Optional.ofNullable(this.kubeApiAccess);
+    }
+
+    /**
+     * Selective overrides applied to every cluster Node&#39;s kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+     * 
+     */
+    @Import(name="kubelet")
+    private @Nullable Output<String> kubelet;
+
+    /**
+     * @return Selective overrides applied to every cluster Node&#39;s kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+     * 
+     */
+    public Optional<Output<String>> kubelet() {
+        return Optional.ofNullable(this.kubelet);
+    }
+
+    /**
      * The name of the cluster. Must not be longer than 30 characters.
      * 
      */
@@ -190,14 +223,29 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the cluster&#39;s api-server is publicly accessible from the internet.
+     * Expose the control plane privately into the cluster&#39;s VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+     * 
+     */
+    @Import(name="privateAccess")
+    private @Nullable Output<CksClusterPrivateAccessArgs> privateAccess;
+
+    /**
+     * @return Expose the control plane privately into the cluster&#39;s VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+     * 
+     */
+    public Optional<Output<CksClusterPrivateAccessArgs>> privateAccess() {
+        return Optional.ofNullable(this.privateAccess);
+    }
+
+    /**
+     * Whether the cluster&#39;s Kubernetes API server is reachable through CoreWeave&#39;s public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
      * 
      */
     @Import(name="public")
     private @Nullable Output<Boolean> public_;
 
     /**
-     * @return Whether the cluster&#39;s api-server is publicly accessible from the internet.
+     * @return Whether the cluster&#39;s Kubernetes API server is reachable through CoreWeave&#39;s public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
      * 
      */
     public Optional<Output<Boolean>> public_() {
@@ -235,18 +283,33 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+     * The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
      * 
      */
     @Import(name="sharedStorageClusterId")
     private @Nullable Output<String> sharedStorageClusterId;
 
     /**
-     * @return The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+     * @return The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
      * 
      */
     public Optional<Output<String>> sharedStorageClusterId() {
         return Optional.ofNullable(this.sharedStorageClusterId);
+    }
+
+    /**
+     * Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+     * 
+     */
+    @Import(name="tailscale")
+    private @Nullable Output<CksClusterTailscaleArgs> tailscale;
+
+    /**
+     * @return Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+     * 
+     */
+    public Optional<Output<CksClusterTailscaleArgs>> tailscale() {
+        return Optional.ofNullable(this.tailscale);
     }
 
     /**
@@ -303,15 +366,19 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
         this.authzWebhook = $.authzWebhook;
         this.internalLbCidrNames = $.internalLbCidrNames;
         this.internalLbCidrNamesV6s = $.internalLbCidrNamesV6s;
+        this.kubeApiAccess = $.kubeApiAccess;
+        this.kubelet = $.kubelet;
         this.name = $.name;
         this.nodePortRange = $.nodePortRange;
         this.oidc = $.oidc;
         this.podCidrName = $.podCidrName;
         this.podCidrNameV6 = $.podCidrNameV6;
+        this.privateAccess = $.privateAccess;
         this.public_ = $.public_;
         this.serviceCidrName = $.serviceCidrName;
         this.serviceCidrNameV6 = $.serviceCidrNameV6;
         this.sharedStorageClusterId = $.sharedStorageClusterId;
+        this.tailscale = $.tailscale;
         this.version = $.version;
         this.vpcId = $.vpcId;
         this.zone = $.zone;
@@ -495,6 +562,48 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param kubeApiAccess Access configuration for the cluster&#39;s Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kubeApiAccess(@Nullable Output<CksClusterKubeApiAccessArgs> kubeApiAccess) {
+            $.kubeApiAccess = kubeApiAccess;
+            return this;
+        }
+
+        /**
+         * @param kubeApiAccess Access configuration for the cluster&#39;s Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kubeApiAccess(CksClusterKubeApiAccessArgs kubeApiAccess) {
+            return kubeApiAccess(Output.of(kubeApiAccess));
+        }
+
+        /**
+         * @param kubelet Selective overrides applied to every cluster Node&#39;s kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kubelet(@Nullable Output<String> kubelet) {
+            $.kubelet = kubelet;
+            return this;
+        }
+
+        /**
+         * @param kubelet Selective overrides applied to every cluster Node&#39;s kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kubelet(String kubelet) {
+            return kubelet(Output.of(kubelet));
+        }
+
+        /**
          * @param name The name of the cluster. Must not be longer than 30 characters.
          * 
          * @return builder
@@ -600,7 +709,28 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param public_ Whether the cluster&#39;s api-server is publicly accessible from the internet.
+         * @param privateAccess Expose the control plane privately into the cluster&#39;s VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privateAccess(@Nullable Output<CksClusterPrivateAccessArgs> privateAccess) {
+            $.privateAccess = privateAccess;
+            return this;
+        }
+
+        /**
+         * @param privateAccess Expose the control plane privately into the cluster&#39;s VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privateAccess(CksClusterPrivateAccessArgs privateAccess) {
+            return privateAccess(Output.of(privateAccess));
+        }
+
+        /**
+         * @param public_ Whether the cluster&#39;s Kubernetes API server is reachable through CoreWeave&#39;s public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
          * 
          * @return builder
          * 
@@ -611,7 +741,7 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param public_ Whether the cluster&#39;s api-server is publicly accessible from the internet.
+         * @param public_ Whether the cluster&#39;s Kubernetes API server is reachable through CoreWeave&#39;s public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
          * 
          * @return builder
          * 
@@ -663,7 +793,7 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sharedStorageClusterId The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+         * @param sharedStorageClusterId The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
          * 
          * @return builder
          * 
@@ -674,13 +804,34 @@ public final class CksClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sharedStorageClusterId The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+         * @param sharedStorageClusterId The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
          * 
          * @return builder
          * 
          */
         public Builder sharedStorageClusterId(String sharedStorageClusterId) {
             return sharedStorageClusterId(Output.of(sharedStorageClusterId));
+        }
+
+        /**
+         * @param tailscale Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tailscale(@Nullable Output<CksClusterTailscaleArgs> tailscale) {
+            $.tailscale = tailscale;
+            return this;
+        }
+
+        /**
+         * @param tailscale Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tailscale(CksClusterTailscaleArgs tailscale) {
+            return tailscale(Output.of(tailscale));
         }
 
         /**

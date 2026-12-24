@@ -20,16 +20,32 @@ __all__ = ['ObjectStorageBucketSettingsArgs', 'ObjectStorageBucketSettings']
 class ObjectStorageBucketSettingsArgs:
     def __init__(__self__, *,
                  bucket: pulumi.Input[_builtins.str],
-                 audit_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+                 archive_after_last_access_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 archive_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 audit_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 capacity_cap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 metadata_table_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a ObjectStorageBucketSettings resource.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket to manage settings for.
-        :param pulumi.Input[_builtins.bool] audit_logging_enabled: Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+        :param pulumi.Input[_builtins.int] archive_after_last_access_days: Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archive_enabled` is true, and rejected otherwise.
+        :param pulumi.Input[_builtins.bool] archive_enabled: When true, idle STANDARD objects are archived to STANDARD_IA after `archive_after_last_access_days` without access. Your organization must be entitled to configure this setting.
+        :param pulumi.Input[_builtins.bool] audit_logging_enabled: Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
+        :param pulumi.Input[_builtins.int] capacity_cap_bytes: Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+        :param pulumi.Input[_builtins.bool] metadata_table_enabled: When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
         """
         pulumi.set(__self__, "bucket", bucket)
+        if archive_after_last_access_days is not None:
+            pulumi.set(__self__, "archive_after_last_access_days", archive_after_last_access_days)
+        if archive_enabled is not None:
+            pulumi.set(__self__, "archive_enabled", archive_enabled)
         if audit_logging_enabled is not None:
             pulumi.set(__self__, "audit_logging_enabled", audit_logging_enabled)
+        if capacity_cap_bytes is not None:
+            pulumi.set(__self__, "capacity_cap_bytes", capacity_cap_bytes)
+        if metadata_table_enabled is not None:
+            pulumi.set(__self__, "metadata_table_enabled", metadata_table_enabled)
 
     @_builtins.property
     @pulumi.getter
@@ -44,10 +60,34 @@ class ObjectStorageBucketSettingsArgs:
         pulumi.set(self, "bucket", value)
 
     @_builtins.property
+    @pulumi.getter(name="archiveAfterLastAccessDays")
+    def archive_after_last_access_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archive_enabled` is true, and rejected otherwise.
+        """
+        return pulumi.get(self, "archive_after_last_access_days")
+
+    @archive_after_last_access_days.setter
+    def archive_after_last_access_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "archive_after_last_access_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="archiveEnabled")
+    def archive_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, idle STANDARD objects are archived to STANDARD_IA after `archive_after_last_access_days` without access. Your organization must be entitled to configure this setting.
+        """
+        return pulumi.get(self, "archive_enabled")
+
+    @archive_enabled.setter
+    def archive_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "archive_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="auditLoggingEnabled")
     def audit_logging_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+        Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
         """
         return pulumi.get(self, "audit_logging_enabled")
 
@@ -55,28 +95,92 @@ class ObjectStorageBucketSettingsArgs:
     def audit_logging_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "audit_logging_enabled", value)
 
+    @_builtins.property
+    @pulumi.getter(name="capacityCapBytes")
+    def capacity_cap_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+        """
+        return pulumi.get(self, "capacity_cap_bytes")
+
+    @capacity_cap_bytes.setter
+    def capacity_cap_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "capacity_cap_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metadataTableEnabled")
+    def metadata_table_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+        """
+        return pulumi.get(self, "metadata_table_enabled")
+
+    @metadata_table_enabled.setter
+    def metadata_table_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "metadata_table_enabled", value)
+
 
 @pulumi.input_type
 class _ObjectStorageBucketSettingsState:
     def __init__(__self__, *,
+                 archive_after_last_access_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 archive_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 bucket: pulumi.Input[Optional[_builtins.str]] = None):
+                 bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 capacity_cap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 metadata_table_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering ObjectStorageBucketSettings resources.
 
-        :param pulumi.Input[_builtins.bool] audit_logging_enabled: Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+        :param pulumi.Input[_builtins.int] archive_after_last_access_days: Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archive_enabled` is true, and rejected otherwise.
+        :param pulumi.Input[_builtins.bool] archive_enabled: When true, idle STANDARD objects are archived to STANDARD_IA after `archive_after_last_access_days` without access. Your organization must be entitled to configure this setting.
+        :param pulumi.Input[_builtins.bool] audit_logging_enabled: Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket to manage settings for.
+        :param pulumi.Input[_builtins.int] capacity_cap_bytes: Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+        :param pulumi.Input[_builtins.bool] metadata_table_enabled: When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
         """
+        if archive_after_last_access_days is not None:
+            pulumi.set(__self__, "archive_after_last_access_days", archive_after_last_access_days)
+        if archive_enabled is not None:
+            pulumi.set(__self__, "archive_enabled", archive_enabled)
         if audit_logging_enabled is not None:
             pulumi.set(__self__, "audit_logging_enabled", audit_logging_enabled)
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
+        if capacity_cap_bytes is not None:
+            pulumi.set(__self__, "capacity_cap_bytes", capacity_cap_bytes)
+        if metadata_table_enabled is not None:
+            pulumi.set(__self__, "metadata_table_enabled", metadata_table_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="archiveAfterLastAccessDays")
+    def archive_after_last_access_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archive_enabled` is true, and rejected otherwise.
+        """
+        return pulumi.get(self, "archive_after_last_access_days")
+
+    @archive_after_last_access_days.setter
+    def archive_after_last_access_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "archive_after_last_access_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="archiveEnabled")
+    def archive_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, idle STANDARD objects are archived to STANDARD_IA after `archive_after_last_access_days` without access. Your organization must be entitled to configure this setting.
+        """
+        return pulumi.get(self, "archive_enabled")
+
+    @archive_enabled.setter
+    def archive_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "archive_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="auditLoggingEnabled")
     def audit_logging_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+        Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
         """
         return pulumi.get(self, "audit_logging_enabled")
 
@@ -96,6 +200,30 @@ class _ObjectStorageBucketSettingsState:
     def bucket(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bucket", value)
 
+    @_builtins.property
+    @pulumi.getter(name="capacityCapBytes")
+    def capacity_cap_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+        """
+        return pulumi.get(self, "capacity_cap_bytes")
+
+    @capacity_cap_bytes.setter
+    def capacity_cap_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "capacity_cap_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metadataTableEnabled")
+    def metadata_table_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+        """
+        return pulumi.get(self, "metadata_table_enabled")
+
+    @metadata_table_enabled.setter
+    def metadata_table_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "metadata_table_enabled", value)
+
 
 @pulumi.type_token("coreweave:index/objectStorageBucketSettings:ObjectStorageBucketSettings")
 class ObjectStorageBucketSettings(pulumi.CustomResource):
@@ -103,11 +231,15 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 archive_after_last_access_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 archive_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 capacity_cap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 metadata_table_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        Manages settings for an Object Storage Bucket.
+        Manage settings for a CoreWeave AI Object Storage bucket.
 
         ## Example Usage
 
@@ -120,10 +252,16 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
             zone="US-EAST-04A")
         default_object_storage_bucket_settings = coreweave.ObjectStorageBucketSettings("default",
             bucket=default.name,
-            audit_logging_enabled=True)
+            audit_logging_enabled=True,
+            capacity_cap_bytes=int(1099511627776),
+            archive_enabled=True,
+            archive_after_last_access_days=60,
+            metadata_table_enabled=True)
         ```
 
         ## Import
+
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import coreweave:index/objectStorageBucketSettings:ObjectStorageBucketSettings default {{bucket_name}}
@@ -132,8 +270,12 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] audit_logging_enabled: Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+        :param pulumi.Input[_builtins.int] archive_after_last_access_days: Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archive_enabled` is true, and rejected otherwise.
+        :param pulumi.Input[_builtins.bool] archive_enabled: When true, idle STANDARD objects are archived to STANDARD_IA after `archive_after_last_access_days` without access. Your organization must be entitled to configure this setting.
+        :param pulumi.Input[_builtins.bool] audit_logging_enabled: Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket to manage settings for.
+        :param pulumi.Input[_builtins.int] capacity_cap_bytes: Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+        :param pulumi.Input[_builtins.bool] metadata_table_enabled: When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
         """
         ...
     @overload
@@ -142,7 +284,7 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
                  args: ObjectStorageBucketSettingsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages settings for an Object Storage Bucket.
+        Manage settings for a CoreWeave AI Object Storage bucket.
 
         ## Example Usage
 
@@ -155,10 +297,16 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
             zone="US-EAST-04A")
         default_object_storage_bucket_settings = coreweave.ObjectStorageBucketSettings("default",
             bucket=default.name,
-            audit_logging_enabled=True)
+            audit_logging_enabled=True,
+            capacity_cap_bytes=int(1099511627776),
+            archive_enabled=True,
+            archive_after_last_access_days=60,
+            metadata_table_enabled=True)
         ```
 
         ## Import
+
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import coreweave:index/objectStorageBucketSettings:ObjectStorageBucketSettings default {{bucket_name}}
@@ -180,8 +328,12 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 archive_after_last_access_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 archive_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 capacity_cap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 metadata_table_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -191,10 +343,14 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ObjectStorageBucketSettingsArgs.__new__(ObjectStorageBucketSettingsArgs)
 
+            __props__.__dict__["archive_after_last_access_days"] = archive_after_last_access_days
+            __props__.__dict__["archive_enabled"] = archive_enabled
             __props__.__dict__["audit_logging_enabled"] = audit_logging_enabled
             if bucket is None and not opts.urn:
                 raise TypeError("Missing required property 'bucket'")
             __props__.__dict__["bucket"] = bucket
+            __props__.__dict__["capacity_cap_bytes"] = capacity_cap_bytes
+            __props__.__dict__["metadata_table_enabled"] = metadata_table_enabled
         super(ObjectStorageBucketSettings, __self__).__init__(
             'coreweave:index/objectStorageBucketSettings:ObjectStorageBucketSettings',
             resource_name,
@@ -205,8 +361,12 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            archive_after_last_access_days: pulumi.Input[Optional[_builtins.int]] = None,
+            archive_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             audit_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            bucket: pulumi.Input[Optional[_builtins.str]] = None) -> 'ObjectStorageBucketSettings':
+            bucket: pulumi.Input[Optional[_builtins.str]] = None,
+            capacity_cap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            metadata_table_enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> 'ObjectStorageBucketSettings':
         """
         Get an existing ObjectStorageBucketSettings resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -214,32 +374,64 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] audit_logging_enabled: Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+        :param pulumi.Input[_builtins.int] archive_after_last_access_days: Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archive_enabled` is true, and rejected otherwise.
+        :param pulumi.Input[_builtins.bool] archive_enabled: When true, idle STANDARD objects are archived to STANDARD_IA after `archive_after_last_access_days` without access. Your organization must be entitled to configure this setting.
+        :param pulumi.Input[_builtins.bool] audit_logging_enabled: Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket to manage settings for.
+        :param pulumi.Input[_builtins.int] capacity_cap_bytes: Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+        :param pulumi.Input[_builtins.bool] metadata_table_enabled: When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _ObjectStorageBucketSettingsState.__new__(_ObjectStorageBucketSettingsState)
 
+        __props__.__dict__["archive_after_last_access_days"] = archive_after_last_access_days
+        __props__.__dict__["archive_enabled"] = archive_enabled
         __props__.__dict__["audit_logging_enabled"] = audit_logging_enabled
         __props__.__dict__["bucket"] = bucket
+        __props__.__dict__["capacity_cap_bytes"] = capacity_cap_bytes
+        __props__.__dict__["metadata_table_enabled"] = metadata_table_enabled
         return ObjectStorageBucketSettings(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            archive_after_last_access_days: pulumi.Input[Optional[_builtins.int]] = None,
+            archive_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             audit_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            bucket: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            bucket: pulumi.Input[Optional[_builtins.str]] = None,
+            capacity_cap_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            metadata_table_enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["archiveAfterLastAccessDays"] = archive_after_last_access_days
+        __props__["archiveEnabled"] = archive_enabled
         __props__["auditLoggingEnabled"] = audit_logging_enabled
         __props__["bucket"] = bucket
+        __props__["capacityCapBytes"] = capacity_cap_bytes
+        __props__["metadataTableEnabled"] = metadata_table_enabled
         return pulumi.runtime.exists_resource(None, 'coreweave:index/objectStorageBucketSettings:ObjectStorageBucketSettings', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="archiveAfterLastAccessDays")
+    def archive_after_last_access_days(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archive_enabled` is true, and rejected otherwise.
+        """
+        return pulumi.get(self, "archive_after_last_access_days")
+
+    @_builtins.property
+    @pulumi.getter(name="archiveEnabled")
+    def archive_enabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        When true, idle STANDARD objects are archived to STANDARD_IA after `archive_after_last_access_days` without access. Your organization must be entitled to configure this setting.
+        """
+        return pulumi.get(self, "archive_enabled")
 
     @_builtins.property
     @pulumi.getter(name="auditLoggingEnabled")
     def audit_logging_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+        Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
         """
         return pulumi.get(self, "audit_logging_enabled")
 
@@ -250,4 +442,20 @@ class ObjectStorageBucketSettings(pulumi.CustomResource):
         The name of the bucket to manage settings for.
         """
         return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="capacityCapBytes")
+    def capacity_cap_bytes(self) -> pulumi.Output[_builtins.int]:
+        """
+        Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+        """
+        return pulumi.get(self, "capacity_cap_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="metadataTableEnabled")
+    def metadata_table_enabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+        """
+        return pulumi.get(self, "metadata_table_enabled")
 

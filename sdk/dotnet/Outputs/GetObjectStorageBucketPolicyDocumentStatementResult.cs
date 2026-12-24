@@ -26,7 +26,7 @@ namespace Pulumi.CoreWeave.Outputs
         /// </summary>
         public readonly string? Effect;
         /// <summary>
-        /// Map of principal types to ARNs
+        /// Map of principal types to identifiers. For CoreWeave principals, format each identifier as described in [bucket policies](https://docs.coreweave.com/products/storage/object-storage/auth-access/bucket-access/bucket-policies).
         /// </summary>
         public readonly ImmutableDictionary<string, ImmutableArray<string>>? Principal;
         /// <summary>

@@ -12,8 +12,12 @@ import com.pulumi.coreweave.Utilities;
 import com.pulumi.coreweave.inputs.CksClusterState;
 import com.pulumi.coreweave.outputs.CksClusterAuthnWebhook;
 import com.pulumi.coreweave.outputs.CksClusterAuthzWebhook;
+import com.pulumi.coreweave.outputs.CksClusterKubeApiAccess;
+import com.pulumi.coreweave.outputs.CksClusterKubeApiAccessStatus;
 import com.pulumi.coreweave.outputs.CksClusterNodePortRange;
 import com.pulumi.coreweave.outputs.CksClusterOidc;
+import com.pulumi.coreweave.outputs.CksClusterPrivateAccess;
+import com.pulumi.coreweave.outputs.CksClusterTailscale;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -24,6 +28,8 @@ import javax.annotation.Nullable;
  * Create and manage clusters on [CoreWeave Kubernetes Service (CKS)](https://docs.coreweave.com/products/cks/clusters/introduction).
  * 
  * ## Import
+ * 
+ * The `pulumi import` command can be used, for example:
  * 
  * ```sh
  * $ pulumi import coreweave:index/cksCluster:CksCluster default {{id}}
@@ -133,6 +139,48 @@ public class CksCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.internalLbCidrNamesV6s);
     }
     /**
+     * Access configuration for the cluster&#39;s Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+     * 
+     */
+    @Export(name="kubeApiAccess", refs={CksClusterKubeApiAccess.class}, tree="[0]")
+    private Output</* @Nullable */ CksClusterKubeApiAccess> kubeApiAccess;
+
+    /**
+     * @return Access configuration for the cluster&#39;s Kubernetes API server, independent of `public`. Before you set this attribute, contact CoreWeave support to enable this feature for your organization. When this attribute is omitted, the next apply clears any access configured outside Terraform. Changes, including clears, cannot be applied in the same update as a Kubernetes version change.
+     * 
+     */
+    public Output<Optional<CksClusterKubeApiAccess>> kubeApiAccess() {
+        return Codegen.optional(this.kubeApiAccess);
+    }
+    /**
+     * Observed state of Kubernetes API access, known after apply and updated on refresh. Values may lag a configuration change until the API observes it. They are unknown during any in-place update plan, so providers configured from them receive unknown values during that plan.
+     * 
+     */
+    @Export(name="kubeApiAccessStatus", refs={CksClusterKubeApiAccessStatus.class}, tree="[0]")
+    private Output<CksClusterKubeApiAccessStatus> kubeApiAccessStatus;
+
+    /**
+     * @return Observed state of Kubernetes API access, known after apply and updated on refresh. Values may lag a configuration change until the API observes it. They are unknown during any in-place update plan, so providers configured from them receive unknown values during that plan.
+     * 
+     */
+    public Output<CksClusterKubeApiAccessStatus> kubeApiAccessStatus() {
+        return this.kubeApiAccessStatus;
+    }
+    /**
+     * Selective overrides applied to every cluster Node&#39;s kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+     * 
+     */
+    @Export(name="kubelet", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> kubelet;
+
+    /**
+     * @return Selective overrides applied to every cluster Node&#39;s kubelet configuration, as a JSON object (e.g. `jsonencode({ maxPods = 256 })`). A Node reboot is required for changes to take effect, and unknown options are stored but ignored by CKS. See the [Kubernetes kubelet configuration reference](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) for supported options.
+     * 
+     */
+    public Output<Optional<String>> kubelet() {
+        return Codegen.optional(this.kubelet);
+    }
+    /**
      * The name of the cluster. Must not be longer than 30 characters.
      * 
      */
@@ -203,14 +251,28 @@ public class CksCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.podCidrNameV6);
     }
     /**
-     * Whether the cluster&#39;s api-server is publicly accessible from the internet.
+     * Expose the control plane privately into the cluster&#39;s VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+     * 
+     */
+    @Export(name="privateAccess", refs={CksClusterPrivateAccess.class}, tree="[0]")
+    private Output<CksClusterPrivateAccess> privateAccess;
+
+    /**
+     * @return Expose the control plane privately into the cluster&#39;s VPC using prefixes of type `PRIVATE_ACCESS`. Contact your CoreWeave Solutions Architect to enable this feature. Specify at least one IP family. When omitted, existing private access is preserved. Adding or changing an explicitly configured value requires cluster replacement.
+     * 
+     */
+    public Output<CksClusterPrivateAccess> privateAccess() {
+        return this.privateAccess;
+    }
+    /**
+     * Whether the cluster&#39;s Kubernetes API server is reachable through CoreWeave&#39;s public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
      * 
      */
     @Export(name="public", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> public_;
 
     /**
-     * @return Whether the cluster&#39;s api-server is publicly accessible from the internet.
+     * @return Whether the cluster&#39;s Kubernetes API server is reachable through CoreWeave&#39;s public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
      * 
      */
     public Output<Boolean> public_() {
@@ -259,14 +321,14 @@ public class CksCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serviceCidrNameV6);
     }
     /**
-     * The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+     * The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
      * 
      */
     @Export(name="sharedStorageClusterId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sharedStorageClusterId;
 
     /**
-     * @return The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+     * @return The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
      * 
      */
     public Output<Optional<String>> sharedStorageClusterId() {
@@ -285,6 +347,20 @@ public class CksCluster extends com.pulumi.resources.CustomResource {
      */
     public Output<String> status() {
         return this.status;
+    }
+    /**
+     * Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+     * 
+     */
+    @Export(name="tailscale", refs={CksClusterTailscale.class}, tree="[0]")
+    private Output</* @Nullable */ CksClusterTailscale> tailscale;
+
+    /**
+     * @return Tailscale configuration for the cluster. Enables cluster access via a Tailscale VPN.
+     * 
+     */
+    public Output<Optional<CksClusterTailscale>> tailscale() {
+        return Codegen.optional(this.tailscale);
     }
     /**
      * The version of Kubernetes to run on the cluster, in minor version format (e.g. &#39;v1.35&#39;). Patch versions are automatically applied by CKS as they are released.

@@ -7,17 +7,44 @@ from . import _utilities
 import typing
 # Export this package's modules as members:
 from .cks_cluster import *
+from .container_registry_access_configuration import *
+from .container_registry_lifecycle_policy import *
+from .container_registry_namespace import *
+from .get_caller_identity import *
 from .get_cks_cluster import *
+from .get_container_registry_namespace import *
+from .get_container_registry_namespaces import *
+from .get_container_registry_zones import *
+from .get_iam_access_policy_roles import *
+from .get_inference_capacity_claim_parameters import *
+from .get_inference_deployment_parameters import *
+from .get_inference_gateway_parameters import *
 from .get_networking_vpc import *
 from .get_object_storage_bucket_policy_document import *
+from .get_observability_telemetry_relay_stream import *
+from .get_workload_federation_oidc_config import *
+from .iam_access_policy import *
+from .iam_service_account import *
+from .iam_service_account_oidc_trust_config import *
+from .inference_capacity_claim import *
+from .inference_deployment import *
+from .inference_gateway import *
+from .inference_hot_load import *
 from .networking_vpc import *
+from .object_storage_access_key import *
 from .object_storage_bucket import *
+from .object_storage_bucket_inventory import *
 from .object_storage_bucket_lifecycle_configuration import *
 from .object_storage_bucket_policy import *
 from .object_storage_bucket_settings import *
 from .object_storage_bucket_versioning import *
 from .object_storage_organization_access_policy import *
+from .observability_telemetry_relay_endpoint_https import *
+from .observability_telemetry_relay_endpoint_s3 import *
+from .observability_telemetry_relay_pipeline import *
 from .provider import *
+from .sandbox_managed_runner import *
+from .workload_federation_oidc_config import *
 from ._inputs import *
 from . import outputs
 
@@ -41,6 +68,86 @@ _utilities.register(
  },
  {
   "pkg": "coreweave",
+  "mod": "index/containerRegistryAccessConfiguration",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/containerRegistryAccessConfiguration:ContainerRegistryAccessConfiguration": "ContainerRegistryAccessConfiguration"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/containerRegistryLifecyclePolicy",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/containerRegistryLifecyclePolicy:ContainerRegistryLifecyclePolicy": "ContainerRegistryLifecyclePolicy"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/containerRegistryNamespace",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/containerRegistryNamespace:ContainerRegistryNamespace": "ContainerRegistryNamespace"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/iamAccessPolicy",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/iamAccessPolicy:IamAccessPolicy": "IamAccessPolicy"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/iamServiceAccount",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/iamServiceAccount:IamServiceAccount": "IamServiceAccount"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/iamServiceAccountOidcTrustConfig",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/iamServiceAccountOidcTrustConfig:IamServiceAccountOidcTrustConfig": "IamServiceAccountOidcTrustConfig"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/inferenceCapacityClaim",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/inferenceCapacityClaim:InferenceCapacityClaim": "InferenceCapacityClaim"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/inferenceDeployment",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/inferenceDeployment:InferenceDeployment": "InferenceDeployment"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/inferenceGateway",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/inferenceGateway:InferenceGateway": "InferenceGateway"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/inferenceHotLoad",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/inferenceHotLoad:InferenceHotLoad": "InferenceHotLoad"
+  }
+ },
+ {
+  "pkg": "coreweave",
   "mod": "index/networkingVpc",
   "fqn": "pulumi_coreweave",
   "classes": {
@@ -49,10 +156,26 @@ _utilities.register(
  },
  {
   "pkg": "coreweave",
+  "mod": "index/objectStorageAccessKey",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/objectStorageAccessKey:ObjectStorageAccessKey": "ObjectStorageAccessKey"
+  }
+ },
+ {
+  "pkg": "coreweave",
   "mod": "index/objectStorageBucket",
   "fqn": "pulumi_coreweave",
   "classes": {
    "coreweave:index/objectStorageBucket:ObjectStorageBucket": "ObjectStorageBucket"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/objectStorageBucketInventory",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/objectStorageBucketInventory:ObjectStorageBucketInventory": "ObjectStorageBucketInventory"
   }
  },
  {
@@ -93,6 +216,46 @@ _utilities.register(
   "fqn": "pulumi_coreweave",
   "classes": {
    "coreweave:index/objectStorageOrganizationAccessPolicy:ObjectStorageOrganizationAccessPolicy": "ObjectStorageOrganizationAccessPolicy"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/observabilityTelemetryRelayEndpointHttps",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/observabilityTelemetryRelayEndpointHttps:ObservabilityTelemetryRelayEndpointHttps": "ObservabilityTelemetryRelayEndpointHttps"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/observabilityTelemetryRelayEndpointS3",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/observabilityTelemetryRelayEndpointS3:ObservabilityTelemetryRelayEndpointS3": "ObservabilityTelemetryRelayEndpointS3"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/observabilityTelemetryRelayPipeline",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/observabilityTelemetryRelayPipeline:ObservabilityTelemetryRelayPipeline": "ObservabilityTelemetryRelayPipeline"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/sandboxManagedRunner",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/sandboxManagedRunner:SandboxManagedRunner": "SandboxManagedRunner"
+  }
+ },
+ {
+  "pkg": "coreweave",
+  "mod": "index/workloadFederationOidcConfig",
+  "fqn": "pulumi_coreweave",
+  "classes": {
+   "coreweave:index/workloadFederationOidcConfig:WorkloadFederationOidcConfig": "WorkloadFederationOidcConfig"
   }
  }
 ]

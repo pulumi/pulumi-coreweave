@@ -14,13 +14,21 @@ namespace Pulumi.CoreWeave.Outputs
     public sealed class GetNetworkingVpcDhcpDnsResult
     {
         /// <summary>
+        /// The DNS search domains advertised to DHCP clients within the VPC, in order of resolution precedence.
+        /// </summary>
+        public readonly ImmutableArray<string> SearchDomains;
+        /// <summary>
         /// The DNS servers advertised to DHCP clients within the VPC.
         /// </summary>
         public readonly ImmutableArray<string> Servers;
 
         [OutputConstructor]
-        private GetNetworkingVpcDhcpDnsResult(ImmutableArray<string> servers)
+        private GetNetworkingVpcDhcpDnsResult(
+            ImmutableArray<string> searchDomains,
+
+            ImmutableArray<string> servers)
         {
+            SearchDomains = searchDomains;
             Servers = servers;
         }
     }

@@ -14,22 +14,78 @@ namespace Pulumi.CoreWeave.Outputs
     public sealed class GetCksClusterOidcResult
     {
         /// <summary>
+        /// The OIDC group that is bound to the cluster-admin role for bootstrap access to the cluster.
+        /// </summary>
+        public readonly string AdminGroupBinding;
+        /// <summary>
+        /// The CA certificate for the OIDC issuer. Must be a base64-encoded PEM-encoded certificate.
+        /// </summary>
+        public readonly string Ca;
+        /// <summary>
         /// The client ID of the OIDC configuration.
         /// </summary>
         public readonly string ClientId;
         /// <summary>
+        /// The claim to use as the groups.
+        /// </summary>
+        public readonly string GroupsClaim;
+        /// <summary>
+        /// The prefix to use for the groups.
+        /// </summary>
+        public readonly string GroupsPrefix;
+        /// <summary>
         /// The issuer URL of the OIDC configuration.
         /// </summary>
         public readonly string IssuerUrl;
+        /// <summary>
+        /// The claim to require for authentication.
+        /// </summary>
+        public readonly string RequiredClaim;
+        /// <summary>
+        /// A list of signing algorithms that the OpenID Connect discovery endpoint uses.
+        /// </summary>
+        public readonly ImmutableArray<string> SigningAlgs;
+        /// <summary>
+        /// The claim to use as the username.
+        /// </summary>
+        public readonly string UsernameClaim;
+        /// <summary>
+        /// The prefix to use for the username.
+        /// </summary>
+        public readonly string UsernamePrefix;
 
         [OutputConstructor]
         private GetCksClusterOidcResult(
+            string adminGroupBinding,
+
+            string ca,
+
             string clientId,
 
-            string issuerUrl)
+            string groupsClaim,
+
+            string groupsPrefix,
+
+            string issuerUrl,
+
+            string requiredClaim,
+
+            ImmutableArray<string> signingAlgs,
+
+            string usernameClaim,
+
+            string usernamePrefix)
         {
+            AdminGroupBinding = adminGroupBinding;
+            Ca = ca;
             ClientId = clientId;
+            GroupsClaim = groupsClaim;
+            GroupsPrefix = groupsPrefix;
             IssuerUrl = issuerUrl;
+            RequiredClaim = requiredClaim;
+            SigningAlgs = signingAlgs;
+            UsernameClaim = usernameClaim;
+            UsernamePrefix = usernamePrefix;
         }
     }
 }

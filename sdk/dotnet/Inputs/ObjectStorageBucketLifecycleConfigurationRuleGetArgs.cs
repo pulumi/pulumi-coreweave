@@ -39,9 +39,10 @@ namespace Pulumi.CoreWeave.Inputs
         }
 
         /// <summary>
-        /// Object key prefix to which the rule applies
+        /// Deprecated. Object key prefix to which the rule applies. CoreWeave AI Object Storage rejects requests that set this field; use `filter.prefix` instead.
         /// </summary>
         [Input("prefix")]
+        [Obsolete(@"Use filter.prefix instead. CoreWeave AI Object Storage now rejects PutBucketLifecycleConfiguration requests that include this deprecated S3 field, so the provider no longer sends it on the wire. Any value set here is retained in state for backwards compatibility (the rule's id is used to match a rule to its preserved value across refreshes; rules without an id rely on positional alignment) but is otherwise ignored.")]
         public Input<string>? Prefix { get; set; }
 
         /// <summary>

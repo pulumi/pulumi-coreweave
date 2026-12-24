@@ -53,9 +53,7 @@ public final class NetworkingVpcArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC.
-     * This CIDR must be have a mask size of /18. If left unspecified, a Zone-specific default value will be applied by the server.
-     * This field is immutable once set.
+     * An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use a prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a host prefix no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. If left unspecified, a Zone-specific default value will be applied by the server. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details. This field is immutable once set.
      * 
      * @deprecated `hostPrefix` is deprecated. Use `hostPrefixes` instead. The field will be removed in a future version. The equivalent expression for a given resource may be found by refreshing state and running `terraform state show coreweave_networking_vpc.example`.
      * 
@@ -65,9 +63,7 @@ public final class NetworkingVpcArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> hostPrefix;
 
     /**
-     * @return An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC.
-     * This CIDR must be have a mask size of /18. If left unspecified, a Zone-specific default value will be applied by the server.
-     * This field is immutable once set.
+     * @return An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use a prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a host prefix no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. If left unspecified, a Zone-specific default value will be applied by the server. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details. This field is immutable once set.
      * 
      * @deprecated `hostPrefix` is deprecated. Use `hostPrefixes` instead. The field will be removed in a future version. The equivalent expression for a given resource may be found by refreshing state and running `terraform state show coreweave_networking_vpc.example`.
      * 
@@ -78,14 +74,14 @@ public final class NetworkingVpcArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC.
+     * The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use an IPv4 prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a primary host prefix (`type = PRIMARY`) no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details.
      * 
      */
     @Import(name="hostPrefixes")
     private @Nullable Output<List<NetworkingVpcHostPrefixArgs>> hostPrefixes;
 
     /**
-     * @return The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC.
+     * @return The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use an IPv4 prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a primary host prefix (`type = PRIMARY`) no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details.
      * 
      */
     public Optional<Output<List<NetworkingVpcHostPrefixArgs>>> hostPrefixes() {
@@ -226,9 +222,7 @@ public final class NetworkingVpcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPrefix An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC.
-         * This CIDR must be have a mask size of /18. If left unspecified, a Zone-specific default value will be applied by the server.
-         * This field is immutable once set.
+         * @param hostPrefix An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use a prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a host prefix no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. If left unspecified, a Zone-specific default value will be applied by the server. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details. This field is immutable once set.
          * 
          * @return builder
          * 
@@ -242,9 +236,7 @@ public final class NetworkingVpcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPrefix An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC.
-         * This CIDR must be have a mask size of /18. If left unspecified, a Zone-specific default value will be applied by the server.
-         * This field is immutable once set.
+         * @param hostPrefix An IPv4 CIDR range used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use a prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a host prefix no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. If left unspecified, a Zone-specific default value will be applied by the server. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details. This field is immutable once set.
          * 
          * @return builder
          * 
@@ -257,7 +249,7 @@ public final class NetworkingVpcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPrefixes The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC.
+         * @param hostPrefixes The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use an IPv4 prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a primary host prefix (`type = PRIMARY`) no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details.
          * 
          * @return builder
          * 
@@ -268,7 +260,7 @@ public final class NetworkingVpcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPrefixes The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC.
+         * @param hostPrefixes The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use an IPv4 prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a primary host prefix (`type = PRIMARY`) no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details.
          * 
          * @return builder
          * 
@@ -278,7 +270,7 @@ public final class NetworkingVpcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPrefixes The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC.
+         * @param hostPrefixes The IPv4 or IPv6 CIDR ranges used to allocate host addresses when booting compute into a VPC. For SUNK clusters, use an IPv4 prefix no smaller than your Zone&#39;s default host prefix (a mask no longer than the default) so that host addresses reflect each node&#39;s physical location. SUNK uses this location information to place network-adjacent nodes together, which improves distributed-training performance. A prefix smaller than the Zone default (a longer mask) doesn&#39;t carry this location information, so it produces less optimal placement. If you need a different size, CoreWeave can approve one for your account on request. For non-SUNK VPCs, any prefix size is accepted. However, NVL72 rack-level instances require a primary host prefix (`type = PRIMARY`) no smaller than the Zone&#39;s default host prefix. A smaller prefix forces dynamic address allocation, which breaks standard IMEX address mapping across the cluster. IMEX with Dynamic Resource Allocation (DRA) doesn&#39;t have this limitation. See [Host prefixes](https://docs.coreweave.com/products/networking/vpc/create-manage-vpcs#host-prefixes) for details.
          * 
          * @return builder
          * 

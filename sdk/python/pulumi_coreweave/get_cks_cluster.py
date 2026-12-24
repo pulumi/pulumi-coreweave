@@ -27,7 +27,7 @@ class GetCksClusterResult:
     """
     A collection of values returned by getCksCluster.
     """
-    def __init__(__self__, additional_server_sans=None, api_server_endpoint=None, audit_policy=None, authn_webhook=None, authz_webhook=None, id=None, internal_lb_cidr_names=None, internal_lb_cidr_names_v6s=None, name=None, node_port_range=None, oidc=None, pod_cidr_name=None, pod_cidr_name_v6=None, public=None, service_account_oidc_issuer_url=None, service_cidr_name=None, service_cidr_name_v6=None, shared_storage_cluster_id=None, status=None, version=None, vpc_id=None, zone=None):
+    def __init__(__self__, additional_server_sans=None, api_server_endpoint=None, audit_policy=None, authn_webhook=None, authz_webhook=None, id=None, internal_lb_cidr_names=None, internal_lb_cidr_names_v6s=None, kube_api_access=None, kube_api_access_status=None, kubelet=None, name=None, node_port_range=None, oidc=None, pod_cidr_name=None, pod_cidr_name_v6=None, private_access=None, public=None, service_account_oidc_issuer_url=None, service_cidr_name=None, service_cidr_name_v6=None, shared_storage_cluster_id=None, status=None, tailscale=None, version=None, vpc_id=None, zone=None):
         if additional_server_sans and not isinstance(additional_server_sans, list):
             raise TypeError("Expected argument 'additional_server_sans' to be a list")
         pulumi.set(__self__, "additional_server_sans", additional_server_sans)
@@ -52,6 +52,15 @@ class GetCksClusterResult:
         if internal_lb_cidr_names_v6s and not isinstance(internal_lb_cidr_names_v6s, list):
             raise TypeError("Expected argument 'internal_lb_cidr_names_v6s' to be a list")
         pulumi.set(__self__, "internal_lb_cidr_names_v6s", internal_lb_cidr_names_v6s)
+        if kube_api_access and not isinstance(kube_api_access, dict):
+            raise TypeError("Expected argument 'kube_api_access' to be a dict")
+        pulumi.set(__self__, "kube_api_access", kube_api_access)
+        if kube_api_access_status and not isinstance(kube_api_access_status, dict):
+            raise TypeError("Expected argument 'kube_api_access_status' to be a dict")
+        pulumi.set(__self__, "kube_api_access_status", kube_api_access_status)
+        if kubelet and not isinstance(kubelet, str):
+            raise TypeError("Expected argument 'kubelet' to be a str")
+        pulumi.set(__self__, "kubelet", kubelet)
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
@@ -67,6 +76,9 @@ class GetCksClusterResult:
         if pod_cidr_name_v6 and not isinstance(pod_cidr_name_v6, str):
             raise TypeError("Expected argument 'pod_cidr_name_v6' to be a str")
         pulumi.set(__self__, "pod_cidr_name_v6", pod_cidr_name_v6)
+        if private_access and not isinstance(private_access, dict):
+            raise TypeError("Expected argument 'private_access' to be a dict")
+        pulumi.set(__self__, "private_access", private_access)
         if public and not isinstance(public, bool):
             raise TypeError("Expected argument 'public' to be a bool")
         pulumi.set(__self__, "public", public)
@@ -85,6 +97,9 @@ class GetCksClusterResult:
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
+        if tailscale and not isinstance(tailscale, dict):
+            raise TypeError("Expected argument 'tailscale' to be a dict")
+        pulumi.set(__self__, "tailscale", tailscale)
         if version and not isinstance(version, str):
             raise TypeError("Expected argument 'version' to be a str")
         pulumi.set(__self__, "version", version)
@@ -160,6 +175,30 @@ class GetCksClusterResult:
         return pulumi.get(self, "internal_lb_cidr_names_v6s")
 
     @_builtins.property
+    @pulumi.getter(name="kubeApiAccess")
+    def kube_api_access(self) -> 'outputs.GetCksClusterKubeApiAccessResult':
+        """
+        Access configuration for the cluster's Kubernetes API server, independent of `public`. Contact CoreWeave support to enable this feature for your organization. `null` when no access configuration is set.
+        """
+        return pulumi.get(self, "kube_api_access")
+
+    @_builtins.property
+    @pulumi.getter(name="kubeApiAccessStatus")
+    def kube_api_access_status(self) -> 'outputs.GetCksClusterKubeApiAccessStatusResult':
+        """
+        Observed state of Kubernetes API access. Values may lag a recent configuration change until the API observes it.
+        """
+        return pulumi.get(self, "kube_api_access_status")
+
+    @_builtins.property
+    @pulumi.getter
+    def kubelet(self) -> _builtins.str:
+        """
+        Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object.
+        """
+        return pulumi.get(self, "kubelet")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
@@ -200,10 +239,18 @@ class GetCksClusterResult:
         return pulumi.get(self, "pod_cidr_name_v6")
 
     @_builtins.property
+    @pulumi.getter(name="privateAccess")
+    def private_access(self) -> 'outputs.GetCksClusterPrivateAccessResult':
+        """
+        Private control plane access configuration. Null when private access is not configured.
+        """
+        return pulumi.get(self, "private_access")
+
+    @_builtins.property
     @pulumi.getter
     def public(self) -> _builtins.bool:
         """
-        Whether the cluster is public.
+        Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kube_api_access`.
         """
         return pulumi.get(self, "public")
 
@@ -235,7 +282,7 @@ class GetCksClusterResult:
     @pulumi.getter(name="sharedStorageClusterId")
     def shared_storage_cluster_id(self) -> _builtins.str:
         """
-        The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+        The `cluster_id` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
         """
         return pulumi.get(self, "shared_storage_cluster_id")
 
@@ -246,6 +293,14 @@ class GetCksClusterResult:
         The status of the cluster.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tailscale(self) -> 'outputs.GetCksClusterTailscaleResult':
+        """
+        Tailscale configuration for the cluster. Enables cluster access over a Tailscale VPN.
+        """
+        return pulumi.get(self, "tailscale")
 
     @_builtins.property
     @pulumi.getter
@@ -286,17 +341,22 @@ class AwaitableGetCksClusterResult(GetCksClusterResult):
             id=self.id,
             internal_lb_cidr_names=self.internal_lb_cidr_names,
             internal_lb_cidr_names_v6s=self.internal_lb_cidr_names_v6s,
+            kube_api_access=self.kube_api_access,
+            kube_api_access_status=self.kube_api_access_status,
+            kubelet=self.kubelet,
             name=self.name,
             node_port_range=self.node_port_range,
             oidc=self.oidc,
             pod_cidr_name=self.pod_cidr_name,
             pod_cidr_name_v6=self.pod_cidr_name_v6,
+            private_access=self.private_access,
             public=self.public,
             service_account_oidc_issuer_url=self.service_account_oidc_issuer_url,
             service_cidr_name=self.service_cidr_name,
             service_cidr_name_v6=self.service_cidr_name_v6,
             shared_storage_cluster_id=self.shared_storage_cluster_id,
             status=self.status,
+            tailscale=self.tailscale,
             version=self.version,
             vpc_id=self.vpc_id,
             zone=self.zone)
@@ -306,15 +366,6 @@ def get_cks_cluster(id: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCksClusterResult:
     """
     Query information about an existing CoreWeave Kubernetes Service (CKS) cluster by ID. See the [CKS API reference](https://docs.coreweave.com/products/cks/reference/cks-api).
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_coreweave as coreweave
-
-    default = coreweave.get_cks_cluster(id="1063bce6-6e5b-4b0a-b73a-7e6106b2a77c")
-    ```
 
 
     :param _builtins.str id: The ID of the cluster.
@@ -333,17 +384,22 @@ def get_cks_cluster(id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         internal_lb_cidr_names=pulumi.get(__ret__, 'internal_lb_cidr_names'),
         internal_lb_cidr_names_v6s=pulumi.get(__ret__, 'internal_lb_cidr_names_v6s'),
+        kube_api_access=pulumi.get(__ret__, 'kube_api_access'),
+        kube_api_access_status=pulumi.get(__ret__, 'kube_api_access_status'),
+        kubelet=pulumi.get(__ret__, 'kubelet'),
         name=pulumi.get(__ret__, 'name'),
         node_port_range=pulumi.get(__ret__, 'node_port_range'),
         oidc=pulumi.get(__ret__, 'oidc'),
         pod_cidr_name=pulumi.get(__ret__, 'pod_cidr_name'),
         pod_cidr_name_v6=pulumi.get(__ret__, 'pod_cidr_name_v6'),
+        private_access=pulumi.get(__ret__, 'private_access'),
         public=pulumi.get(__ret__, 'public'),
         service_account_oidc_issuer_url=pulumi.get(__ret__, 'service_account_oidc_issuer_url'),
         service_cidr_name=pulumi.get(__ret__, 'service_cidr_name'),
         service_cidr_name_v6=pulumi.get(__ret__, 'service_cidr_name_v6'),
         shared_storage_cluster_id=pulumi.get(__ret__, 'shared_storage_cluster_id'),
         status=pulumi.get(__ret__, 'status'),
+        tailscale=pulumi.get(__ret__, 'tailscale'),
         version=pulumi.get(__ret__, 'version'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'),
         zone=pulumi.get(__ret__, 'zone'))
@@ -351,15 +407,6 @@ def get_cks_cluster_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCksClusterResult]:
     """
     Query information about an existing CoreWeave Kubernetes Service (CKS) cluster by ID. See the [CKS API reference](https://docs.coreweave.com/products/cks/reference/cks-api).
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_coreweave as coreweave
-
-    default = coreweave.get_cks_cluster(id="1063bce6-6e5b-4b0a-b73a-7e6106b2a77c")
-    ```
 
 
     :param _builtins.str id: The ID of the cluster.
@@ -377,17 +424,22 @@ def get_cks_cluster_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         id=pulumi.get(__response__, 'id'),
         internal_lb_cidr_names=pulumi.get(__response__, 'internal_lb_cidr_names'),
         internal_lb_cidr_names_v6s=pulumi.get(__response__, 'internal_lb_cidr_names_v6s'),
+        kube_api_access=pulumi.get(__response__, 'kube_api_access'),
+        kube_api_access_status=pulumi.get(__response__, 'kube_api_access_status'),
+        kubelet=pulumi.get(__response__, 'kubelet'),
         name=pulumi.get(__response__, 'name'),
         node_port_range=pulumi.get(__response__, 'node_port_range'),
         oidc=pulumi.get(__response__, 'oidc'),
         pod_cidr_name=pulumi.get(__response__, 'pod_cidr_name'),
         pod_cidr_name_v6=pulumi.get(__response__, 'pod_cidr_name_v6'),
+        private_access=pulumi.get(__response__, 'private_access'),
         public=pulumi.get(__response__, 'public'),
         service_account_oidc_issuer_url=pulumi.get(__response__, 'service_account_oidc_issuer_url'),
         service_cidr_name=pulumi.get(__response__, 'service_cidr_name'),
         service_cidr_name_v6=pulumi.get(__response__, 'service_cidr_name_v6'),
         shared_storage_cluster_id=pulumi.get(__response__, 'shared_storage_cluster_id'),
         status=pulumi.get(__response__, 'status'),
+        tailscale=pulumi.get(__response__, 'tailscale'),
         version=pulumi.get(__response__, 'version'),
         vpc_id=pulumi.get(__response__, 'vpc_id'),
         zone=pulumi.get(__response__, 'zone')))

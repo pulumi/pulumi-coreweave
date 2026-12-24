@@ -7,15 +7,29 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class NetworkingVpcVpcPrefix {
     private String name;
+    /**
+     * @return The intended use of the prefix. Must be one of: `PRIVATE_ACCESS`, `POD`, `SERVICE`, `LOAD_BALANCER`. Omit this attribute instead of setting `UNSPECIFIED`. When omitted on creation, the prefix has no type; when omitted on update, its existing type is preserved, including an untyped value, so unrelated changes do not invalidate references filtered by type. Prefix type changes are submitted as in-place updates and validated by the VPC API. Unsupported changes return an error during apply; they do not automatically replace the VPC. To change an immutable type, remove the prefix and apply, then re-add it with the new type and apply again. First remove any dependencies that prevent deleting the prefix; this can disrupt workloads using it.
+     * 
+     */
+    private @Nullable String type;
     private String value;
 
     private NetworkingVpcVpcPrefix() {}
     public String name() {
         return this.name;
+    }
+    /**
+     * @return The intended use of the prefix. Must be one of: `PRIVATE_ACCESS`, `POD`, `SERVICE`, `LOAD_BALANCER`. Omit this attribute instead of setting `UNSPECIFIED`. When omitted on creation, the prefix has no type; when omitted on update, its existing type is preserved, including an untyped value, so unrelated changes do not invalidate references filtered by type. Prefix type changes are submitted as in-place updates and validated by the VPC API. Unsupported changes return an error during apply; they do not automatically replace the VPC. To change an immutable type, remove the prefix and apply, then re-add it with the new type and apply again. First remove any dependencies that prevent deleting the prefix; this can disrupt workloads using it.
+     * 
+     */
+    public Optional<String> type() {
+        return Optional.ofNullable(this.type);
     }
     public String value() {
         return this.value;
@@ -31,11 +45,13 @@ public final class NetworkingVpcVpcPrefix {
     @CustomType.Builder
     public static final class Builder {
         private String name;
+        private @Nullable String type;
         private String value;
         public Builder() {}
         public Builder(NetworkingVpcVpcPrefix defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.name = defaults.name;
+    	      this.type = defaults.type;
     	      this.value = defaults.value;
         }
 
@@ -45,6 +61,12 @@ public final class NetworkingVpcVpcPrefix {
               throw new MissingRequiredPropertyException("NetworkingVpcVpcPrefix", "name");
             }
             this.name = name;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder type(@Nullable String type) {
+
+            this.type = type;
             return this;
         }
         @CustomType.Setter
@@ -58,6 +80,7 @@ public final class NetworkingVpcVpcPrefix {
         public NetworkingVpcVpcPrefix build() {
             final var _resultValue = new NetworkingVpcVpcPrefix();
             _resultValue.name = name;
+            _resultValue.type = type;
             _resultValue.value = value;
             return _resultValue;
         }

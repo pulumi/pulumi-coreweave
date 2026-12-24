@@ -12,32 +12,6 @@ import (
 )
 
 // Query information about an existing CoreWeave Kubernetes Service (CKS) cluster by ID. See the [CKS API reference](https://docs.coreweave.com/products/cks/reference/cks-api).
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-coreweave/sdk/go/coreweave"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := coreweave.GetCksCluster(ctx, &coreweave.LookupCksClusterArgs{
-//				Id: "1063bce6-6e5b-4b0a-b73a-7e6106b2a77c",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupCksCluster(ctx *pulumi.Context, args *LookupCksClusterArgs, opts ...pulumi.InvokeOption) (*LookupCksClusterResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupCksClusterResult
@@ -72,6 +46,12 @@ type LookupCksClusterResult struct {
 	InternalLbCidrNames []string `pulumi:"internalLbCidrNames"`
 	// The IPv6 internal load balancer CIDR names of the cluster.
 	InternalLbCidrNamesV6s []string `pulumi:"internalLbCidrNamesV6s"`
+	// Access configuration for the cluster's Kubernetes API server, independent of `public`. Contact CoreWeave support to enable this feature for your organization. `null` when no access configuration is set.
+	KubeApiAccess GetCksClusterKubeApiAccess `pulumi:"kubeApiAccess"`
+	// Observed state of Kubernetes API access. Values may lag a recent configuration change until the API observes it.
+	KubeApiAccessStatus GetCksClusterKubeApiAccessStatus `pulumi:"kubeApiAccessStatus"`
+	// Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object.
+	Kubelet string `pulumi:"kubelet"`
 	// The name of the cluster.
 	Name string `pulumi:"name"`
 	// The Kubernetes Service NodePort range.
@@ -82,7 +62,9 @@ type LookupCksClusterResult struct {
 	PodCidrName string `pulumi:"podCidrName"`
 	// The IPv6 pod CIDR name of the cluster.
 	PodCidrNameV6 string `pulumi:"podCidrNameV6"`
-	// Whether the cluster is public.
+	// Private control plane access configuration. Null when private access is not configured.
+	PrivateAccess GetCksClusterPrivateAccess `pulumi:"privateAccess"`
+	// Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
 	Public bool `pulumi:"public"`
 	// The URL of the OIDC issuer for the cluster's service account tokens. This value corresponds to the `--service-account-issuer` flag on the kube-apiserver.
 	ServiceAccountOidcIssuerUrl string `pulumi:"serviceAccountOidcIssuerUrl"`
@@ -90,10 +72,12 @@ type LookupCksClusterResult struct {
 	ServiceCidrName string `pulumi:"serviceCidrName"`
 	// The IPv6 service CIDR name of the cluster.
 	ServiceCidrNameV6 string `pulumi:"serviceCidrNameV6"`
-	// The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+	// The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
 	SharedStorageClusterId string `pulumi:"sharedStorageClusterId"`
 	// The status of the cluster.
 	Status string `pulumi:"status"`
+	// Tailscale configuration for the cluster. Enables cluster access over a Tailscale VPN.
+	Tailscale GetCksClusterTailscale `pulumi:"tailscale"`
 	// The version of the cluster.
 	Version string `pulumi:"version"`
 	// The VPC ID of the cluster.
@@ -172,6 +156,21 @@ func (o LookupCksClusterResultOutput) InternalLbCidrNamesV6s() pulumi.StringArra
 	return o.ApplyT(func(v LookupCksClusterResult) []string { return v.InternalLbCidrNamesV6s }).(pulumi.StringArrayOutput)
 }
 
+// Access configuration for the cluster's Kubernetes API server, independent of `public`. Contact CoreWeave support to enable this feature for your organization. `null` when no access configuration is set.
+func (o LookupCksClusterResultOutput) KubeApiAccess() GetCksClusterKubeApiAccessOutput {
+	return o.ApplyT(func(v LookupCksClusterResult) GetCksClusterKubeApiAccess { return v.KubeApiAccess }).(GetCksClusterKubeApiAccessOutput)
+}
+
+// Observed state of Kubernetes API access. Values may lag a recent configuration change until the API observes it.
+func (o LookupCksClusterResultOutput) KubeApiAccessStatus() GetCksClusterKubeApiAccessStatusOutput {
+	return o.ApplyT(func(v LookupCksClusterResult) GetCksClusterKubeApiAccessStatus { return v.KubeApiAccessStatus }).(GetCksClusterKubeApiAccessStatusOutput)
+}
+
+// Selective overrides applied to every cluster Node's kubelet configuration, as a JSON object.
+func (o LookupCksClusterResultOutput) Kubelet() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCksClusterResult) string { return v.Kubelet }).(pulumi.StringOutput)
+}
+
 // The name of the cluster.
 func (o LookupCksClusterResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCksClusterResult) string { return v.Name }).(pulumi.StringOutput)
@@ -197,7 +196,12 @@ func (o LookupCksClusterResultOutput) PodCidrNameV6() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCksClusterResult) string { return v.PodCidrNameV6 }).(pulumi.StringOutput)
 }
 
-// Whether the cluster is public.
+// Private control plane access configuration. Null when private access is not configured.
+func (o LookupCksClusterResultOutput) PrivateAccess() GetCksClusterPrivateAccessOutput {
+	return o.ApplyT(func(v LookupCksClusterResult) GetCksClusterPrivateAccess { return v.PrivateAccess }).(GetCksClusterPrivateAccessOutput)
+}
+
+// Whether the cluster's Kubernetes API server is reachable through CoreWeave's public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
 func (o LookupCksClusterResultOutput) Public() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupCksClusterResult) bool { return v.Public }).(pulumi.BoolOutput)
 }
@@ -217,7 +221,7 @@ func (o LookupCksClusterResultOutput) ServiceCidrNameV6() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCksClusterResult) string { return v.ServiceCidrNameV6 }).(pulumi.StringOutput)
 }
 
-// The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+// The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
 func (o LookupCksClusterResultOutput) SharedStorageClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCksClusterResult) string { return v.SharedStorageClusterId }).(pulumi.StringOutput)
 }
@@ -225,6 +229,11 @@ func (o LookupCksClusterResultOutput) SharedStorageClusterId() pulumi.StringOutp
 // The status of the cluster.
 func (o LookupCksClusterResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCksClusterResult) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Tailscale configuration for the cluster. Enables cluster access over a Tailscale VPN.
+func (o LookupCksClusterResultOutput) Tailscale() GetCksClusterTailscaleOutput {
+	return o.ApplyT(func(v LookupCksClusterResult) GetCksClusterTailscale { return v.Tailscale }).(GetCksClusterTailscaleOutput)
 }
 
 // The version of the cluster.

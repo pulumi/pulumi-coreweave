@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -18,14 +19,44 @@ public final class ObjectStorageBucketSettingsArgs extends com.pulumi.resources.
     public static final ObjectStorageBucketSettingsArgs Empty = new ObjectStorageBucketSettingsArgs();
 
     /**
-     * Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+     * Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization&#39;s entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+     * 
+     */
+    @Import(name="archiveAfterLastAccessDays")
+    private @Nullable Output<Integer> archiveAfterLastAccessDays;
+
+    /**
+     * @return Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization&#39;s entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+     * 
+     */
+    public Optional<Output<Integer>> archiveAfterLastAccessDays() {
+        return Optional.ofNullable(this.archiveAfterLastAccessDays);
+    }
+
+    /**
+     * When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+     * 
+     */
+    @Import(name="archiveEnabled")
+    private @Nullable Output<Boolean> archiveEnabled;
+
+    /**
+     * @return When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+     * 
+     */
+    public Optional<Output<Boolean>> archiveEnabled() {
+        return Optional.ofNullable(this.archiveEnabled);
+    }
+
+    /**
+     * Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
      * 
      */
     @Import(name="auditLoggingEnabled")
     private @Nullable Output<Boolean> auditLoggingEnabled;
 
     /**
-     * @return Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+     * @return Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
      * 
      */
     public Optional<Output<Boolean>> auditLoggingEnabled() {
@@ -47,11 +78,45 @@ public final class ObjectStorageBucketSettingsArgs extends com.pulumi.resources.
         return this.bucket;
     }
 
+    /**
+     * Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+     * 
+     */
+    @Import(name="capacityCapBytes")
+    private @Nullable Output<Integer> capacityCapBytes;
+
+    /**
+     * @return Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+     * 
+     */
+    public Optional<Output<Integer>> capacityCapBytes() {
+        return Optional.ofNullable(this.capacityCapBytes);
+    }
+
+    /**
+     * When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+     * 
+     */
+    @Import(name="metadataTableEnabled")
+    private @Nullable Output<Boolean> metadataTableEnabled;
+
+    /**
+     * @return When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+     * 
+     */
+    public Optional<Output<Boolean>> metadataTableEnabled() {
+        return Optional.ofNullable(this.metadataTableEnabled);
+    }
+
     private ObjectStorageBucketSettingsArgs() {}
 
     private ObjectStorageBucketSettingsArgs(ObjectStorageBucketSettingsArgs $) {
+        this.archiveAfterLastAccessDays = $.archiveAfterLastAccessDays;
+        this.archiveEnabled = $.archiveEnabled;
         this.auditLoggingEnabled = $.auditLoggingEnabled;
         this.bucket = $.bucket;
+        this.capacityCapBytes = $.capacityCapBytes;
+        this.metadataTableEnabled = $.metadataTableEnabled;
     }
 
     public static Builder builder() {
@@ -73,7 +138,49 @@ public final class ObjectStorageBucketSettingsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param auditLoggingEnabled Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+         * @param archiveAfterLastAccessDays Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization&#39;s entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder archiveAfterLastAccessDays(@Nullable Output<Integer> archiveAfterLastAccessDays) {
+            $.archiveAfterLastAccessDays = archiveAfterLastAccessDays;
+            return this;
+        }
+
+        /**
+         * @param archiveAfterLastAccessDays Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization&#39;s entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder archiveAfterLastAccessDays(Integer archiveAfterLastAccessDays) {
+            return archiveAfterLastAccessDays(Output.of(archiveAfterLastAccessDays));
+        }
+
+        /**
+         * @param archiveEnabled When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder archiveEnabled(@Nullable Output<Boolean> archiveEnabled) {
+            $.archiveEnabled = archiveEnabled;
+            return this;
+        }
+
+        /**
+         * @param archiveEnabled When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder archiveEnabled(Boolean archiveEnabled) {
+            return archiveEnabled(Output.of(archiveEnabled));
+        }
+
+        /**
+         * @param auditLoggingEnabled Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
          * 
          * @return builder
          * 
@@ -84,7 +191,7 @@ public final class ObjectStorageBucketSettingsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param auditLoggingEnabled Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+         * @param auditLoggingEnabled Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
          * 
          * @return builder
          * 
@@ -112,6 +219,48 @@ public final class ObjectStorageBucketSettingsArgs extends com.pulumi.resources.
          */
         public Builder bucket(String bucket) {
             return bucket(Output.of(bucket));
+        }
+
+        /**
+         * @param capacityCapBytes Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder capacityCapBytes(@Nullable Output<Integer> capacityCapBytes) {
+            $.capacityCapBytes = capacityCapBytes;
+            return this;
+        }
+
+        /**
+         * @param capacityCapBytes Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder capacityCapBytes(Integer capacityCapBytes) {
+            return capacityCapBytes(Output.of(capacityCapBytes));
+        }
+
+        /**
+         * @param metadataTableEnabled When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metadataTableEnabled(@Nullable Output<Boolean> metadataTableEnabled) {
+            $.metadataTableEnabled = metadataTableEnabled;
+            return this;
+        }
+
+        /**
+         * @param metadataTableEnabled When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metadataTableEnabled(Boolean metadataTableEnabled) {
+            return metadataTableEnabled(Output.of(metadataTableEnabled));
         }
 
         public ObjectStorageBucketSettingsArgs build() {

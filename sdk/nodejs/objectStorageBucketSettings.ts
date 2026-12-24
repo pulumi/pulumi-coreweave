@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Manages settings for an Object Storage Bucket.
+ * Manage settings for a CoreWeave AI Object Storage bucket.
  *
  * ## Example Usage
  *
@@ -20,10 +20,16 @@ import * as utilities from "./utilities";
  * const defaultObjectStorageBucketSettings = new coreweave.ObjectStorageBucketSettings("default", {
  *     bucket: _default.name,
  *     auditLoggingEnabled: true,
+ *     capacityCapBytes: 1099511627776,
+ *     archiveEnabled: true,
+ *     archiveAfterLastAccessDays: 60,
+ *     metadataTableEnabled: true,
  * });
  * ```
  *
  * ## Import
+ *
+ * The `pulumi import` command can be used, for example:
  *
  * ```sh
  * $ pulumi import coreweave:index/objectStorageBucketSettings:ObjectStorageBucketSettings default {{bucket_name}}
@@ -69,13 +75,29 @@ export class ObjectStorageBucketSettings extends pulumi.CustomResource {
     }
 
     /**
-     * Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+     * Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+     */
+    declare public readonly archiveAfterLastAccessDays: pulumi.Output<number | undefined>;
+    /**
+     * When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+     */
+    declare public readonly archiveEnabled: pulumi.Output<boolean>;
+    /**
+     * Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
      */
     declare public readonly auditLoggingEnabled: pulumi.Output<boolean>;
     /**
      * The name of the bucket to manage settings for.
      */
     declare public readonly bucket: pulumi.Output<string>;
+    /**
+     * Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+     */
+    declare public readonly capacityCapBytes: pulumi.Output<number>;
+    /**
+     * When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+     */
+    declare public readonly metadataTableEnabled: pulumi.Output<boolean>;
 
     /**
      * Create a ObjectStorageBucketSettings resource with the given unique name, arguments, and options.
@@ -90,15 +112,23 @@ export class ObjectStorageBucketSettings extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ObjectStorageBucketSettingsState | undefined;
+            resourceInputs["archiveAfterLastAccessDays"] = state?.archiveAfterLastAccessDays;
+            resourceInputs["archiveEnabled"] = state?.archiveEnabled;
             resourceInputs["auditLoggingEnabled"] = state?.auditLoggingEnabled;
             resourceInputs["bucket"] = state?.bucket;
+            resourceInputs["capacityCapBytes"] = state?.capacityCapBytes;
+            resourceInputs["metadataTableEnabled"] = state?.metadataTableEnabled;
         } else {
             const args = argsOrState as ObjectStorageBucketSettingsArgs | undefined;
             if (args?.bucket === undefined && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
+            resourceInputs["archiveAfterLastAccessDays"] = args?.archiveAfterLastAccessDays;
+            resourceInputs["archiveEnabled"] = args?.archiveEnabled;
             resourceInputs["auditLoggingEnabled"] = args?.auditLoggingEnabled;
             resourceInputs["bucket"] = args?.bucket;
+            resourceInputs["capacityCapBytes"] = args?.capacityCapBytes;
+            resourceInputs["metadataTableEnabled"] = args?.metadataTableEnabled;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ObjectStorageBucketSettings.__pulumiType, name, resourceInputs, opts);
@@ -110,13 +140,29 @@ export class ObjectStorageBucketSettings extends pulumi.CustomResource {
  */
 export interface ObjectStorageBucketSettingsState {
     /**
-     * Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+     * Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+     */
+    archiveAfterLastAccessDays?: pulumi.Input<number | undefined>;
+    /**
+     * When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+     */
+    archiveEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
      */
     auditLoggingEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the bucket to manage settings for.
      */
     bucket?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+     */
+    capacityCapBytes?: pulumi.Input<number | undefined>;
+    /**
+     * When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+     */
+    metadataTableEnabled?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -124,11 +170,27 @@ export interface ObjectStorageBucketSettingsState {
  */
 export interface ObjectStorageBucketSettingsArgs {
     /**
-     * Whether audit logging is enabled for the bucket. Note: please contact support to enable audit logging for your organization before enabling.
+     * Days since last access (or creation if never accessed) before a STANDARD object version is archived to STANDARD_IA. The default minimum is 60; your organization's entitlement may permit a different minimum, so the effective floor is validated server-side. Required when `archiveEnabled` is true, and rejected otherwise.
+     */
+    archiveAfterLastAccessDays?: pulumi.Input<number | undefined>;
+    /**
+     * When true, idle STANDARD objects are archived to STANDARD_IA after `archiveAfterLastAccessDays` without access. Your organization must be entitled to configure this setting.
+     */
+    archiveEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether audit logging is enabled for the bucket. Contact support to enable audit logging for your organization before enabling this setting.
      */
     auditLoggingEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the bucket to manage settings for.
      */
     bucket: pulumi.Input<string>;
+    /**
+     * Maximum number of STANDARD-class bytes the bucket may store. New STANDARD writes are rejected once bucket usage would exceed this cap; `0` is a valid cap that blocks all new STANDARD writes. Omit to leave the cap unchanged. Removing this resource leaves any cap in place; the cap is cleared when the bucket itself is deleted. Your organization must be entitled to configure this setting.
+     */
+    capacityCapBytes?: pulumi.Input<number | undefined>;
+    /**
+     * When true, CoreWeave AI Object Storage produces a metadata table for the bucket. Defaults to `false` server-side; omit to leave the current value unchanged. Removing this resource leaves the setting in place. Changing this setting requires the `cwobject:ConfigureBucketMetadataTable` action, and your organization must be entitled to configure it.
+     */
+    metadataTableEnabled?: pulumi.Input<boolean | undefined>;
 }

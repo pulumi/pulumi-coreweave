@@ -6,8 +6,12 @@ package com.pulumi.coreweave.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.coreweave.outputs.GetCksClusterAuthnWebhook;
 import com.pulumi.coreweave.outputs.GetCksClusterAuthzWebhook;
+import com.pulumi.coreweave.outputs.GetCksClusterKubeApiAccess;
+import com.pulumi.coreweave.outputs.GetCksClusterKubeApiAccessStatus;
 import com.pulumi.coreweave.outputs.GetCksClusterNodePortRange;
 import com.pulumi.coreweave.outputs.GetCksClusterOidc;
+import com.pulumi.coreweave.outputs.GetCksClusterPrivateAccess;
+import com.pulumi.coreweave.outputs.GetCksClusterTailscale;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
@@ -57,6 +61,21 @@ public final class GetCksClusterResult {
      */
     private List<String> internalLbCidrNamesV6s;
     /**
+     * @return Access configuration for the cluster&#39;s Kubernetes API server, independent of `public`. Contact CoreWeave support to enable this feature for your organization. `null` when no access configuration is set.
+     * 
+     */
+    private GetCksClusterKubeApiAccess kubeApiAccess;
+    /**
+     * @return Observed state of Kubernetes API access. Values may lag a recent configuration change until the API observes it.
+     * 
+     */
+    private GetCksClusterKubeApiAccessStatus kubeApiAccessStatus;
+    /**
+     * @return Selective overrides applied to every cluster Node&#39;s kubelet configuration, as a JSON object.
+     * 
+     */
+    private String kubelet;
+    /**
      * @return The name of the cluster.
      * 
      */
@@ -82,7 +101,12 @@ public final class GetCksClusterResult {
      */
     private String podCidrNameV6;
     /**
-     * @return Whether the cluster is public.
+     * @return Private control plane access configuration. Null when private access is not configured.
+     * 
+     */
+    private GetCksClusterPrivateAccess privateAccess;
+    /**
+     * @return Whether the cluster&#39;s Kubernetes API server is reachable through CoreWeave&#39;s public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
      * 
      */
     private Boolean public_;
@@ -102,7 +126,7 @@ public final class GetCksClusterResult {
      */
     private String serviceCidrNameV6;
     /**
-     * @return The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+     * @return The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
      * 
      */
     private String sharedStorageClusterId;
@@ -111,6 +135,11 @@ public final class GetCksClusterResult {
      * 
      */
     private String status;
+    /**
+     * @return Tailscale configuration for the cluster. Enables cluster access over a Tailscale VPN.
+     * 
+     */
+    private GetCksClusterTailscale tailscale;
     /**
      * @return The version of the cluster.
      * 
@@ -185,6 +214,27 @@ public final class GetCksClusterResult {
         return this.internalLbCidrNamesV6s;
     }
     /**
+     * @return Access configuration for the cluster&#39;s Kubernetes API server, independent of `public`. Contact CoreWeave support to enable this feature for your organization. `null` when no access configuration is set.
+     * 
+     */
+    public GetCksClusterKubeApiAccess kubeApiAccess() {
+        return this.kubeApiAccess;
+    }
+    /**
+     * @return Observed state of Kubernetes API access. Values may lag a recent configuration change until the API observes it.
+     * 
+     */
+    public GetCksClusterKubeApiAccessStatus kubeApiAccessStatus() {
+        return this.kubeApiAccessStatus;
+    }
+    /**
+     * @return Selective overrides applied to every cluster Node&#39;s kubelet configuration, as a JSON object.
+     * 
+     */
+    public String kubelet() {
+        return this.kubelet;
+    }
+    /**
      * @return The name of the cluster.
      * 
      */
@@ -220,7 +270,14 @@ public final class GetCksClusterResult {
         return this.podCidrNameV6;
     }
     /**
-     * @return Whether the cluster is public.
+     * @return Private control plane access configuration. Null when private access is not configured.
+     * 
+     */
+    public GetCksClusterPrivateAccess privateAccess() {
+        return this.privateAccess;
+    }
+    /**
+     * @return Whether the cluster&#39;s Kubernetes API server is reachable through CoreWeave&#39;s public ingress, which supports CoreWeave-managed authentication. This setting is independent of `kubeApiAccess`.
      * 
      */
     public Boolean public_() {
@@ -248,7 +305,7 @@ public final class GetCksClusterResult {
         return this.serviceCidrNameV6;
     }
     /**
-     * @return The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave suppport. Contact CoreWeave support if you are interested in this feature.
+     * @return The `clusterId` of the cluster to share storage with. Must be enabled by CoreWeave support. Contact CoreWeave support if you are interested in this feature.
      * 
      */
     public String sharedStorageClusterId() {
@@ -260,6 +317,13 @@ public final class GetCksClusterResult {
      */
     public String status() {
         return this.status;
+    }
+    /**
+     * @return Tailscale configuration for the cluster. Enables cluster access over a Tailscale VPN.
+     * 
+     */
+    public GetCksClusterTailscale tailscale() {
+        return this.tailscale;
     }
     /**
      * @return The version of the cluster.
@@ -300,17 +364,22 @@ public final class GetCksClusterResult {
         private String id;
         private List<String> internalLbCidrNames;
         private List<String> internalLbCidrNamesV6s;
+        private GetCksClusterKubeApiAccess kubeApiAccess;
+        private GetCksClusterKubeApiAccessStatus kubeApiAccessStatus;
+        private String kubelet;
         private String name;
         private GetCksClusterNodePortRange nodePortRange;
         private GetCksClusterOidc oidc;
         private String podCidrName;
         private String podCidrNameV6;
+        private GetCksClusterPrivateAccess privateAccess;
         private Boolean public_;
         private String serviceAccountOidcIssuerUrl;
         private String serviceCidrName;
         private String serviceCidrNameV6;
         private String sharedStorageClusterId;
         private String status;
+        private GetCksClusterTailscale tailscale;
         private String version;
         private String vpcId;
         private String zone;
@@ -325,17 +394,22 @@ public final class GetCksClusterResult {
     	      this.id = defaults.id;
     	      this.internalLbCidrNames = defaults.internalLbCidrNames;
     	      this.internalLbCidrNamesV6s = defaults.internalLbCidrNamesV6s;
+    	      this.kubeApiAccess = defaults.kubeApiAccess;
+    	      this.kubeApiAccessStatus = defaults.kubeApiAccessStatus;
+    	      this.kubelet = defaults.kubelet;
     	      this.name = defaults.name;
     	      this.nodePortRange = defaults.nodePortRange;
     	      this.oidc = defaults.oidc;
     	      this.podCidrName = defaults.podCidrName;
     	      this.podCidrNameV6 = defaults.podCidrNameV6;
+    	      this.privateAccess = defaults.privateAccess;
     	      this.public_ = defaults.public_;
     	      this.serviceAccountOidcIssuerUrl = defaults.serviceAccountOidcIssuerUrl;
     	      this.serviceCidrName = defaults.serviceCidrName;
     	      this.serviceCidrNameV6 = defaults.serviceCidrNameV6;
     	      this.sharedStorageClusterId = defaults.sharedStorageClusterId;
     	      this.status = defaults.status;
+    	      this.tailscale = defaults.tailscale;
     	      this.version = defaults.version;
     	      this.vpcId = defaults.vpcId;
     	      this.zone = defaults.zone;
@@ -415,6 +489,30 @@ public final class GetCksClusterResult {
             return internalLbCidrNamesV6s(List.of(internalLbCidrNamesV6s));
         }
         @CustomType.Setter
+        public Builder kubeApiAccess(GetCksClusterKubeApiAccess kubeApiAccess) {
+            if (kubeApiAccess == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterResult", "kubeApiAccess");
+            }
+            this.kubeApiAccess = kubeApiAccess;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder kubeApiAccessStatus(GetCksClusterKubeApiAccessStatus kubeApiAccessStatus) {
+            if (kubeApiAccessStatus == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterResult", "kubeApiAccessStatus");
+            }
+            this.kubeApiAccessStatus = kubeApiAccessStatus;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder kubelet(String kubelet) {
+            if (kubelet == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterResult", "kubelet");
+            }
+            this.kubelet = kubelet;
+            return this;
+        }
+        @CustomType.Setter
         public Builder name(String name) {
             if (name == null) {
               throw new MissingRequiredPropertyException("GetCksClusterResult", "name");
@@ -452,6 +550,14 @@ public final class GetCksClusterResult {
               throw new MissingRequiredPropertyException("GetCksClusterResult", "podCidrNameV6");
             }
             this.podCidrNameV6 = podCidrNameV6;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder privateAccess(GetCksClusterPrivateAccess privateAccess) {
+            if (privateAccess == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterResult", "privateAccess");
+            }
+            this.privateAccess = privateAccess;
             return this;
         }
         @CustomType.Setter("public")
@@ -503,6 +609,14 @@ public final class GetCksClusterResult {
             return this;
         }
         @CustomType.Setter
+        public Builder tailscale(GetCksClusterTailscale tailscale) {
+            if (tailscale == null) {
+              throw new MissingRequiredPropertyException("GetCksClusterResult", "tailscale");
+            }
+            this.tailscale = tailscale;
+            return this;
+        }
+        @CustomType.Setter
         public Builder version(String version) {
             if (version == null) {
               throw new MissingRequiredPropertyException("GetCksClusterResult", "version");
@@ -536,17 +650,22 @@ public final class GetCksClusterResult {
             _resultValue.id = id;
             _resultValue.internalLbCidrNames = internalLbCidrNames;
             _resultValue.internalLbCidrNamesV6s = internalLbCidrNamesV6s;
+            _resultValue.kubeApiAccess = kubeApiAccess;
+            _resultValue.kubeApiAccessStatus = kubeApiAccessStatus;
+            _resultValue.kubelet = kubelet;
             _resultValue.name = name;
             _resultValue.nodePortRange = nodePortRange;
             _resultValue.oidc = oidc;
             _resultValue.podCidrName = podCidrName;
             _resultValue.podCidrNameV6 = podCidrNameV6;
+            _resultValue.privateAccess = privateAccess;
             _resultValue.public_ = public_;
             _resultValue.serviceAccountOidcIssuerUrl = serviceAccountOidcIssuerUrl;
             _resultValue.serviceCidrName = serviceCidrName;
             _resultValue.serviceCidrNameV6 = serviceCidrNameV6;
             _resultValue.sharedStorageClusterId = sharedStorageClusterId;
             _resultValue.status = status;
+            _resultValue.tailscale = tailscale;
             _resultValue.version = version;
             _resultValue.vpcId = vpcId;
             _resultValue.zone = zone;

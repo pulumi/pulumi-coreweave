@@ -11,11 +11,23 @@ import java.util.Objects;
 @CustomType
 public final class GetNetworkingVpcVpcPrefix {
     private String name;
+    /**
+     * @return The intended use of the prefix; null when no type is assigned.
+     * 
+     */
+    private String type;
     private String value;
 
     private GetNetworkingVpcVpcPrefix() {}
     public String name() {
         return this.name;
+    }
+    /**
+     * @return The intended use of the prefix; null when no type is assigned.
+     * 
+     */
+    public String type() {
+        return this.type;
     }
     public String value() {
         return this.value;
@@ -31,11 +43,13 @@ public final class GetNetworkingVpcVpcPrefix {
     @CustomType.Builder
     public static final class Builder {
         private String name;
+        private String type;
         private String value;
         public Builder() {}
         public Builder(GetNetworkingVpcVpcPrefix defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.name = defaults.name;
+    	      this.type = defaults.type;
     	      this.value = defaults.value;
         }
 
@@ -45,6 +59,14 @@ public final class GetNetworkingVpcVpcPrefix {
               throw new MissingRequiredPropertyException("GetNetworkingVpcVpcPrefix", "name");
             }
             this.name = name;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder type(String type) {
+            if (type == null) {
+              throw new MissingRequiredPropertyException("GetNetworkingVpcVpcPrefix", "type");
+            }
+            this.type = type;
             return this;
         }
         @CustomType.Setter
@@ -58,6 +80,7 @@ public final class GetNetworkingVpcVpcPrefix {
         public GetNetworkingVpcVpcPrefix build() {
             final var _resultValue = new GetNetworkingVpcVpcPrefix();
             _resultValue.name = name;
+            _resultValue.type = type;
             _resultValue.value = value;
             return _resultValue;
         }
